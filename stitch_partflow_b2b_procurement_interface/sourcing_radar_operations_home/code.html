@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - Sourcing Radar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#faf9f8",
+                      "primary": "#a43716",
+                      "surface-bright": "#faf9f8",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#c54f2c",
+                      "tertiary": "#5d5c5b",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#576c00",
+                      "on-surface-variant": "#58423c",
+                      "inverse-primary": "#ffb5a0",
+                      "on-primary-container": "#fffbff",
+                      "inverse-on-surface": "#f1f0f0",
+                      "on-secondary-fixed-variant": "#3d4d00",
+                      "surface-container-highest": "#e3e2e1",
+                      "on-surface": "#1a1c1c",
+                      "on-background": "#1a1c1c",
+                      "on-tertiary-container": "#f7feff",
+                      "outline-variant": "#dfc0b7",
+                      "primary-fixed-dim": "#ffb5a0",
+                      "on-primary-fixed": "#3b0900",
+                      "inverse-surface": "#2f3130",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed": "#171e00",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f4f3f2",
+                      "secondary-container": "#c8f323",
+                      "outline": "#8b716a",
+                      "on-primary-fixed-variant": "#862201",
+                      "primary-fixed": "#ffdbd1",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#aed500",
+                      "surface-dim": "#dadad9",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-error": "#ffffff",
+                      "surface-container": "#eeeeed",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface-container-high": "#e9e8e7",
+                      "surface-variant": "#e3e2e1",
+                      "surface-tint": "#a73918",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "secondary-fixed": "#c8f323",
+                      "background": "#faf9f8",
+                      "secondary": "#526600",
+                      "tertiary-container": "#757474"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "grid-cols": "12",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Hanken Grotesk"],
+                      "data-mono": ["JetBrains Mono"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "label-caps": ["JetBrains Mono"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "data-mono": ["13px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-caps": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["15px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .shader-grid {
+            background-image: 
+                linear-gradient(to right, rgba(139, 113, 106, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 113, 106, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .radar-ring {
+            border: 1px solid rgba(139, 113, 106, 0.2); /* outline color with opacity */
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .node-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(164, 55, 22, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(164, 55, 22, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(164, 55, 22, 0); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex h-screen overflow-hidden font-body-md text-body-md">
+<!-- SideNavBar (JSON Executed) -->
+<nav class="hidden md:flex flex-col h-screen sticky top-0 py-margin-desktop bg-surface-container-low dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline docked left-0 w-20 md:w-64 flat no shadows z-20">
+<!-- Header -->
+<div class="px-gutter mb-8 flex items-center gap-3">
+<img class="w-10 h-10 object-cover border border-outline-variant" data-alt="A clean, minimalist logo mark consisting of sharp geometric shapes forming an abstract P and F, rendered in deep terracotta and dark charcoal against a pristine white background. High contrast, precise edges, industrial editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC5j7eG_HtCQu_D51kb5M08E6lGukKHTRkdXcrE7jOGVzue8qT60M5CQzkxB1o832-H1m5Uz6PDpKXJOKjP9w2pKVMgHsXdJ7KubwFShgL4x2kHnBLn6uO3Oy0CbRIkW0i2dfPJDGEjNu9eE2gaWR6xkGE-XEmo9eyr1eRpF1AfLsbzCFXR8yqXS7dejYn4ZzSioBfVxG9gdZW2OTyu0QOP2n_pz1PFaljmwSYgoZBFiXtVYu-UuI2">
+<div class="hidden md:block">
+<div class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface">PartFlow HQ</div>
+<div class="font-data-mono text-data-mono text-tertiary">Terminal 01</div>
+</div>
+</div>
+<!-- Main Tabs -->
+<ul class="flex-1 flex flex-col gap-1 w-full font-label-caps text-label-caps uppercase tracking-widest">
+<!-- Active Tab: Map (Intent matches Spatial Radar) -->
+<li class="w-full">
+<a class="flex items-center gap-4 px-gutter py-3 text-primary dark:text-inverse-primary font-bold bg-surface-bright dark:bg-surface-dim border-r-4 border-primary Active: translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="hidden md:block">Map</span>
+</a>
+</li>
+<!-- Inactive Tabs -->
+<li class="w-full">
+<a class="flex items-center gap-4 px-gutter py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="hidden md:block">Nodes</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center gap-4 px-gutter py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="hidden md:block">Suppliers</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center gap-4 px-gutter py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="hidden md:block">Logistics</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center gap-4 px-gutter py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="hidden md:block">Archives</span>
+</a>
+</li>
+</ul>
+<!-- Footer Tabs -->
+<ul class="mt-auto flex flex-col gap-1 w-full font-label-caps text-label-caps uppercase tracking-widest">
+<li class="w-full">
+<a class="flex items-center gap-4 px-gutter py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="hidden md:block">Support</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center gap-4 px-gutter py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">code</span>
+<span class="hidden md:block">API</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Canvas Content -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface shader-grid relative">
+<!-- TopNavBar (JSON Executed) -->
+<header class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top-0 flat no shadows z-10 relative">
+<div class="flex items-center gap-8">
+<!-- Brand (Visible on mobile if side nav hidden, or as secondary indicator) -->
+<div class="md:hidden font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">PartFlow</div>
+<!-- Navigation Links -->
+<nav class="hidden lg:flex gap-6">
+<!-- Active Link: Sourcing (Intent Match for 'Sourcing Radar') -->
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 Active: opacity-80 transition-opacity" href="#">Sourcing</a>
+<!-- Inactive Links -->
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Inventory</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Analytics</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Orders</a>
+</nav>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 py-2 text-label-caps font-label-caps uppercase tracking-widest border border-primary hover:bg-primary-container transition-colors">
+                    New Request
+                </button>
+<button class="text-tertiary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-tertiary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img class="w-8 h-8 rounded-full border border-outline-variant object-cover ml-2" data-alt="A stark, minimalist profile portrait of a professional against a neutral gray background. Soft studio lighting, high resolution, precise focus. The mood is serious and analytical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6ZUcEW5rgdO8QHVLHCdFm3iMpfq-6a8U8hpUulGm5vRAxRzZqQdhABgdZGfMRZHlg7MNsimFTwrfrdWD4ikz6a1KTkp4In91_tKNWrUE0k-zNjW8uhYxvSkvb0GiCfeoXeyYaRdfy5xk0gs6QOP9d5r3T8igvPd95eNtp3bEdavumZMjhzHxhV9LUPjYRyVLB8PsoSiylGOgYoxS3gSYGe7TIcU_HBZqOoDlVNjUvDdPFBWIrm34b">
+</div>
+</header>
+<!-- Sourcing Radar Spatial View -->
+<main class="flex-1 relative overflow-hidden flex items-center justify-center p-8">
+<!-- Radar Container -->
+<div class="relative w-full max-w-4xl aspect-square">
+<!-- Rings & Labels (Structural Lines) -->
+<div class="radar-ring w-full h-full">
+<span class="absolute top-4 left-1/2 -translate-x-1/2 font-data-mono text-data-mono text-tertiary bg-surface px-2">/ INTAKE /</span>
+</div>
+<div class="radar-ring w-3/4 h-3/4">
+<span class="absolute top-4 left-1/2 -translate-x-1/2 font-data-mono text-data-mono text-tertiary bg-surface px-2">/ SOURCING /</span>
+</div>
+<div class="radar-ring w-2/4 h-2/4">
+<span class="absolute top-4 left-1/2 -translate-x-1/2 font-data-mono text-data-mono text-tertiary bg-surface px-2">/ EVALUATION /</span>
+</div>
+<div class="radar-ring w-1/4 h-1/4 bg-surface-container-low border-outline">
+<span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-label-caps text-label-caps text-primary tracking-widest">FINALIZATION</span>
+</div>
+<!-- Crosshairs (Grid structural element) -->
+<div class="absolute top-1/2 left-0 w-full h-px bg-outline-variant opacity-50"></div>
+<div class="absolute top-0 left-1/2 w-px h-full bg-outline-variant opacity-50"></div>
+<!-- Nodes (Active Requests) -->
+<!-- Node 1: Intake (Needs Attention) -->
+<div class="absolute group cursor-pointer" style="top: 15%; left: 30%;">
+<div class="relative">
+<!-- Pulse Indicator -->
+<div class="absolute -inset-2 rounded-full node-pulse bg-primary opacity-20"></div>
+<!-- Node Body -->
+<div class="bg-surface-bright border border-primary p-2 flex flex-col gap-1 w-40 z-10 relative shadow-sm hover:bg-surface transition-colors">
+<span class="font-data-mono text-data-mono text-primary">REQ-1042</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Titanium Alloy G5</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-caps text-[9px] text-tertiary uppercase">Missing Spec</span>
+</div>
+</div>
+<!-- Connector Line to Center (optional structural detail) -->
+</div>
+</div>
+<!-- Node 2: Sourcing -->
+<div class="absolute group cursor-pointer" style="top: 30%; right: 20%;">
+<div class="bg-surface border border-outline p-2 flex flex-col gap-1 w-36 z-10 hover:border-primary transition-colors">
+<span class="font-data-mono text-data-mono text-tertiary">REQ-0988</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Optical Sensors</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-none bg-secondary"></span>
+<span class="font-label-caps text-[9px] text-tertiary uppercase">3 Bids</span>
+</div>
+</div>
+</div>
+<!-- Node 3: Evaluation -->
+<div class="absolute group cursor-pointer" style="bottom: 35%; left: 25%;">
+<div class="bg-surface border border-outline p-2 flex flex-col gap-1 w-36 z-10 hover:border-primary transition-colors">
+<span class="font-data-mono text-data-mono text-tertiary">REQ-0812</span>
+<span class="font-body-md text-body-md text-on-surface truncate">CNC Machining</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-none bg-secondary"></span>
+<span class="font-label-caps text-[9px] text-tertiary uppercase">Reviewing</span>
+</div>
+</div>
+</div>
+<!-- Node 4: Finalization -->
+<div class="absolute group cursor-pointer" style="top: 45%; left: 45%;">
+<div class="bg-primary text-on-primary border border-primary-container p-2 flex flex-col gap-1 w-32 z-10 shadow-sm">
+<span class="font-data-mono text-data-mono text-primary-fixed-dim">REQ-0750</span>
+<span class="font-body-md text-body-md text-on-primary truncate">Lithium Cells</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+<span class="font-label-caps text-[9px] text-primary-fixed uppercase">Approved</span>
+</div>
+</div>
+</div>
+<!-- Node 5: Sourcing (Idle) -->
+<div class="absolute group cursor-pointer" style="bottom: 20%; right: 30%;">
+<div class="bg-surface border border-outline-variant p-2 flex flex-col gap-1 w-36 z-10 opacity-70 hover:opacity-100 transition-opacity">
+<span class="font-data-mono text-data-mono text-tertiary">REQ-1002</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Polymer Casing</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-2 h-2 rounded-none bg-surface-dim"></span>
+<span class="font-label-caps text-[9px] text-tertiary uppercase">Awaiting RFQ</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Overlay Legend / Stats -->
+<div class="absolute bottom-8 right-8 bg-surface border border-outline p-4 w-64">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 border-b border-outline-variant pb-2">Radar Status</h3>
+<ul class="flex flex-col gap-2 font-data-mono text-data-mono text-on-surface-variant">
+<li class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-2 h-2 bg-error rounded-full"></span> Attention Required</span> <span class="font-bold text-on-surface">1</span></li>
+<li class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-2 h-2 bg-secondary rounded-none"></span> Active Sourcing</span> <span class="font-bold text-on-surface">12</span></li>
+<li class="flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-2 h-2 bg-primary rounded-none"></span> Pending Finalization</span> <span class="font-bold text-on-surface">3</span></li>
+</ul>
+</div>
+</main>
+</div>
+</body></html>

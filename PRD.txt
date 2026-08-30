@@ -1,0 +1,772 @@
+Absolutely. For this project, I’d make the PRD **product/build focused**, not an investor-style document. The core objective right now is: **build a usable AI sourcing workflow, then get real procurement teams to run real RFQs through it.**
+
+# PRD — AI Sourcing Agent
+
+**Working name:** PartFlow AI
+**Product:** AI-assisted sourcing platform for high-mix, low-volume procurement
+**Stage:** MVP / Design Partner Validation
+**Primary objective:** Enable sourcing teams to submit a real RFQ/BOM and receive a structured supplier comparison and recommended sourcing decision.
+
+---
+
+## 1. Product Vision
+
+### The problem
+
+High-mix, low-volume procurement often involves messy, repetitive sourcing work:
+
+* Understanding RFQs, BOMs and specifications
+* Finding suitable suppliers
+* Sending RFQs
+* Following up with suppliers
+* Receiving responses across email, PDF, Excel and other formats
+* Extracting commercial information
+* Normalizing different quotes
+* Comparing suppliers
+* Checking specification compliance
+* Selecting the best supplier
+* Preparing a PO
+
+The information exists, but it is fragmented across documents, emails, spreadsheets and procurement systems.
+
+### The product
+
+Build an **AI-assisted sourcing workflow** that turns an RFQ/BOM into a structured sourcing decision.
+
+> **Input → Source → Collect → Normalize → Level → Recommend → Approve**
+
+The AI performs the repetitive work while the procurement professional retains decision authority.
+
+---
+
+# 2. Target User
+
+### Primary user
+
+**Procurement / sourcing manager at a high-mix, low-volume business.**
+
+Especially businesses where procurement involves:
+
+* Many different SKUs
+* Custom or semi-custom parts
+* Frequent RFQs
+* Multiple suppliers
+* Supplier-specific pricing
+* PDFs/specifications/BOMs
+* Manual quote comparison
+
+### Initial vertical hypothesis
+
+**Manufacturing / industrial parts procurement.**
+
+This should remain a hypothesis to validate through design partners rather than an assumed permanent vertical.
+
+---
+
+# 3. Core User Journey
+
+```text
+UPLOAD RFQ / BOM
+       ↓
+UNDERSTAND REQUIREMENTS
+       ↓
+FIND SUPPLIERS
+       ↓
+SEND RFQs
+       ↓
+COLLECT RESPONSES
+       ↓
+EXTRACT QUOTE DATA
+       ↓
+BID LEVELING
+       ↓
+SPECIFICATION CHECK
+       ↓
+RECOMMENDATION
+       ↓
+HUMAN APPROVAL
+       ↓
+DRAFT PO
+```
+
+The MVP does **not** need to autonomously execute purchases.
+
+---
+
+# 4. MVP Scope
+
+## 4.1 RFQ Intake
+
+User can create a sourcing request.
+
+Supported inputs:
+
+* PDF
+* BOM
+* Spreadsheet
+* Text description
+* Specification document
+
+The system should extract:
+
+* Part/item
+* Quantity
+* Specifications
+* Required date
+* Relevant technical requirements
+* Other available purchasing requirements
+
+### UI
+
+A clean intake screen:
+
+```text
+New Sourcing Request
+
+Upload RFQ / BOM
+[ Drop files here ]
+
+or
+
+Describe what you need
+[________________________]
+
+[ Start Sourcing ]
+```
+
+---
+
+# 5. Requirement Understanding
+
+The system converts the uploaded information into structured requirements.
+
+Example:
+
+| Item   |  Qty | Material       | Dimensions | Required Date |
+| ------ | ---: | -------------- | ---------- | ------------- |
+| Part A |  500 | Aluminium 6061 | 50×30×10mm | Oct 15        |
+| Part B | 1000 | Steel          | ...        | Oct 20        |
+
+The user must be able to inspect and correct extracted information.
+
+### Principle
+
+**AI proposes → user confirms.**
+
+Never silently modify critical requirements.
+
+---
+
+# 6. Supplier Discovery
+
+The system identifies potentially relevant suppliers based on the sourcing requirements.
+
+Supplier information may include:
+
+* Supplier name
+* Capabilities
+* Location
+* Relevant manufacturing processes
+* Certifications
+* Previous interaction/history where available
+* Contact information
+
+For the MVP, supplier discovery can be partially mocked/demo-driven if real supplier discovery infrastructure is not yet implemented.
+
+Do **not** present mocked suppliers as real sourcing results.
+
+---
+
+# 7. RFQ Outreach
+
+Create an RFQ outreach workflow.
+
+Example:
+
+```text
+Send RFQ
+
+Supplier A
+Supplier B
+Supplier C
+Supplier D
+
+Subject:
+RFQ — Aluminium Components
+
+[ Preview ]
+
+[ Send RFQs ]
+```
+
+The system should generate supplier-specific RFQ messages from the sourcing request.
+
+Future versions can send these automatically.
+
+---
+
+# 8. Supplier Response Processing
+
+Supplier responses can arrive in different formats:
+
+* PDF
+* Excel
+* Email
+* Text
+* Scanned documents
+
+The AI extracts relevant information.
+
+Example:
+
+```text
+Supplier: Acme Manufacturing
+
+Unit Price       $18.40
+MOQ              500
+Lead Time        14 days
+Payment Terms    Net 30
+Shipping         Included
+
+Specification:
+✓ Material
+✓ Dimensions
+⚠ Tolerance not specified
+```
+
+Missing or ambiguous information should be explicitly surfaced.
+
+---
+
+# 9. Bid Leveling Matrix
+
+This is one of the **core product surfaces**.
+
+Normalize supplier responses into a common comparison.
+
+Example:
+
+|                 | Supplier A | Supplier B | Supplier C |
+| --------------- | ---------: | ---------: | ---------: |
+| Unit Price      |     $18.40 |     $17.90 |     $19.10 |
+| Total           |     $9,200 |     $8,950 |     $9,550 |
+| MOQ             |        500 |      1,000 |        500 |
+| Lead Time       |        14d |        21d |        10d |
+| Payment         |     Net 30 |     Net 45 |     Net 30 |
+| Spec Compliance |          ✓ |          ⚠ |          ✓ |
+| Shipping        |   Included |      Extra |   Included |
+
+The system should make differences between quotes immediately understandable.
+
+---
+
+# 10. AI Recommendation
+
+The system produces a recommendation based on the available information.
+
+Example:
+
+### Recommended
+
+**Supplier A**
+
+**Why**
+
+* Meets all specified requirements
+* Competitive price
+* Meets required delivery date
+* MOQ matches requested quantity
+* Net 30 payment terms
+
+### Risk
+
+> Supplier B is cheaper but does not specify the required tolerance.
+
+The recommendation must be **explainable**.
+
+The user should be able to see the evidence behind it.
+
+---
+
+# 11. Human Approval
+
+The user remains responsible for the final sourcing decision.
+
+Possible actions:
+
+```text
+[ Approve Supplier ]
+
+[ Request More Information ]
+
+[ Compare Again ]
+
+[ Reject Recommendation ]
+```
+
+The AI must not silently select a supplier or execute a purchase.
+
+---
+
+# 12. Draft PO
+
+After approval, generate a draft PO.
+
+Example:
+
+```text
+PURCHASE ORDER
+
+Supplier: Acme Manufacturing
+
+Items
+────────────────────────
+Part A       500 × $18.40
+Part B       200 × $12.20
+
+Subtotal     $11,600
+Delivery     14 days
+Terms        Net 30
+
+[ Review PO ]
+
+[ Export ]
+```
+
+Actual PO transmission/execution is **out of MVP scope** unless already implemented.
+
+---
+
+# 13. AI Activity Timeline
+
+The product should provide visibility into what the AI is doing.
+
+**Important: this is a horizontal timeline, not a horizontally scrollable interface.**
+
+Example:
+
+```text
+RFQ Uploaded
+     →
+Requirements
+Extracted
+     →
+Suppliers
+Found
+     →
+RFQs Sent
+     →
+Responses
+Received
+     →
+Quotes
+Normalized
+     →
+Bids
+Leveled
+     →
+Recommendation
+Ready
+```
+
+The timeline should fit within the viewport.
+
+No horizontal scrolling.
+
+Vertical page scrolling is allowed.
+
+---
+
+# 14. Dashboard
+
+The dashboard should answer:
+
+### What is happening?
+
+* Active sourcing requests
+* RFQs awaiting responses
+* Responses received
+* Decisions awaiting approval
+* Recently completed sourcing
+
+Example:
+
+```text
+Good morning.
+
+Active sourcing
+12
+
+Awaiting responses
+8
+
+Ready for review
+4
+
+Completed
+27
+```
+
+The dashboard should prioritize active procurement work rather than generic analytics.
+
+---
+
+# 15. Sourcing Request Detail
+
+Each sourcing request should have a central workspace containing:
+
+### Header
+
+```text
+RFQ-1042
+Aluminium Components
+500 units
+```
+
+### Main sections
+
+1. Requirements
+2. Suppliers
+3. RFQ outreach
+4. Responses
+5. Bid leveling
+6. Recommendation
+7. PO
+
+The user should be able to move through the workflow without losing context.
+
+---
+
+# 16. Design Principles
+
+The UI should feel like **premium B2B software**, not an AI chatbot.
+
+### Desired characteristics
+
+* Sleek
+* Dense but readable
+* Strong alignment
+* Excellent spacing
+* Clear hierarchy
+* Minimal visual noise
+* High-quality tables
+* Subtle interaction states
+* Professional typography
+* Product-led visuals
+
+Reference the existing UI/design system as the source of truth.
+
+Avoid:
+
+* Generic AI gradients
+* Excessive glassmorphism
+* Cartoon AI imagery
+* Huge decorative illustrations
+* Excessive animations
+* Dashboard clutter
+
+---
+
+# 17. Technical Architecture
+
+Initial architecture should remain simple.
+
+### Frontend
+
+Recommended:
+
+* Next.js
+* TypeScript
+* Tailwind CSS
+* Component-based UI
+
+### Backend
+
+Recommended:
+
+* Python
+* FastAPI
+
+### Database
+
+PostgreSQL.
+
+### AI layer
+
+Provider-agnostic LLM abstraction.
+
+Potential capabilities:
+
+* Document extraction
+* Requirement extraction
+* Supplier matching
+* Quote parsing
+* Quote normalization
+* Recommendation reasoning
+* RFQ generation
+
+The AI layer should not be tightly coupled to one model provider.
+
+---
+
+# 18. Core Data Model
+
+### SourcingRequest
+
+```text
+id
+title
+description
+status
+created_at
+required_date
+```
+
+### Requirement
+
+```text
+id
+sourcing_request_id
+item
+quantity
+specifications
+constraints
+```
+
+### Supplier
+
+```text
+id
+name
+location
+capabilities
+contact
+```
+
+### RFQ
+
+```text
+id
+sourcing_request_id
+supplier_id
+status
+sent_at
+```
+
+### SupplierResponse
+
+```text
+id
+rfq_id
+raw_document
+status
+received_at
+```
+
+### Quote
+
+```text
+id
+supplier_response_id
+unit_price
+total_price
+moq
+lead_time
+payment_terms
+shipping
+```
+
+### Recommendation
+
+```text
+id
+sourcing_request_id
+supplier_id
+reasoning
+risks
+status
+```
+
+### PurchaseOrder
+
+```text
+id
+sourcing_request_id
+supplier_id
+items
+terms
+status
+```
+
+---
+
+# 19. MVP Status Philosophy
+
+The application should clearly distinguish:
+
+### Built
+
+Capabilities that are actually implemented and demonstrable.
+
+### Demo
+
+Capabilities represented through controlled/sample data.
+
+### Coming later
+
+Capabilities requiring future integrations or infrastructure.
+
+Never imply that demo data represents real supplier activity.
+
+---
+
+# 20. Explicitly Out of Scope for MVP
+
+Do **not** spend time building:
+
+* Full ERP integrations
+* SAP integration
+* NetSuite integration
+* Autonomous purchasing
+* Payment execution
+* Supplier payments
+* Supplier marketplace
+* Complex supplier onboarding
+* Enterprise permissions
+* Advanced analytics
+* Blockchain
+* Agent-to-agent commerce
+* Full procurement-suite replacement
+
+The goal is **workflow validation**, not enterprise completeness.
+
+---
+
+# 21. Success Metric
+
+The primary MVP metric is **not DAU, revenue, or number of dashboards viewed.**
+
+It is:
+
+> **How many real sourcing teams will give us an RFQ and allow us to process it?**
+
+### Initial validation target
+
+Reach out to sourcing/procurement teams.
+
+Goal:
+
+**5+ teams provide a real historical or live RFQ for testing.**
+
+Then compare:
+
+* Current workflow
+* AI-assisted workflow
+* Time required
+* Accuracy
+* Missing information
+* Supplier relevance
+* Quote comparison quality
+* Procurement team's willingness to use it again
+
+---
+
+# 22. Product Validation Loop
+
+```text
+BUILD MVP
+    ↓
+FIND PROCUREMENT TEAMS
+    ↓
+GET REAL RFQ
+    ↓
+RUN RFQ THROUGH PRODUCT
+    ↓
+WATCH WHERE IT FAILS
+    ↓
+FIX WORKFLOW
+    ↓
+RUN NEXT RFQ
+    ↓
+REPEAT
+```
+
+The product should be built around this loop.
+
+---
+
+# 23. North Star
+
+The eventual vision is:
+
+> **An AI sourcing employee for procurement teams.**
+
+But the MVP should earn that position incrementally.
+
+### V1
+
+**AI-assisted sourcing**
+
+### V2
+
+**AI executes more of the sourcing workflow**
+
+### V3
+
+**AI manages supplier relationships and recurring sourcing**
+
+### V4
+
+**AI executes procurement with controlled human authorization**
+
+---
+
+# 24. Immediate Build Priority
+
+Build in this order:
+
+### P0 — Core workflow
+
+1. RFQ/BOM upload
+2. Requirement extraction
+3. Sourcing request workspace
+4. Supplier list
+5. RFQ generation
+6. Supplier response ingestion
+7. Quote extraction
+8. Bid leveling matrix
+9. Recommendation
+10. Human approval
+11. Draft PO
+
+### P1 — Product polish
+
+12. AI activity timeline
+13. Dashboard
+14. Loading/error states
+15. Empty states
+16. Document previews
+17. Better recommendation explanations
+
+### P2 — Real-world testing
+
+18. Real supplier discovery
+19. Email integration
+20. Real RFQ sending
+21. Real response ingestion
+22. Historical RFQ import
+23. Feedback capture
+
+---
+
+## The actual MVP definition
+
+If I were building this with you **right now**, I would define "MVP complete" extremely simply:
+
+> **A procurement manager can upload a real RFQ/BOM, the system can turn it into structured requirements, process supplier quotes, produce a bid-leveling matrix, explain a recommendation, and prepare a draft PO.**
+
+Everything else is secondary.
+
+The next milestone isn't another feature.
+
+**It's getting the first real RFQ into the system.**

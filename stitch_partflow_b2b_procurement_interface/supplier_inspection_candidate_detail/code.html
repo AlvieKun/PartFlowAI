@@ -1,0 +1,257 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Supplier Inspection - PartFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-background": "#1a1c1c",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3d4d00",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "surface-container": "#eeeeed",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#a73918",
+                    "outline-variant": "#dfc0b7",
+                    "on-secondary-fixed": "#171e00",
+                    "secondary-container": "#c8f323",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "surface-bright": "#faf9f8",
+                    "inverse-on-surface": "#f1f0f0",
+                    "outline": "#8b716a",
+                    "primary-container": "#c54f2c",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "surface": "#faf9f8",
+                    "surface-container-high": "#e9e8e7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#862201",
+                    "secondary": "#526600",
+                    "on-primary-fixed": "#3b0900",
+                    "on-surface-variant": "#58423c",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f3130",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#ffb5a0",
+                    "on-surface": "#1a1c1c",
+                    "surface-variant": "#e3e2e1",
+                    "secondary-fixed": "#c8f323",
+                    "on-secondary-container": "#576c00",
+                    "on-tertiary-container": "#f7feff",
+                    "tertiary": "#5d5c5b",
+                    "primary-fixed": "#ffdbd1",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#a43716",
+                    "surface-container-low": "#f4f3f2",
+                    "surface-dim": "#dadad9",
+                    "tertiary-container": "#757474",
+                    "secondary-fixed-dim": "#aed500",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-highest": "#e3e2e1",
+                    "background": "#faf9f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "grid-cols": "12",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "data-mono": ["JetBrains Mono"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "data-mono": ["13px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["15px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, theme('colors.outline-variant') 1px, transparent 1px),
+                linear-gradient(to bottom, theme('colors.outline-variant') 1px, transparent 1px);
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-body-md text-body-md relative overflow-hidden">
+<!-- Top Navigation (Suppressed for focused inspection view per "Destination Rule", but keeping shell structure for context if needed, though instructions say "Top Navigation... Suppress if Task-Focused". The prompt says "detailed expansion... Use a focused layout". So nav is suppressed to prioritize canvas.) -->
+<!-- Spatial Canvas Background (Simulated) -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 grid-bg"></div>
+<!-- Mock Map Markers in Background -->
+<div class="absolute top-[30%] left-[20%] w-3 h-3 bg-tertiary rounded-full opacity-50"></div>
+<div class="absolute top-[60%] left-[40%] w-4 h-4 bg-primary rounded-full animate-pulse"></div>
+<div class="absolute top-[45%] left-[70%] w-3 h-3 bg-tertiary rounded-full opacity-50"></div>
+</div>
+<!-- Centered Focused Card Over Canvas -->
+<main class="relative z-10 flex items-center justify-center min-h-screen p-margin-mobile md:p-margin-desktop pointer-events-none">
+<!-- Main Inspection Card -->
+<div class="w-full max-w-4xl bg-surface border border-outline flex flex-col pointer-events-auto" style="max-height: 90vh;">
+<!-- Header -->
+<header class="flex justify-between items-start border-b border-outline p-gutter bg-surface-container-lowest">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 border border-outline bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+</div>
+<div>
+<div class="font-data-mono text-data-mono text-tertiary mb-1">ID: APX-992 / MATCH: 94%</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Apex Machining</h1>
+<div class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Chicago, IL, USA / Distance: 450mi
+                        </div>
+</div>
+</div>
+<button aria-label="Close" class="w-8 h-8 flex items-center justify-center border border-transparent hover:border-outline text-tertiary hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-0 border-b border-outline bg-background">
+<!-- Left Column: Details -->
+<div class="col-span-1 md:col-span-8 border-r-0 md:border-r border-outline flex flex-col">
+<!-- Rationale Section -->
+<section class="p-gutter border-b border-outline">
+<h2 class="font-label-caps text-label-caps text-on-surface mb-unit uppercase tracking-wider flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary-container inline-block"></span>
+                            Suggestion Rationale
+                        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed max-w-2xl">
+                            Apex Machining aligns closely with the material requirements for the specified housing unit. Their documented capability in handling aerospace-grade aluminum, combined with an open capacity window over the next 6 weeks, yields a high confidence score. They have historically met tolerances within 0.005mm on similar geometries.
+                        </p>
+</section>
+<!-- Capabilities Grid -->
+<section class="p-gutter border-b border-outline bg-surface-container-lowest">
+<h2 class="font-label-caps text-label-caps text-on-surface mb-4 uppercase tracking-wider">Technical Capabilities</h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- Item -->
+<div class="border border-outline p-3 flex justify-between items-center hover:border-primary transition-colors cursor-default">
+<span class="font-body-md text-body-md text-on-surface">5-Axis CNC Milling</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Item -->
+<div class="border border-outline p-3 flex justify-between items-center hover:border-primary transition-colors cursor-default">
+<span class="font-body-md text-body-md text-on-surface">Hard Anodizing (Type III)</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Item -->
+<div class="border border-outline p-3 flex justify-between items-center hover:border-primary transition-colors cursor-default">
+<span class="font-body-md text-body-md text-on-surface">CMM Inspection</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Item -->
+<div class="border border-outline p-3 flex justify-between items-center hover:border-primary transition-colors cursor-default">
+<span class="font-body-md text-body-md text-on-surface">Laser Etching</span>
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+</div>
+</div>
+</section>
+<!-- Facility Image (Placeholder) -->
+<section class="p-gutter border-b md:border-b-0 border-outline bg-surface">
+<div class="w-full h-48 bg-cover bg-center border border-outline filter grayscale-[50%] hover:grayscale-0 transition-all duration-500" data-alt="A detailed wide shot of a pristine, high-tech industrial machine shop floor. The environment features rows of modern, gray and metallic CNC machines neatly aligned on polished concrete floors under bright, even, cool-white overhead lighting. The overall aesthetic is industrial minimalism, emphasizing order, cleanliness, and advanced manufacturing capability in a modern editorial style with a muted color palette accented by small industrial warning lights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqQKrUzkzLwMNAjTdhOGuZ_HitjhgZCEgO3Dpi_A5P2y1c5Yzy14Wls8pqKTH3KnHxVOuLWYQYvsAGJspdvyIr6eOpsquQzQglUhA-4lqscnTImttW6vMxbdTgcMHvuEGV3fnCW4zRMZGs3XrGREGSMDdrKb_G0EYZZQwWl0YhCHHqu0vJvaqEyrO9n7bzgUHVM1dZ0HXB_5X9EOe5LEcCOmvzYri34XAn_ambP6_jXg9triktm8sh')"></div>
+<div class="mt-2 font-data-mono text-data-mono text-tertiary flex justify-between">
+<span>FACILITY_ID: CHI-01</span>
+<span>LAST_AUDIT: 2023-10-15</span>
+</div>
+</section>
+</div>
+<!-- Right Column: Metrics & Risk -->
+<div class="col-span-1 md:col-span-4 flex flex-col bg-surface-container-lowest">
+<!-- Metrics Scoreboard -->
+<div class="p-gutter border-b border-outline">
+<h2 class="font-label-caps text-label-caps text-on-surface mb-4 uppercase tracking-wider">Performance Metrics</h2>
+<div class="space-y-4">
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-1">
+<span class="font-data-mono text-data-mono text-tertiary">Quality Yield</span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold">99.2%</span>
+</div>
+<div class="h-1 w-full bg-surface-variant">
+<div class="h-full bg-secondary-fixed-dim" style="width: 99.2%;"></div>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-1">
+<span class="font-data-mono text-data-mono text-tertiary">On-Time Delivery</span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold">96.5%</span>
+</div>
+<div class="h-1 w-full bg-surface-variant">
+<div class="h-full bg-secondary-fixed-dim" style="width: 96.5%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Risk Indicators -->
+<div class="p-gutter flex-1 border-b md:border-b-0 border-outline bg-surface-container-low">
+<h2 class="font-label-caps text-label-caps text-on-surface mb-4 uppercase tracking-wider text-error">Risk Factors</h2>
+<div class="space-y-3">
+<div class="border border-outline bg-background p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-surface-tint mt-0.5">warning</span>
+<div>
+<div class="font-data-mono text-data-mono font-bold text-on-surface mb-1">Lead Time Variability</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">Historical data shows a +/- 4 day variance in delivery during Q3 due to raw material sourcing delays.</div>
+</div>
+</div>
+<div class="border border-outline bg-background p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">info</span>
+<div>
+<div class="font-data-mono text-data-mono text-on-surface mb-1">Capacity Utilization</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">Currently operating at 82% capacity. Large orders may require phased delivery schedules.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<footer class="p-gutter border-t border-outline flex justify-between items-center bg-surface-container-lowest">
+<button class="px-6 py-2 border border-on-surface-variant text-on-surface font-label-caps text-label-caps uppercase tracking-wider hover:bg-surface-variant transition-colors">
+                    Dismiss
+                </button>
+<div class="flex gap-4">
+<button class="px-6 py-2 border border-outline text-on-surface font-label-caps text-label-caps uppercase tracking-wider hover:border-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+                        Save
+                    </button>
+<button class="px-6 py-2 border border-primary bg-primary text-on-primary font-label-caps text-label-caps uppercase tracking-wider hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2">
+                        Select for RFQ
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

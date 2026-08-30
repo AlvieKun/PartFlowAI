@@ -1,0 +1,238 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - Archive View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3d4d00",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container": "#eeeeed",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#a73918",
+                        "outline-variant": "#dfc0b7",
+                        "on-secondary-fixed": "#171e00",
+                        "secondary-container": "#c8f323",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface-bright": "#faf9f8",
+                        "inverse-on-surface": "#f1f0f0",
+                        "outline": "#8b716a",
+                        "primary-container": "#c54f2c",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "surface": "#faf9f8",
+                        "surface-container-high": "#e9e8e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#862201",
+                        "secondary": "#526600",
+                        "on-primary-fixed": "#3b0900",
+                        "on-surface-variant": "#58423c",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3130",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#ffb5a0",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e3e2e1",
+                        "secondary-fixed": "#c8f323",
+                        "on-secondary-container": "#576c00",
+                        "on-tertiary-container": "#f7feff",
+                        "tertiary": "#5d5c5b",
+                        "primary-fixed": "#ffdbd1",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#a43716",
+                        "surface-container-low": "#f4f3f2",
+                        "surface-dim": "#dadad9",
+                        "tertiary-container": "#757474",
+                        "secondary-fixed-dim": "#aed500",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-highest": "#e3e2e1",
+                        "background": "#faf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "grid-cols": "12",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["15px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        /* Ledger lines */
+        .ledger-row { border-bottom: 1px solid theme('colors.surface-variant'); }
+        .ledger-row:last-child { border-bottom: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pt-16">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-primary">PartFlow</div>
+<div class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-5" href="#">Intake</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-5" href="#">Requirements</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-5" href="#">Suppliers</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-5" href="#">RFQs</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-5" href="#">Quotes</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-5" href="#">Analysis</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 py-5" href="#">PO</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-caps text-label-caps border border-outline text-on-surface px-4 py-2 hover:bg-surface-container-low transition-colors">Export Map</button>
+<button class="font-label-caps text-label-caps bg-primary text-on-primary border border-primary px-4 py-2 hover:bg-primary/90 transition-colors">Execute PO</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="px-margin-desktop py-8 max-w-7xl mx-auto">
+<header class="mb-8">
+<h1 class="font-display-lg text-display-lg mb-2">Archive View</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Ledger of completed requests and purchasing decisions.</p>
+</header>
+<!-- Filters / Controls -->
+<div class="flex justify-between items-end mb-6 border-b border-surface-variant pb-4">
+<div class="flex gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Fiscal Year</label>
+<select class="bg-surface border border-outline-variant font-data-mono text-data-mono py-1 px-2 focus:ring-1 focus:ring-primary focus:outline-none">
+<option>FY2024</option>
+<option>FY2023</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Category</label>
+<select class="bg-surface border border-outline-variant font-data-mono text-data-mono py-1 px-2 focus:ring-1 focus:ring-primary focus:outline-none">
+<option>All Categories</option>
+<option>Machined</option>
+<option>Castings</option>
+</select>
+</div>
+</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant">
+                Total Records: 142
+            </div>
+</div>
+<!-- Ledger Table -->
+<div class="bg-surface border border-outline-variant">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 px-6 py-3 bg-surface-container-low border-b border-outline-variant font-label-caps text-label-caps text-on-surface-variant uppercase">
+<div class="col-span-3">Part Details</div>
+<div class="col-span-3">Winning Supplier</div>
+<div class="col-span-2 text-right">Final Price</div>
+<div class="col-span-2 text-right">Achievement</div>
+<div class="col-span-2 text-right">Completion Date</div>
+</div>
+<!-- Table Rows -->
+<div class="flex flex-col">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 ledger-row hover:bg-surface-bright transition-colors group cursor-pointer">
+<div class="col-span-3 flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Housing Bracket Assembly</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">PN-88392-A</span>
+</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary-container"></span>
+<span class="font-body-md text-body-md">Precision Metals Corp</span>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">
+                        $14,500.00
+                    </div>
+<div class="col-span-2 text-right flex flex-col items-end">
+<span class="font-data-mono text-data-mono text-primary">-12% Target</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Vol. Discount</span>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono text-on-surface-variant flex items-center justify-end gap-2">
+                        2023-10-24
+                        <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 ledger-row hover:bg-surface-bright transition-colors group cursor-pointer">
+<div class="col-span-3 flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Titanium Rotor Shaft</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">PN-11045-T</span>
+</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="w-2 h-2 bg-surface-variant border border-outline"></span>
+<span class="font-body-md text-body-md">AeroForge Industries</span>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">
+                        $42,850.50
+                    </div>
+<div class="col-span-2 text-right flex flex-col items-end">
+<span class="font-data-mono text-data-mono text-secondary">-4% Target</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Lead Time Trade</span>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono text-on-surface-variant flex items-center justify-end gap-2">
+                        2023-10-18
+                        <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 ledger-row hover:bg-surface-bright transition-colors group cursor-pointer">
+<div class="col-span-3 flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Sensor Mount Frame</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">PN-44211-S</span>
+</div>
+<div class="col-span-3 flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary-container"></span>
+<span class="font-body-md text-body-md">Global Tech Machining</span>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">
+                        $8,200.00
+                    </div>
+<div class="col-span-2 text-right flex flex-col items-end">
+<span class="font-data-mono text-data-mono text-on-surface">= Target</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Quality Spec</span>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono text-on-surface-variant flex items-center justify-end gap-2">
+                        2023-10-05
+                        <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

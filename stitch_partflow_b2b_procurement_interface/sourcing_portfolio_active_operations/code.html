@@ -1,0 +1,363 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - Sourcing Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "on-background": "#1a1c1c",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#3d4d00",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "surface-container": "#eeeeed",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#a73918",
+                      "outline-variant": "#dfc0b7",
+                      "on-secondary-fixed": "#171e00",
+                      "secondary-container": "#c8f323",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "surface-bright": "#faf9f8",
+                      "inverse-on-surface": "#f1f0f0",
+                      "outline": "#8b716a",
+                      "primary-container": "#c54f2c",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#ffb5a0",
+                      "surface": "#faf9f8",
+                      "surface-container-high": "#e9e8e7",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#862201",
+                      "secondary": "#526600",
+                      "on-primary-fixed": "#3b0900",
+                      "on-surface-variant": "#58423c",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2f3130",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#ffb5a0",
+                      "on-surface": "#1a1c1c",
+                      "surface-variant": "#e3e2e1",
+                      "secondary-fixed": "#c8f323",
+                      "on-secondary-container": "#576c00",
+                      "on-tertiary-container": "#f7feff",
+                      "tertiary": "#5d5c5b",
+                      "primary-fixed": "#ffdbd1",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#a43716",
+                      "surface-container-low": "#f4f3f2",
+                      "surface-dim": "#dadad9",
+                      "tertiary-container": "#757474",
+                      "secondary-fixed-dim": "#aed500",
+                      "on-primary-container": "#fffbff",
+                      "surface-container-highest": "#e3e2e1",
+                      "background": "#faf9f8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "grid-cols": "12",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Grid background for the radar field */
+        .radar-field {
+            background-image: 
+                linear-gradient(to right, theme('colors.surface-variant') 1px, transparent 1px),
+                linear-gradient(to bottom, theme('colors.surface-variant') 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .status-marker-active {
+            box-shadow: 0 0 0 2px theme('colors.secondary-container');
+        }
+      </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation (Shared Component) -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant flat no shadows font-body-md text-body-md text-primary bg-background">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-primary">PartFlow</div>
+<div class="hidden md:flex gap-6 h-full items-end pt-4">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 pb-2" href="#">Intake</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 pb-2" href="#">Requirements</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 pb-2" href="#">Suppliers</a>
+<a class="text-primary border-b-2 border-primary pb-2 px-2 hover:bg-surface-container-low transition-colors font-semibold" href="#">RFQs</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 pb-2" href="#">Quotes</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 pb-2" href="#">Analysis</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 pb-2" href="#">PO</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar (on_left configuration simulated here for layout) -->
+<div class="hidden lg:flex items-center border border-outline-variant rounded px-3 py-1.5 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none font-data-mono text-data-mono text-on-surface placeholder-on-surface-variant w-48 focus:ring-0 p-0" placeholder="Search portfolio..." type="text">
+</div>
+<button class="hidden md:flex items-center justify-center border border-outline text-on-surface px-4 py-1.5 font-label-caps text-label-caps hover:bg-surface-container-low transition-colors scale-95 duration-100 transition-transform">
+                Export Map
+            </button>
+<button class="bg-primary text-on-primary px-4 py-1.5 font-label-caps text-label-caps border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors scale-95 duration-100 transition-transform">
+                Execute PO
+            </button>
+<div class="flex gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+</button>
+</div>
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, professional circular profile picture of an industrial manager in a crisp white shirt, neutral background, studio lighting, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxW33rQYew4UXXJXkey99fjlWqvSnEtRHryNy7UkikzczkCSirdKD9i8Cc8y15M2A2zI8MSIVD9xgxqOLpVGdbmqVYJ7dscQuhVODGMXXGxCfNhsU1LmyPEE081mpuiSqWieQmAac3D6nn3yLoNllcSKOrairGsrRVl39XeJo20s9FF52Y-yqvmgZwP5O-ahpfdeGNUh3Flt3uBdwla2abmWA7JnSe0QfcsQubAM4wuh0wOl4yypIo">
+</div>
+</nav>
+<!-- Main Workspace -->
+<main class="flex-1 mt-16 flex flex-col md:flex-row relative">
+<!-- Left Panel: Context & Filters -->
+<aside class="w-full md:w-80 border-r border-outline-variant bg-surface-bright flex flex-col h-[calc(100vh-4rem)] sticky top-16 shrink-0 z-10 overflow-y-auto">
+<div class="p-gutter border-b border-outline-variant">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Portfolio Map</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Spatial overview of all active sourcing requests across functional stages.</p>
+</div>
+<div class="p-gutter border-b border-outline-variant">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                    VIEW FILTERS
+                </h2>
+<div class="space-y-4">
+<div>
+<label class="font-data-mono text-data-mono text-on-surface block mb-1">Commodity Group</label>
+<select class="w-full bg-transparent border border-outline-variant rounded-none font-data-mono text-data-mono p-2 focus:border-primary focus:ring-0">
+<option>All Commodities</option>
+<option>Machined Parts</option>
+<option>Electronic Components</option>
+<option>Raw Materials</option>
+</select>
+</div>
+<div>
+<label class="font-data-mono text-data-mono text-on-surface block mb-1">Urgency Level</label>
+<div class="flex gap-2">
+<button class="flex-1 border border-outline-variant py-1 font-label-caps text-label-caps hover:bg-surface-container-low">High</button>
+<button class="flex-1 border border-outline-variant py-1 font-label-caps text-label-caps hover:bg-surface-container-low bg-surface-container-high border-outline">Med</button>
+<button class="flex-1 border border-outline-variant py-1 font-label-caps text-label-caps hover:bg-surface-container-low">Low</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-gutter flex-1">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">analytics</span>
+                    SUMMARY METRICS
+                </h2>
+<div class="grid grid-cols-2 gap-px bg-outline-variant border border-outline-variant">
+<div class="bg-surface-bright p-3">
+<div class="font-data-mono text-data-mono text-on-surface-variant mb-1">Active RFQs</div>
+<div class="font-headline-md text-headline-md">42</div>
+</div>
+<div class="bg-surface-bright p-3">
+<div class="font-data-mono text-data-mono text-on-surface-variant mb-1">Pending Quotes</div>
+<div class="font-headline-md text-headline-md">18</div>
+</div>
+<div class="bg-surface-bright p-3">
+<div class="font-data-mono text-data-mono text-on-surface-variant mb-1">Critical Path</div>
+<div class="font-headline-md text-headline-md text-error">5</div>
+</div>
+<div class="bg-surface-bright p-3">
+<div class="font-data-mono text-data-mono text-on-surface-variant mb-1">Avg Cycle Time</div>
+<div class="font-headline-md text-headline-md">14d</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Panel: Radar Field Canvas -->
+<div class="flex-1 relative bg-surface-container-lowest h-[calc(100vh-4rem)] overflow-hidden flex flex-col">
+<!-- Axis Labels (X: Stage, Y: Implicit Urgency/Value) -->
+<div class="absolute top-0 left-0 w-full h-8 border-b border-outline-variant flex z-20 bg-surface-bright/90 backdrop-blur">
+<div class="flex-1 flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant border-r border-outline-variant">Drafting</div>
+<div class="flex-1 flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant border-r border-outline-variant">Review</div>
+<div class="flex-1 flex items-center justify-center font-label-caps text-label-caps text-primary border-r border-outline-variant bg-primary-fixed/20">Sent to Suppliers</div>
+<div class="flex-1 flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant border-r border-outline-variant">Awaiting Quotes</div>
+<div class="flex-1 flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant">Analysis &amp; Award</div>
+</div>
+<!-- Interactive Map Area -->
+<div class="flex-1 relative radar-field w-full h-full pt-8 p-6 overflow-auto">
+<!-- Axis lines to reinforce structure -->
+<div class="absolute left-1/5 top-8 bottom-0 w-px bg-outline-variant border-r border-dashed"></div>
+<div class="absolute left-2/5 top-8 bottom-0 w-px bg-outline-variant border-r border-dashed"></div>
+<div class="absolute left-3/5 top-8 bottom-0 w-px bg-outline-variant border-r border-dashed"></div>
+<div class="absolute left-4/5 top-8 bottom-0 w-px bg-outline-variant border-r border-dashed"></div>
+<!-- Item 1: High Urgency, Sent -->
+<div class="absolute left-[52%] top-[15%] w-64 bg-surface border border-outline shadow-sm hover:border-primary hover:z-30 transition-all cursor-pointer group">
+<div class="p-2 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<span class="font-data-mono text-data-mono font-bold">RFQ-2024-089</span>
+<div class="w-2 h-2 bg-error"></div>
+</div>
+<div class="p-3">
+<div class="font-body-md text-body-md font-semibold mb-1 truncate">Titanium Fasteners M8</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">STAGE</div>
+<div class="font-data-mono text-data-mono text-primary">Sent to Suppliers</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-on-surface-variant">COMPLETION</div>
+<div class="font-data-mono text-data-mono">45%</div>
+</div>
+</div>
+<!-- Progress bar -->
+<div class="w-full h-1 bg-surface-container mt-2">
+<div class="h-full bg-primary" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+<!-- Item 2: Medium Urgency, Awaiting -->
+<div class="absolute left-[70%] top-[40%] w-64 bg-surface border border-outline-variant hover:border-primary hover:z-30 transition-all cursor-pointer group">
+<div class="p-2 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<span class="font-data-mono text-data-mono">RFQ-2024-091</span>
+<div class="w-2 h-2 bg-secondary-container status-marker-active"></div>
+</div>
+<div class="p-3">
+<div class="font-body-md text-body-md font-semibold mb-1 truncate">Aluminum Heat Sinks</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">STAGE</div>
+<div class="font-data-mono text-data-mono">Awaiting Quotes</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-on-surface-variant">COMPLETION</div>
+<div class="font-data-mono text-data-mono">60%</div>
+</div>
+</div>
+<div class="w-full h-1 bg-surface-container mt-2">
+<div class="h-full bg-secondary-container" style="width: 60%;"></div>
+</div>
+</div>
+</div>
+<!-- Item 3: Low Urgency, Drafting -->
+<div class="absolute left-[8%] top-[70%] w-64 bg-surface-container-lowest border border-outline-variant opacity-80 hover:opacity-100 hover:border-primary hover:z-30 transition-all cursor-pointer group">
+<div class="p-2 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<span class="font-data-mono text-data-mono text-on-surface-variant">RFQ-2024-102</span>
+<div class="w-2 h-2 bg-tertiary"></div>
+</div>
+<div class="p-3">
+<div class="font-body-md text-body-md font-semibold mb-1 truncate text-on-surface-variant">Standard PCB Batch</div>
+<div class="flex justify-between items-end mt-2">
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">STAGE</div>
+<div class="font-data-mono text-data-mono">Drafting</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-on-surface-variant">COMPLETION</div>
+<div class="font-data-mono text-data-mono">15%</div>
+</div>
+</div>
+<div class="w-full h-1 bg-surface-container mt-2">
+<div class="h-full bg-tertiary" style="width: 15%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

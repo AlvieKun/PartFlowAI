@@ -1,0 +1,311 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - Visual Bid Leveling</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e3e2e1",
+                        "primary-fixed": "#ffdbd1",
+                        "inverse-primary": "#ffb5a0",
+                        "surface-container": "#eeeeed",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dadad9",
+                        "secondary-fixed-dim": "#aed500",
+                        "inverse-surface": "#2f3130",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#862201",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#dfc0b7",
+                        "surface-container-high": "#e9e8e7",
+                        "inverse-on-surface": "#f1f0f0",
+                        "on-secondary-fixed": "#171e00",
+                        "background": "#faf9f8",
+                        "on-secondary-container": "#576c00",
+                        "error-container": "#ffdad6",
+                        "primary": "#a43716",
+                        "outline": "#8b716a",
+                        "on-surface-variant": "#58423c",
+                        "on-secondary-fixed-variant": "#3d4d00",
+                        "surface-container-highest": "#e3e2e1",
+                        "secondary-fixed": "#c8f323",
+                        "secondary-container": "#c8f323",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-fixed": "#3b0900",
+                        "on-primary-container": "#fffbff",
+                        "secondary": "#526600",
+                        "primary-container": "#c54f2c",
+                        "surface": "#faf9f8",
+                        "surface-container-low": "#f4f3f2",
+                        "tertiary-container": "#757474",
+                        "tertiary": "#5d5c5b",
+                        "surface-tint": "#a73918",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#faf9f8",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "on-tertiary-container": "#f7feff",
+                        "on-background": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "grid-cols": "12",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["15px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Grid background for the scatter plot */
+        .technical-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, #dfc0b7 1px, transparent 1px),
+                linear-gradient(to bottom, #dfc0b7 1px, transparent 1px);
+            opacity: 0.3;
+        }
+
+        /* Marker pulse effect */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(200, 243, 35, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(200, 243, 35, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(200, 243, 35, 0); }
+        }
+        .optimal-marker {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar JSON Injection -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">PartFlow</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Intake</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Requirements</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Suppliers</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">RFQs</a>
+<a class="text-primary border-b-2 border-primary pb-1" href="#">Quotes</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Analysis</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">PO</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded transition-colors" title="notifications">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded transition-colors" title="settings">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<button class="border border-outline text-on-surface px-4 py-2 hover:bg-surface-container-low transition-colors font-data-mono text-data-mono flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Map
+            </button>
+<button class="bg-primary text-on-primary px-4 py-2 hover:bg-surface-tint transition-colors font-data-mono text-data-mono flex items-center gap-2">
+                Execute PO <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full ml-2 border border-outline-variant object-cover" data-alt="A small, circular profile picture of an industrial engineer in a bright, modern office setting. High-key lighting, minimalist aesthetic with warm neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8pOstic2HsQRoYMpP8tvrOiCDAFJHXNWOZPqL9ZYJnzQGbEGefb6Xpk6mEfVEG_pwmYxtPDlPLMOzbsTt0yKicCyXgiXTaYy1ofz9IOiRQBFIbxxAXIFzxD7wGYorK5gTdl0alk1YHm5QOnnNZbSgtH8B5JLBXHhTG9nlYz4j4l7FnBTh18wRzZ83COi_tXM8u2ukR2Ghc3OKiC0tQpua92RCe6ccXd4YhD_DNUYvnZmlUleVLdSr">
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 p-margin-desktop max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Context Header & Filters (Sidebar on desktop) -->
+<aside class="col-span-1 lg:col-span-3 flex flex-col gap-6">
+<div class="border-b border-outline-variant pb-4">
+<div class="font-data-mono text-data-mono text-tertiary mb-2 uppercase tracking-widest">Workspace / Quotes</div>
+<h1 class="font-headline-lg text-headline-lg mb-2 text-on-surface">Visual Bid Leveling</h1>
+<p class="text-on-surface-variant text-body-md">Spatial comparison of supplier value based on lead time and cost tradeoffs.</p>
+</div>
+<!-- Requirement Context -->
+<div class="border border-outline-variant p-4 bg-surface-container-lowest">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-3 flex items-center justify-between">
+<span>Part Target</span>
+<span class="material-symbols-outlined text-[16px]">precision_manufacturing</span>
+</div>
+<div class="font-data-mono text-data-mono mb-1">MCH-492-B</div>
+<div class="text-on-surface-variant mb-4">6061-T6 Aluminum Housing</div>
+<div class="h-px bg-outline-variant w-full mb-4"></div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="font-label-caps text-label-caps text-tertiary mb-1">Target Qty</div>
+<div class="font-data-mono text-data-mono">5,000 u</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-tertiary mb-1">Target Date</div>
+<div class="font-data-mono text-data-mono">Oct 12, 2024</div>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="border border-outline-variant p-4">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4">Landscape Legend</div>
+<div class="flex items-center gap-3 mb-3">
+<div class="w-3 h-3 bg-secondary-container border border-secondary rounded-sm optimal-marker"></div>
+<span class="font-data-mono text-data-mono">Optimal Zone</span>
+</div>
+<div class="flex items-center gap-3 mb-3">
+<div class="w-3 h-3 bg-primary-fixed border border-primary rounded-sm"></div>
+<span class="font-data-mono text-data-mono">High Cost Risk</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 bg-surface-variant border border-outline rounded-sm"></div>
+<span class="font-data-mono text-data-mono">Baseline Option</span>
+</div>
+</div>
+</aside>
+<!-- Visualization Canvas -->
+<section class="col-span-1 lg:col-span-9 flex flex-col min-h-[600px] border border-outline-variant bg-surface-container-lowest relative">
+<!-- Axis Labels -->
+<div class="absolute top-4 left-10 font-label-caps text-label-caps text-on-surface-variant rotate-[-90deg] origin-left z-10 bg-surface-container-lowest px-2 border border-outline-variant">
+                Unit Cost (High)
+            </div>
+<div class="absolute bottom-10 left-4 font-label-caps text-label-caps text-on-surface-variant rotate-[-90deg] origin-left z-10 bg-surface-container-lowest px-2 border border-outline-variant">
+                Unit Cost (Low)
+            </div>
+<div class="absolute bottom-4 left-12 font-label-caps text-label-caps text-on-surface-variant z-10 bg-surface-container-lowest px-2 border border-outline-variant">
+                Lead Time (Fast)
+            </div>
+<div class="absolute bottom-4 right-4 font-label-caps text-label-caps text-on-surface-variant z-10 bg-surface-container-lowest px-2 border border-outline-variant">
+                Lead Time (Slow)
+            </div>
+<!-- The Grid Area -->
+<div class="flex-1 relative m-8 ml-16 mb-12 border-l border-b border-outline technical-grid">
+<!-- Quadrant Dividers -->
+<div class="absolute top-1/2 left-0 w-full h-px bg-outline border-dashed opacity-50"></div>
+<div class="absolute top-0 left-1/2 h-full w-px bg-outline border-dashed opacity-50"></div>
+<!-- Sweet Spot Zone -->
+<div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-secondary-container opacity-10 border-t border-r border-secondary"></div>
+<!-- Supplier Nodes -->
+<!-- 1. Apex Precision (Optimal) -->
+<div class="absolute bottom-[35%] left-[25%] -translate-x-1/2 translate-y-1/2 group z-30 cursor-pointer">
+<!-- Connecting line to target requirements (represented by origin/axes) -->
+<svg class="absolute -z-10 pointer-events-none" style="top:5px; right:5px; width:200px; height:150px; overflow:visible;">
+<path d="M 0,0 L 50,-50 L 150,-50" fill="none" stroke="#aed500" stroke-dasharray="4 2" stroke-width="1"></path>
+</svg>
+<div class="w-4 h-4 bg-secondary border-2 border-on-primary rounded-sm shadow-[0_0_0_2px_#526600] optimal-marker transition-transform group-hover:scale-125"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 font-data-mono text-data-mono bg-surface-container-lowest px-2 py-1 border border-outline-variant whitespace-nowrap text-secondary font-bold">
+                        Apex Precision
+                    </div>
+<!-- Tooltip Balloon (Compact Quote) -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-48 bg-inverse-surface text-inverse-on-surface p-3 border border-outline opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-sm">
+<div class="font-data-mono text-[10px] text-tertiary-fixed-dim uppercase border-b border-surface-variant pb-1 mb-2">Quote Summary</div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-data-mono text-[12px]">Price/u</span>
+<span class="font-data-mono text-[13px] text-secondary-fixed">$4.12</span>
+</div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-data-mono text-[12px]">Lead</span>
+<span class="font-data-mono text-[13px] text-secondary-fixed">14 Days</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-[12px]">MOQ</span>
+<span class="font-data-mono text-[13px]">1,000</span>
+</div>
+<!-- Little triangle pointing down -->
+<div class="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-inverse-surface"></div>
+</div>
+</div>
+<!-- 2. Global Machining (High Cost, Fast) -->
+<div class="absolute top-[20%] left-[15%] -translate-x-1/2 -translate-y-1/2 group z-20 cursor-pointer">
+<div class="w-3 h-3 bg-primary border-2 border-on-primary rounded-sm shadow-[0_0_0_1px_#a43716] transition-transform group-hover:scale-125"></div>
+<div class="absolute top-5 left-1/2 -translate-x-1/2 font-data-mono text-data-mono bg-surface-container-lowest px-2 py-1 border border-outline-variant whitespace-nowrap text-on-surface">
+                        Global Machining
+                    </div>
+<!-- Tooltip Balloon -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 bg-surface text-on-surface p-3 border border-primary opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-sm z-50">
+<div class="font-data-mono text-[10px] text-tertiary uppercase border-b border-outline-variant pb-1 mb-2">Quote Summary</div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-data-mono text-[12px]">Price/u</span>
+<span class="font-data-mono text-[13px] text-primary">$8.45</span>
+</div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-data-mono text-[12px]">Lead</span>
+<span class="font-data-mono text-[13px] text-secondary">8 Days</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-[12px]">MOQ</span>
+<span class="font-data-mono text-[13px]">500</span>
+</div>
+</div>
+</div>
+<!-- 3. TechSource (Low Cost, Slow) -->
+<div class="absolute bottom-[15%] right-[20%] translate-x-1/2 translate-y-1/2 group z-20 cursor-pointer">
+<!-- Connecting line showing offset -->
+<svg class="absolute -z-10 pointer-events-none" style="top:5px; left:-150px; width:150px; height:10px; overflow:visible;">
+<path d="M 0,0 L 150,0" fill="none" stroke="#8b716a" stroke-dasharray="2 2" stroke-width="1"></path>
+</svg>
+<div class="w-3 h-3 bg-surface-variant border-2 border-on-primary rounded-sm shadow-[0_0_0_1px_#8b716a] transition-transform group-hover:scale-125"></div>
+<div class="absolute top-5 left-1/2 -translate-x-1/2 font-data-mono text-data-mono bg-surface-container-lowest px-2 py-1 border border-outline-variant whitespace-nowrap text-on-surface-variant">
+                        TechSource
+                    </div>
+<!-- Tooltip Balloon -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-48 bg-surface text-on-surface p-3 border border-outline opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-sm z-50">
+<div class="font-data-mono text-[10px] text-tertiary uppercase border-b border-outline-variant pb-1 mb-2">Quote Summary</div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-data-mono text-[12px]">Price/u</span>
+<span class="font-data-mono text-[13px] text-secondary">$3.10</span>
+</div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-data-mono text-[12px]">Lead</span>
+<span class="font-data-mono text-[13px] text-primary">45 Days</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-data-mono text-[12px]">MOQ</span>
+<span class="font-data-mono text-[13px]">10,000</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

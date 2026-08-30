@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - Spatial Workflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#3d4d00",
+                        "surface-container": "#eeeeed",
+                        "secondary-fixed-dim": "#aed500",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f0f0",
+                        "on-primary-fixed": "#3b0900",
+                        "on-background": "#1a1c1c",
+                        "surface-container-high": "#e9e8e7",
+                        "on-secondary": "#ffffff",
+                        "background": "#faf9f8",
+                        "on-surface": "#1a1c1c",
+                        "outline-variant": "#dfc0b7",
+                        "surface": "#faf9f8",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#a43716",
+                        "primary-container": "#c54f2c",
+                        "tertiary-fixed": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#576c00",
+                        "secondary-container": "#c8f323",
+                        "on-primary-container": "#fffbff",
+                        "outline": "#8b716a",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#58423c",
+                        "inverse-surface": "#2f3130",
+                        "surface-dim": "#dadad9",
+                        "on-primary-fixed-variant": "#862201",
+                        "on-tertiary-container": "#f7feff",
+                        "surface-variant": "#e3e2e1",
+                        "inverse-primary": "#ffb5a0",
+                        "tertiary": "#5d5c5b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#171e00",
+                        "secondary": "#526600",
+                        "tertiary-container": "#757474",
+                        "secondary-fixed": "#c8f323",
+                        "surface-bright": "#faf9f8",
+                        "surface-container-highest": "#e3e2e1",
+                        "surface-tint": "#a73918",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface-container-low": "#f4f3f2",
+                        "primary-fixed": "#ffdbd1",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "grid-cols": "12",
+                        "margin-mobile": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["15px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; background-color: #faf9f8; color: #1a1c1c; }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(139, 113, 106, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 113, 106, 0.1) 1px, transparent 1px);
+        }
+        .connection-line {
+            position: absolute;
+            z-index: 0;
+            border-top: 1px solid #8b716a;
+            transform-origin: left center;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col relative overflow-hidden grid-bg">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline z-50 sticky top-0">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-full">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">PartFlow</div>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Sourcing</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Inventory</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Analytics</a>
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-body-md text-body-md opacity-80 transition-opacity" href="#">Orders</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 py-2 font-label-caps text-label-caps uppercase tracking-widest border border-primary hover:bg-surface-tint transition-colors">New Request</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A minimalist, monochromatic user avatar placeholder image in a stark white and charcoal palette. Simple geometric representation of a person, conveying an industrial and professional identity. Studio lighting, sharp focus, clean lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs6BXhbhrWguJKmGetowQJluME-R4L-0yHxURm4AJTjw36kFuIN2ivBmsxahMPXn5sEY3_H33VcNzSOT2srChI0UKXgRlITt9NNfFd08Lf3ldqB17F27WYfGt_5eIRsxeDwCgNOR9tSQzZ8iv2txU_m8rh6_kivXQCDt7B48Df4QIawLURFFwy_xksj_BDAmIHWH2_BG8HTu-RwTGER2S02rO6AEPNgEVJG77dcqQUrlgFLSZHiIId">
+</div>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden relative">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline docked left-0 h-full w-20 md:w-64 flex flex-col sticky top-0 py-margin-desktop z-40 hidden md:flex">
+<div class="px-6 mb-8 flex flex-col items-start">
+<div class="w-12 h-12 mb-4 bg-surface border border-outline flex items-center justify-center">
+<img alt="Organization Logo" class="w-full h-full object-cover" data-alt="A stark, minimalist organization logo featuring abstract geometric shapes resembling interlocking industrial gears or nodes. High contrast black and white with a single terracotta accent. Technical drawing style, clean and precise vector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6ScmCV0m_xJYn-PuPZuvq3Jr9ACOGtgBOpfR7dvXTECWhhCPh1ne7OK8Jl6cttEyGkKojHUllhekltIFN3-VJRpvWXg2r7R3oDiPi-V1hGZe51h4Tjb_0LcySaccJYVI8gInMKz48G-Q0g-Dzy3o_9Fzi6btHE4HhY1ZRqoBQxFSNxNYYAIP5fE1nc-fjJ4QVWhAudZAz5GNXg1xk1_aJSrk67kn6B2ngM_GOZJ9eh3jLdMWeIQv">
+</div>
+<div class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface font-bold">PartFlow HQ</div>
+<div class="font-data-mono text-data-mono text-tertiary">Terminal 01</div>
+</div>
+<div class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="map">map</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Map</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-inverse-primary font-bold bg-surface-bright dark:bg-surface-dim border-r-4 border-primary translate-x-1 transition-transform duration-150 group" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Nodes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="factory">factory</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Suppliers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Logistics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Archives</span>
+</a>
+</div>
+<div class="px-4 mt-auto space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="help_outline">help_outline</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="code">code</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">API</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas (Spatial Layout) -->
+<main class="flex-1 relative overflow-auto p-margin-desktop min-h-[800px]">
+<!-- Context Header -->
+<div class="absolute top-margin-desktop left-margin-desktop z-20 pointer-events-none">
+<div class="font-data-mono text-data-mono text-tertiary mb-2 uppercase tracking-widest flex items-center gap-2">
+<span>Workflow</span> <span class="text-outline">/</span> <span>Spatial Routing</span> <span class="text-outline">/</span> <span class="text-primary">REQ-8942</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold mb-4">Supplier Routing Matrix</h1>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container border border-secondary text-secondary-fixed-dim font-label-caps text-label-caps uppercase tracking-widest">
+<span class="w-2 h-2 bg-secondary-fixed-dim rounded-none"></span> Simulated Outreach Active
+                </div>
+</div>
+<!-- Spatial Nodes Container -->
+<div class="relative w-full h-full flex items-center justify-center mt-20 z-10" id="spatial-canvas">
+<!-- Central Node -->
+<div class="absolute left-1/4 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-surface border-2 border-primary w-64 p-6 shadow-none hover:border-surface-tint transition-colors z-20 cursor-pointer group" id="node-center">
+<div class="flex items-center justify-between mb-4 border-b border-outline pb-2">
+<span class="font-data-mono text-data-mono font-bold text-primary">REQ-8942</span>
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+</div>
+<div class="font-headline-md text-headline-md mb-2 text-on-surface">Precision Valves</div>
+<div class="font-data-mono text-data-mono text-tertiary flex flex-col gap-1">
+<div class="flex justify-between"><span>QTY:</span><span class="text-on-surface">5,000</span></div>
+<div class="flex justify-between"><span>MAT:</span><span class="text-on-surface">Titanium Gr.5</span></div>
+<div class="flex justify-between"><span>DUE:</span><span class="text-on-surface">2024-11-15</span></div>
+</div>
+</div>
+<!-- Supplier Nodes -->
+<!-- Supplier A -->
+<div class="absolute right-1/4 top-1/4 transform translate-x-1/2 -translate-y-1/2 bg-surface border border-outline w-72 p-5 shadow-none hover:border-primary transition-all z-20 cursor-pointer supplier-node" id="node-supp-a" onmouseout="hidePreview('preview-a')" onmouseover="showPreview('preview-a')">
+<div class="flex justify-between items-start mb-3">
+<div class="font-headline-md text-headline-md text-on-surface text-lg">Apex Machining Co.</div>
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="factory">factory</span>
+</div>
+<div class="font-data-mono text-data-mono text-tertiary mb-4 text-xs">
+                        ID: SUP-102 • Match: 94%
+                    </div>
+<div class="flex items-center gap-2 bg-surface-container p-2 border border-outline-variant font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]" data-icon="mark_email_read">mark_email_read</span>
+                        Ready to Send
+                    </div>
+</div>
+<!-- Supplier B -->
+<div class="absolute right-1/4 top-1/2 transform translate-x-1/2 -translate-y-1/2 bg-surface border border-outline w-72 p-5 shadow-none hover:border-primary transition-all z-20 cursor-pointer supplier-node" id="node-supp-b" onmouseout="hidePreview('preview-b')" onmouseover="showPreview('preview-b')">
+<div class="flex justify-between items-start mb-3">
+<div class="font-headline-md text-headline-md text-on-surface text-lg">Global Metals Inc.</div>
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="factory">factory</span>
+</div>
+<div class="font-data-mono text-data-mono text-tertiary mb-4 text-xs">
+                        ID: SUP-445 • Match: 88%
+                    </div>
+<div class="flex items-center gap-2 bg-surface-container p-2 border border-outline-variant font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="edit_document">edit_document</span>
+                        Drafting RFQ
+                    </div>
+</div>
+<!-- Supplier C -->
+<div class="absolute right-1/4 top-3/4 transform translate-x-1/2 -translate-y-1/2 bg-surface border border-outline w-72 p-5 shadow-none hover:border-primary transition-all z-20 cursor-pointer supplier-node" id="node-supp-c" onmouseout="hidePreview('preview-c')" onmouseover="showPreview('preview-c')">
+<div class="flex justify-between items-start mb-3">
+<div class="font-headline-md text-headline-md text-on-surface text-lg">Nexus Fabrication</div>
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="factory">factory</span>
+</div>
+<div class="font-data-mono text-data-mono text-tertiary mb-4 text-xs">
+                        ID: SUP-789 • Match: 82%
+                    </div>
+<div class="flex items-center gap-2 bg-surface-container p-2 border border-outline-variant font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span>
+                        Awaiting Review
+                    </div>
+</div>
+</div>
+<!-- RFQ Preview Pane (Hidden by default, shown on hover) -->
+<div class="absolute top-margin-desktop right-margin-desktop w-80 bg-surface border border-outline shadow-none p-6 z-30 transition-opacity duration-300 opacity-0 pointer-events-none" id="rfq-preview-container">
+<div class="border-b border-outline pb-2 mb-4 flex justify-between items-center">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-primary">Simulated Payload</span>
+<span class="font-data-mono text-data-mono text-xs text-tertiary" id="preview-target">TARGET: N/A</span>
+</div>
+<div class="font-data-mono text-data-mono text-sm leading-relaxed text-on-surface bg-surface-container p-4 border border-outline-variant" id="preview-content">
+                    Hover over a supplier node to view the generated RFQ body matrix.
+                </div>
+</div>
+<!-- SVG for drawing connecting lines -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" id="lines-svg">
+<!-- Lines will be drawn here by JS -->
+</svg>
+</main>
+</div>
+<script>
+        // Simple JS to draw lines between nodes
+        function drawLines() {
+            const svg = document.getElementById('lines-svg');
+            const center = document.getElementById('node-center');
+            const supps = ['node-supp-a', 'node-supp-b', 'node-supp-c'];
+            
+            svg.innerHTML = ''; // Clear existing
+            
+            const centerRect = center.getBoundingClientRect();
+            const canvasRect = svg.getBoundingClientRect();
+            
+            const startX = centerRect.right - canvasRect.left;
+            const startY = centerRect.top + (centerRect.height / 2) - canvasRect.top;
+
+            supps.forEach(suppId => {
+                const node = document.getElementById(suppId);
+                const rect = node.getBoundingClientRect();
+                
+                const endX = rect.left - canvasRect.left;
+                const endY = rect.top + (rect.height / 2) - canvasRect.top;
+
+                // Draw a simple path (could be a curve for better aesthetics)
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const d = `M ${startX} ${startY} C ${startX + 100} ${startY}, ${endX - 100} ${endY}, ${endX} ${endY}`;
+                
+                path.setAttribute('d', d);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#8b716a'); // outline color
+                path.setAttribute('stroke-width', '1');
+                path.setAttribute('stroke-dasharray', '4 4'); // Technical dashed look
+                
+                svg.appendChild(path);
+            });
+        }
+
+        // Draw initially and on resize
+        window.addEventListener('load', drawLines);
+        window.addEventListener('resize', drawLines);
+
+        // Preview Logic
+        const previews = {
+            'preview-a': {
+                target: 'SUP-102 (Apex)',
+                content: `> SYS.MSG.INIT<br>> REF: REQ-8942<br>> MAT: Titanium Gr.5<br>> QTY: 5000<br>---<br>Requesting quote based on previous contract terms (CT-2023-08). Specs attached. Required delivery: 2024-11-15.`
+            },
+            'preview-b': {
+                target: 'SUP-445 (Global)',
+                content: `> SYS.MSG.INIT<br>> REF: REQ-8942<br>> MAT: Titanium Gr.5<br>> QTY: 5000<br>---<br>[DRAFTING IN PROGRESS]<br>Analyzing historical pricing variance... adjusting volume discount tiers based on current market index.`
+            },
+            'preview-c': {
+                target: 'SUP-789 (Nexus)',
+                content: `> SYS.MSG.INIT<br>> REF: REQ-8942<br>> MAT: Titanium Gr.5<br>> QTY: 5000<br>---<br>New vendor RFQ template loaded. Standard NDA terms apply. Please provide detailed breakdown of tooling vs unit costs.`
+            }
+        };
+
+        function showPreview(id) {
+            const container = document.getElementById('rfq-preview-container');
+            const targetEl = document.getElementById('preview-target');
+            const contentEl = document.getElementById('preview-content');
+            
+            targetEl.textContent = 'TARGET: ' + previews[id].target;
+            contentEl.innerHTML = previews[id].content;
+            
+            container.classList.remove('opacity-0');
+            container.classList.add('opacity-100');
+        }
+
+        function hidePreview(id) {
+            const container = document.getElementById('rfq-preview-container');
+            container.classList.remove('opacity-100');
+            container.classList.add('opacity-0');
+        }
+    </script>
+</body></html>

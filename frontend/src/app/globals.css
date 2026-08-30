@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f8;
+  --foreground: #1a1c1c;
+  --paper: #faf9f8;
+  --paper-bright: #ffffff;
+  --paper-low: #f4f3f2;
+  --paper-high: #eeeeed;
+  --ink-muted: #58423c;
+  --line: #8b716a;
+  --line-soft: #dfc0b7;
+  --terracotta: #a43716;
+  --terracotta-light: #ffdbd1;
+  --lime: #c8f323;
+  --lime-ink: #3d4d00;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  color: var(--foreground);
+  background: var(--paper);
+  font-family: 'Hanken Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--terracotta-light); color: #3b0900; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-soft); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--line); }
+
+@layer utilities {
+  .font-display { font-family: 'Hanken Grotesk', sans-serif; }
+  .font-data { font-family: 'JetBrains Mono', monospace; }
+  .label-caps { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.2; letter-spacing: .06em; font-weight: 700; text-transform: uppercase; }
+  .data-mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.4; letter-spacing: .02em; }
+  .technical-grid { background-image: linear-gradient(to right, rgba(139,113,106,.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(139,113,106,.10) 1px, transparent 1px); background-size: 32px 32px; }
+  .hairline { border: 1px solid var(--line); }
+  .hairline-b { border-bottom: 1px solid var(--line-soft); }
+  .object-surface { background: var(--paper-bright); border: 1px solid var(--line); }
+  .ink-muted { color: var(--ink-muted); }
+  .terracotta { color: var(--terracotta); }
+  .bg-paper { background: var(--paper); }
+  .bg-paper-low { background: var(--paper-low); }
+  .bg-paper-high { background: var(--paper-high); }
+}

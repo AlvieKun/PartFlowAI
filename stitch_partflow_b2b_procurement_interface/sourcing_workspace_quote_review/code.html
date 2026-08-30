@@ -1,0 +1,375 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Supplier Responses - PartFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#3d4d00",
+                      "surface-container": "#eeeeed",
+                      "secondary-fixed-dim": "#aed500",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f1f0f0",
+                      "on-primary-fixed": "#3b0900",
+                      "on-background": "#1a1c1c",
+                      "surface-container-high": "#e9e8e7",
+                      "on-secondary": "#ffffff",
+                      "background": "#faf9f8",
+                      "on-surface": "#1a1c1c",
+                      "outline-variant": "#dfc0b7",
+                      "surface": "#faf9f8",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#a43716",
+                      "primary-container": "#c54f2c",
+                      "tertiary-fixed": "#e5e2e1",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#576c00",
+                      "secondary-container": "#c8f323",
+                      "on-primary-container": "#fffbff",
+                      "outline": "#8b716a",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "on-surface-variant": "#58423c",
+                      "inverse-surface": "#2f3130",
+                      "surface-dim": "#dadad9",
+                      "on-primary-fixed-variant": "#862201",
+                      "on-tertiary-container": "#f7feff",
+                      "surface-variant": "#e3e2e1",
+                      "inverse-primary": "#ffb5a0",
+                      "tertiary": "#5d5c5b",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#171e00",
+                      "secondary": "#526600",
+                      "tertiary-container": "#757474",
+                      "secondary-fixed": "#c8f323",
+                      "surface-bright": "#faf9f8",
+                      "surface-container-highest": "#e3e2e1",
+                      "surface-tint": "#a73918",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "surface-container-low": "#f4f3f2",
+                      "primary-fixed": "#ffdbd1",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "primary-fixed-dim": "#ffb5a0",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-desktop": "32px",
+                      "grid-cols": "12",
+                      "margin-mobile": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-highest docked left-0 h-full w-20 md:w-64 border-r border-outline-variant dark:border-outline flat no shadows flex flex-col sticky top-0 py-margin-desktop z-40 hidden md:flex">
+<div class="px-gutter mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center shrink-0">
+<span class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface font-bold">PF</span>
+</div>
+<div class="hidden md:block">
+<div class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface">PartFlow HQ</div>
+<div class="font-data-mono text-data-mono text-tertiary">Terminal 01</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-unit">
+<ul class="space-y-unit">
+<li>
+<a class="flex items-center gap-3 px-gutter py-2 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Map</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-2 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Nodes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-2 text-primary dark:text-inverse-primary font-bold bg-surface-bright dark:bg-surface-dim border-r-4 border-primary translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Suppliers</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-2 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Logistics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-2 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Archives</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-unit mt-auto border-t border-outline-variant pt-4">
+<ul class="space-y-unit">
+<li>
+<a class="flex items-center gap-3 px-gutter py-2 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-2 text-tertiary dark:text-tertiary-fixed-dim hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">code</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest hidden md:block">API</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col w-full bg-background relative overflow-y-auto">
+<!-- TopNavBar (Mobile Only / Fallback for Context) -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin-desktop py-4 max-w-full md:hidden sticky top-0 z-30">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">PartFlow</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-primary-container">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-primary-container">settings</span>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-margin-desktop flex flex-col gap-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-outline-variant pb-6">
+<div>
+<div class="font-data-mono text-data-mono text-tertiary mb-2 flex items-center gap-2">
+<span>RFQ-2023-8902</span>
+<span class="text-tertiary-fixed-dim">/</span>
+<span>CNC Machining</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Supplier Responses</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-secondary-fixed-dim"></span>
+<span class="font-data-mono text-data-mono text-secondary">Status: Responses Received</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-body-md text-body-md px-6 py-2 rounded-DEFAULT border border-primary transition-colors flex items-center gap-2">
+                        Move to Bid Leveling
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Received Quotes -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Received</h2>
+<span class="font-data-mono text-data-mono text-tertiary">3 / 5 Providers</span>
+</div>
+<!-- Quote Object 1 -->
+<div class="bg-surface border border-outline-variant rounded-DEFAULT p-6 hover:border-primary transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-6 border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                                    Apex Manufacturing
+                                    <span class="material-symbols-outlined text-secondary-fixed-dim text-sm filled-icon">verified</span>
+</h3>
+<p class="font-data-mono text-data-mono text-tertiary mt-1">ID: SUP-092-A</p>
+</div>
+<div class="text-right">
+<div class="font-display-lg text-display-lg text-on-surface">$12,450</div>
+<div class="font-data-mono text-data-mono text-tertiary">Total Quoted</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="border-r border-outline-variant pr-4">
+<div class="font-data-mono text-data-mono text-tertiary mb-1">Lead Time</div>
+<div class="font-body-lg text-body-lg text-on-surface">14 Days</div>
+</div>
+<div class="border-r border-outline-variant px-4">
+<div class="font-data-mono text-data-mono text-tertiary mb-1">Req. Coverage</div>
+<div class="font-body-lg text-body-lg text-on-surface text-secondary-container">100% Match</div>
+</div>
+<div class="pl-4">
+<div class="font-data-mono text-data-mono text-tertiary mb-1">Material Origin</div>
+<div class="font-body-lg text-body-lg text-on-surface">Domestic (US)</div>
+</div>
+</div>
+</div>
+<!-- Quote Object 2 -->
+<div class="bg-surface border border-outline-variant rounded-DEFAULT p-6 hover:border-primary transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-6 border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Global Tech Precision</h3>
+<p class="font-data-mono text-data-mono text-tertiary mt-1">ID: SUP-114-G</p>
+</div>
+<div class="text-right">
+<div class="font-display-lg text-display-lg text-on-surface">$9,800</div>
+<div class="font-data-mono text-data-mono text-tertiary">Total Quoted</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="border-r border-outline-variant pr-4">
+<div class="font-data-mono text-data-mono text-tertiary mb-1">Lead Time</div>
+<div class="font-body-lg text-body-lg text-on-surface text-primary">28 Days</div>
+</div>
+<div class="border-r border-outline-variant px-4">
+<div class="font-data-mono text-data-mono text-tertiary mb-1">Req. Coverage</div>
+<div class="font-body-lg text-body-lg text-on-surface">94% Match</div>
+</div>
+<div class="pl-4">
+<div class="font-data-mono text-data-mono text-tertiary mb-1">Material Origin</div>
+<div class="font-body-lg text-body-lg text-on-surface">Imported (EU)</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Awaiting & Info -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Awaiting</h2>
+<span class="font-data-mono text-data-mono text-tertiary">2 Pending</span>
+</div>
+<!-- Awaiting Items -->
+<div class="bg-surface-container-low border border-outline-variant rounded-DEFAULT p-4 flex justify-between items-center opacity-70">
+<div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Nexus Machining Co.</div>
+<div class="font-data-mono text-data-mono text-tertiary">Viewed 2h ago</div>
+</div>
+<span class="material-symbols-outlined text-tertiary">schedule</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-DEFAULT p-4 flex justify-between items-center opacity-70">
+<div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Vertex Industrial</div>
+<div class="font-data-mono text-data-mono text-tertiary">Unopened</div>
+</div>
+<span class="material-symbols-outlined text-tertiary">mail</span>
+</div>
+<!-- Market Insights Module -->
+<div class="mt-8 border border-outline-variant p-6 bg-surface relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-dim"></div>
+<h3 class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface mb-4">Market Context</h3>
+<div class="space-y-4">
+<div class="flex justify-between border-b border-outline-variant pb-2">
+<span class="font-data-mono text-data-mono text-tertiary">Avg. Quoted Price</span>
+<span class="font-data-mono text-data-mono text-on-surface">$11,125</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant pb-2">
+<span class="font-data-mono text-data-mono text-tertiary">Hist. Target</span>
+<span class="font-data-mono text-data-mono text-on-surface">$10,500</span>
+</div>
+<div class="flex justify-between">
+<span class="font-data-mono text-data-mono text-tertiary">Avg. Lead Time</span>
+<span class="font-data-mono text-data-mono text-on-surface">21 Days</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Quote Inspection - PartFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-background": "#1a1c1c",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3d4d00",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "surface-container": "#eeeeed",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#a73918",
+                    "outline-variant": "#dfc0b7",
+                    "on-secondary-fixed": "#171e00",
+                    "secondary-container": "#c8f323",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "surface-bright": "#faf9f8",
+                    "inverse-on-surface": "#f1f0f0",
+                    "outline": "#8b716a",
+                    "primary-container": "#c54f2c",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "surface": "#faf9f8",
+                    "surface-container-high": "#e9e8e7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#862201",
+                    "secondary": "#526600",
+                    "on-primary-fixed": "#3b0900",
+                    "on-surface-variant": "#58423c",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f3130",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#ffb5a0",
+                    "on-surface": "#1a1c1c",
+                    "surface-variant": "#e3e2e1",
+                    "secondary-fixed": "#c8f323",
+                    "on-secondary-container": "#576c00",
+                    "on-tertiary-container": "#f7feff",
+                    "tertiary": "#5d5c5b",
+                    "primary-fixed": "#ffdbd1",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#a43716",
+                    "surface-container-low": "#f4f3f2",
+                    "surface-dim": "#dadad9",
+                    "tertiary-container": "#757474",
+                    "secondary-fixed-dim": "#aed500",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-highest": "#e3e2e1",
+                    "background": "#faf9f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "grid-cols": "12",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "data-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "body-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-caps": [
+                            "JetBrains Mono"
+                    ],
+                    "display-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "body-md": [
+                            "Hanken Grotesk"
+                    ]
+            },
+            "fontSize": {
+                    "data-mono": [
+                            "13px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "0.06em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "15px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Grid and lines */
+        .technical-grid {
+            background-size: 20px 20px;
+            background-image: 
+                linear-gradient(to right, rgba(139, 113, 106, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 113, 106, 0.05) 1px, transparent 1px);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dfc0b7;
+            border-radius: 0px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b716a;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md technical-grid antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant">
+<!-- Brand & Nav -->
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2 tracking-tight" href="#">
+<span class="material-symbols-outlined fill text-[28px]" data-icon="hub">hub</span>
+                PartFlow
+            </a>
+<div class="hidden md:flex gap-6 items-center pt-1">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 border-b-2 border-transparent" href="#">Intake</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 border-b-2 border-transparent" href="#">Requirements</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 border-b-2 border-transparent" href="#">Suppliers</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 border-b-2 border-transparent" href="#">RFQs</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-medium px-2" href="#">Quotes</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 border-b-2 border-transparent" href="#">Analysis</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 border-b-2 border-transparent" href="#">PO</a>
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="hidden lg:flex items-center gap-2 px-4 py-1.5 border border-outline text-on-surface hover:border-primary hover:text-primary transition-colors font-data-mono text-data-mono bg-transparent">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                Export Map
+            </button>
+<button class="flex items-center gap-2 px-4 py-1.5 bg-primary text-on-primary border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors font-data-mono text-data-mono">
+<span class="material-symbols-outlined text-[18px]" data-icon="receipt_long">receipt_long</span>
+                Execute PO
+            </button>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-sm scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-sm scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline ml-2">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A small, professional circular profile picture of an industrial engineer in a modern manufacturing setting, softly lit with cool white light, exuding competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm0_L347eH1acdKM5re5Vx_FUOviDDG-evzta2pnFw_1jQ-MmHtNQ9GLlY3S8isbANDHTFXj6UMYxbYwfUzJj1lcoU3H-DxE6LLPPuvHAyMvFVKDvnbYTfZcMAfwrWgtZ8pZy89_tGJsZ2ujnFysllO6gTMRmHYXJ-8aLnUElRwWMpwTkDOt30wduP2dWOdgZXhdE2B3tql39uO_5KmCVcEUfHqlWM5pe5lR_3zqmEiJ44MyZQfxs6">
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[64px] flex flex-col h-screen overflow-hidden bg-surface-container-lowest">
+<!-- Breadcrumbs & Header -->
+<header class="px-margin-desktop py-4 border-b border-outline-variant bg-surface flex justify-between items-end flex-shrink-0">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant font-data-mono text-label-caps mb-2 opacity-80">
+<a class="hover:text-primary transition-colors" href="#">QUOTES</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">RFQ-2023-8942</a>
+<span>/</span>
+<span class="text-on-surface font-bold">INSPECTION_SUP_4</span>
+</nav>
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-on-surface m-0 tracking-tight">Apex Precision Machining</h1>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant border border-outline-variant font-data-mono text-data-mono flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+                        AI EXTRACTED
+                    </span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline text-on-surface hover:border-error hover:text-error transition-colors font-data-mono text-data-mono flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="flag">flag</span>
+                    Flag Discrepancy
+                </button>
+<button class="px-6 py-2 bg-primary text-on-primary border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors font-data-mono text-data-mono flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="done_all">done_all</span>
+                    Save to Bid Leveling
+                </button>
+</div>
+</header>
+<!-- Split View Container -->
+<div class="flex-grow flex flex-col md:flex-row overflow-hidden relative">
+<!-- LEFT: Supplier Said (Raw Document) -->
+<section class="w-full md:w-1/2 h-full flex flex-col border-r border-outline-variant bg-surface">
+<div class="px-6 py-3 border-b border-outline-variant bg-surface-container-low flex justify-between items-center flex-shrink-0">
+<h2 class="font-data-mono text-data-mono text-on-surface font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary" data-icon="description">description</span>
+                        Supplier Source
+                    </h2>
+<div class="flex gap-2">
+<button class="text-tertiary hover:text-primary text-label-caps font-data-mono border border-transparent hover:border-outline-variant px-2 py-1 transition-all">RAW TEXT</button>
+<button class="text-on-surface font-bold text-label-caps font-data-mono border border-outline px-2 py-1 bg-surface shadow-sm">PDF VIEW</button>
+</div>
+</div>
+<div class="flex-grow overflow-auto p-6 relative bg-tertiary-fixed-dim/20">
+<!-- Faux PDF Container -->
+<div class="max-w-2xl mx-auto bg-surface-container-lowest border border-outline-variant shadow-sm p-8 min-h-full">
+<div class="flex justify-between items-start mb-12 border-b border-outline-variant pb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Apex Precision</h3>
+<p class="text-on-surface-variant font-data-mono text-[11px] leading-tight">
+                                    145 Industrial Blvd<br>
+                                    Detroit, MI 48201<br>
+                                    quotes@apexprecision.com
+                                </p>
+</div>
+<div class="text-right">
+<p class="font-data-mono text-label-caps text-tertiary mb-1">QUOTE REFERENCE</p>
+<p class="font-data-mono text-data-mono font-bold text-on-surface">APX-992-23</p>
+<p class="font-data-mono text-label-caps text-tertiary mt-2 mb-1">DATE</p>
+<p class="font-data-mono text-data-mono text-on-surface">Oct 24, 2023</p>
+</div>
+</div>
+<div class="mb-8">
+<p class="font-body-md text-body-md text-on-surface mb-4">Attn: Purchasing Dept, PartFlow Inc.</p>
+<p class="font-body-md text-body-md text-on-surface mb-4">Thank you for the opportunity to quote on RFQ-2023-8942. Please find our pricing and terms for the requested machined components below.</p>
+</div>
+<div class="absolute right-0 top-1/2 w-4 border-t-2 border-secondary-fixed opacity-0 group-hover:opacity-100 transition-opacity translate-x-full"></div><table class="w-full text-left border-collapse mb-8">
+<thead>
+<tr class="border-b-2 border-on-surface">
+<th class="py-2 pr-4 font-data-mono text-label-caps text-on-surface font-bold w-12">ITEM</th>
+<th class="py-2 pr-4 font-data-mono text-label-caps text-on-surface font-bold">DESCRIPTION</th>
+<th class="py-2 pr-4 font-data-mono text-label-caps text-on-surface font-bold text-right w-20">QTY</th>
+<th class="py-2 pl-4 font-data-mono text-label-caps text-on-surface font-bold text-right w-24">UNIT PRICE</th>
+</tr>
+</thead>
+<tbody class="font-data-mono text-data-mono text-on-surface">
+<!-- Highlighted area corresponding to extraction -->
+<tr class="border-b border-outline-variant bg-secondary-container/20 relative group cursor-pointer transition-colors hover:bg-secondary-container/40">
+<td class="py-3 pr-4 align-top">01</td>
+<td class="py-3 pr-4 align-top">
+<div class="font-bold mb-1">Housing, Main Assembly</div>
+<div class="text-[11px] text-tertiary">PN: HW-8842-REV-B</div>
+<div class="text-[11px] text-tertiary">Mat: Al 6061-T6</div>
+</td>
+<td class="py-3 pr-4 align-top text-right">500</td>
+<td class="py-3 pl-4 align-top text-right font-bold">$142.50</td>
+<!-- Connection Line Indicator -->
+</tr>
+<tr class="border-b border-outline-variant">
+<td class="py-3 pr-4 align-top">02</td>
+<td class="py-3 pr-4 align-top">
+<div class="font-bold mb-1">Bracket, Mounting</div>
+<div class="text-[11px] text-tertiary">PN: BR-102-REV-A</div>
+</td>
+<td class="py-3 pr-4 align-top text-right">1000</td>
+<td class="py-3 pl-4 align-top text-right">$18.75</td>
+</tr>
+</tbody>
+</table>
+<div class="border border-outline p-4 bg-surface-bright mt-12 text-sm font-body-md text-on-surface-variant">
+<h4 class="font-data-mono text-label-caps text-on-surface font-bold mb-2">TERMS &amp; CONDITIONS</h4>
+<ul class="list-disc pl-4 space-y-1">
+<li>Lead time: 6-8 weeks ARO for item 01, 4 weeks for item 02.</li>
+<li class="bg-secondary-container/20 py-0.5 px-1 -ml-1 inline-block border border-secondary-fixed/30 rounded-sm">Minimum Order Quantity (MOQ): 500 units for custom runs.</li>
+<li>Payment Terms: Net 30 days.</li>
+<li>Shipping: FOB Origin (Detroit).</li>
+<li>Quote valid for 30 days.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT: PartFlow Extracted (Structured Data) -->
+<section class="w-full md:w-1/2 h-full flex flex-col bg-background">
+<div class="px-6 py-3 border-b border-outline-variant bg-surface flex justify-between items-center flex-shrink-0">
+<h2 class="font-data-mono text-data-mono text-on-surface font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="data_object">data_object</span>
+                        PartFlow Extracted
+                    </h2>
+<span class="font-data-mono text-label-caps text-tertiary">CONFIDENCE SCORE: <span class="text-secondary font-bold">94%</span></span>
+</div>
+<div class="flex-grow overflow-auto p-6">
+<!-- Form Container -->
+<div class="max-w-2xl space-y-8">
+<!-- Header Data -->
+<div class="grid grid-cols-2 gap-x-8 gap-y-4 pb-6 border-b border-outline-variant">
+<div>
+<label class="block font-data-mono text-label-caps text-tertiary mb-1">SUPPLIER</label>
+<div class="relative">
+<input class="w-full bg-surface-bright border border-outline px-3 py-2 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary transition-colors" readonly="" type="text" value="Apex Precision Machining">
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="verified">verified</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-data-mono text-label-caps text-tertiary mb-1">QUOTE REF</label>
+<input class="w-full bg-surface-bright border border-outline px-3 py-2 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary transition-colors" type="text" value="APX-992-23">
+</div>
+</div>
+<!-- Line Items -->
+<div>
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline-md text-[18px] font-bold text-on-surface">Line Items</h3>
+<button class="font-data-mono text-label-caps text-primary hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span> ADD MANUAL LINE
+                                </button>
+</div>
+<!-- Extracted Item 1 -->
+<div class="border border-secondary-fixed shadow-sm bg-surface mb-4 relative before:absolute before:-left-[1px] before:top-0 before:bottom-0 before:w-1 before:bg-secondary-fixed">
+<div class="px-4 py-2 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<div class="font-data-mono text-label-caps font-bold text-on-surface flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-secondary text-on-secondary rounded-sm">01</span>
+                                        HW-8842-REV-B
+                                    </div>
+<div class="flex gap-2">
+<button class="text-tertiary hover:text-primary"><span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span></button>
+<button class="text-tertiary hover:text-error"><span class="material-symbols-outlined text-[16px]" data-icon="delete">delete</span></button>
+</div>
+</div>
+<div class="p-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- High Confidence Field -->
+<div class="col-span-2 md:col-span-1">
+<label class="block font-data-mono text-label-caps text-tertiary mb-1 flex justify-between">
+                                            UNIT PRICE <span class="text-secondary" title="High Confidence">•</span>
+</label>
+<div class="relative">
+<span class="absolute left-2 top-1/2 -translate-y-1/2 text-tertiary font-data-mono text-[13px]">$</span>
+<input class="w-full bg-surface-bright border border-outline pl-6 pr-3 py-1.5 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary transition-colors text-right" type="text" value="142.50">
+</div>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block font-data-mono text-label-caps text-tertiary mb-1 flex justify-between">
+                                            QTY <span class="text-secondary" title="High Confidence">•</span>
+</label>
+<input class="w-full bg-surface-bright border border-outline px-3 py-1.5 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary transition-colors text-right" type="number" value="500">
+</div>
+<!-- Lower Confidence Field (Warning) -->
+<div class="col-span-2">
+<label class="block font-data-mono text-label-caps text-tertiary mb-1 flex justify-between">
+                                            LEAD TIME (WEEKS) <span class="text-primary-container" title="Medium Confidence - Needs Review">!</span>
+</label>
+<div class="flex items-center gap-2">
+<input class="w-16 bg-surface-bright border border-outline-variant px-2 py-1.5 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary text-center" type="number" value="6">
+<span class="text-tertiary font-data-mono text-data-mono">to</span>
+<input class="w-16 bg-error-container border border-error px-2 py-1.5 font-data-mono text-data-mono text-on-error-container focus:outline-none focus:border-error text-center shadow-[0_0_0_1px_#ba1a1a_inset]" type="number" value="8">
+<span class="text-[11px] text-error ml-2 leading-tight">Range detected.<br>Verify max.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Extracted Item 2 (Collapsed) -->
+<div class="border border-outline bg-surface-container-lowest hover:border-outline-variant transition-colors cursor-pointer">
+<div class="px-4 py-3 flex justify-between items-center">
+<div class="font-data-mono text-label-caps font-bold text-on-surface flex items-center gap-2">
+<span class="px-1.5 py-0.5 bg-surface-dim text-on-surface rounded-sm">02</span>
+                                        BR-102-REV-A
+                                        <span class="font-normal text-tertiary ml-4">1000 units @ $18.75</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Terms & Global Modifiers -->
+<div>
+<h3 class="font-headline-md text-[18px] font-bold text-on-surface border-b border-outline-variant pb-2 mb-4">Terms &amp; Logistics</h3>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<label class="block font-data-mono text-label-caps text-tertiary mb-1 flex justify-between">
+                                        PAYMENT TERMS <span class="text-secondary">•</span>
+</label>
+<select class="w-full bg-surface-bright border border-outline px-3 py-2 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary appearance-none">
+<option>Net 30</option>
+<option>Net 60</option>
+<option>Due on Receipt</option>
+</select>
+</div>
+<div>
+<label class="block font-data-mono text-label-caps text-tertiary mb-1 flex justify-between">
+                                        INCOTERMS <span class="text-secondary">•</span>
+</label>
+<input class="w-full bg-surface-bright border border-outline px-3 py-2 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary" type="text" value="FOB Origin">
+</div>
+<div class="col-span-2 border border-outline border-dashed p-4 bg-surface">
+<label class="block font-data-mono text-label-caps text-tertiary mb-2">NOTES / EXTRACTED CONSTRAINTS</label>
+<textarea class="w-full bg-surface-bright border border-outline p-3 font-data-mono text-data-mono text-on-surface focus:outline-none focus:border-primary h-20 resize-none" readonly="">Minimum Order Quantity (MOQ): 500 units for custom runs.</textarea>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

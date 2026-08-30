@@ -1,0 +1,338 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Requirements Review - PartFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3d4d00",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container": "#eeeeed",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#a73918",
+                        "outline-variant": "#dfc0b7",
+                        "on-secondary-fixed": "#171e00",
+                        "secondary-container": "#c8f323",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface-bright": "#faf9f8",
+                        "inverse-on-surface": "#f1f0f0",
+                        "outline": "#8b716a",
+                        "primary-container": "#c54f2c",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "surface": "#faf9f8",
+                        "surface-container-high": "#e9e8e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#862201",
+                        "secondary": "#526600",
+                        "on-primary-fixed": "#3b0900",
+                        "on-surface-variant": "#58423c",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3130",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#ffb5a0",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e3e2e1",
+                        "secondary-fixed": "#c8f323",
+                        "on-secondary-container": "#576c00",
+                        "on-tertiary-container": "#f7feff",
+                        "tertiary": "#5d5c5b",
+                        "primary-fixed": "#ffdbd1",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#a43716",
+                        "surface-container-low": "#f4f3f2",
+                        "surface-dim": "#dadad9",
+                        "tertiary-container": "#757474",
+                        "secondary-fixed-dim": "#aed500",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-highest": "#e3e2e1",
+                        "background": "#faf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "grid-cols": "12",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .font-data-mono { font-family: theme('fontFamily.data-mono'); font-size: 13px; line-height: 1.4; letter-spacing: 0.02em; font-weight: 500; }
+            .font-body-lg { font-family: theme('fontFamily.body-lg'); font-size: 18px; line-height: 1.6; font-weight: 400; }
+            .font-label-caps { font-family: theme('fontFamily.label-caps'); font-size: 11px; line-height: 1.2; letter-spacing: 0.06em; font-weight: 700; }
+            .font-display-lg { font-family: theme('fontFamily.display-lg'); font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+            .font-headline-lg { font-family: theme('fontFamily.headline-lg'); font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; }
+            .font-headline-md { font-family: theme('fontFamily.headline-md'); font-size: 24px; line-height: 1.3; font-weight: 600; }
+            .font-body-md { font-family: theme('fontFamily.body-md'); font-size: 15px; line-height: 1.5; font-weight: 400; }
+            
+            .text-data-mono { font-size: 13px; line-height: 1.4; letter-spacing: 0.02em; font-weight: 500; }
+            .text-body-lg { font-size: 18px; line-height: 1.6; font-weight: 400; }
+            .text-label-caps { font-size: 11px; line-height: 1.2; letter-spacing: 0.06em; font-weight: 700; }
+            .text-display-lg { font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+            .text-headline-lg { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; }
+            .text-headline-md { font-size: 24px; line-height: 1.3; font-weight: 600; }
+            .text-body-md { font-size: 15px; line-height: 1.5; font-weight: 400; }
+
+            .hairline-b { border-bottom: 1px solid theme('colors.outline'); }
+            .hairline-r { border-right: 1px solid theme('colors.outline'); }
+            .hairline-l { border-left: 1px solid theme('colors.outline'); }
+            .hairline-t { border-top: 1px solid theme('colors.outline'); }
+            .hairline { border: 1px solid theme('colors.outline'); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-8 h-full">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight">PartFlow</span>
+<div class="hidden md:flex h-full items-end gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface pb-3 pt-4 font-body-md text-body-md transition-colors hover:bg-surface-container-low px-2 rounded-t-DEFAULT" href="#">Intake</a>
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-3 pt-4 font-body-md text-body-md transition-colors hover:bg-surface-container-low px-2 rounded-t-DEFAULT" href="#">Requirements</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface pb-3 pt-4 font-body-md text-body-md transition-colors hover:bg-surface-container-low px-2 rounded-t-DEFAULT" href="#">Suppliers</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface pb-3 pt-4 font-body-md text-body-md transition-colors hover:bg-surface-container-low px-2 rounded-t-DEFAULT" href="#">RFQs</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface pb-3 pt-4 font-body-md text-body-md transition-colors hover:bg-surface-container-low px-2 rounded-t-DEFAULT" href="#">Quotes</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface pb-3 pt-4 font-body-md text-body-md transition-colors hover:bg-surface-container-low px-2 rounded-t-DEFAULT" href="#">Analysis</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface pb-3 pt-4 font-body-md text-body-md transition-colors hover:bg-surface-container-low px-2 rounded-t-DEFAULT" href="#">PO</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors scale-95 duration-100 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors scale-95 duration-100 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<button class="text-on-surface-variant border border-outline hover:bg-surface-container-low px-4 py-2 text-data-mono font-data-mono uppercase transition-colors scale-95 duration-100 transition-transform">Export Map</button>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-4 py-2 text-data-mono font-data-mono uppercase transition-colors scale-95 duration-100 transition-transform border border-primary">Execute PO</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline ml-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgrBPyMqG1oSsiJji3Rkv0P881C194VpFXIJIa4UEo0eRN4T6YxGSeHjzSd8h4mwyINInsmMfyOg6o-sdAIgT3PYXN_WYop8Y7TUIWTKGiVPtXS18pf1KvVmRhtf-Evu5dvZvGIr2CeSTWn4VgitMMW1CF7zFfgDouGErg3I5LYP7rv6tXiZcaprkldOzhPI0v6zxhFo6CduRPaqq4AiS2nAnt7-dsxyJAoAAYAmI3Bcsue9giME33">
+</div>
+</nav>
+<!-- Main Workspace -->
+<main class="flex-1 mt-16 flex flex-col md:flex-row h-[calc(100vh-4rem)] overflow-hidden">
+<!-- Left Panel: Source Material -->
+<section class="w-full md:w-1/2 flex flex-col hairline-r bg-surface h-full overflow-hidden">
+<header class="p-6 hairline-b bg-surface-container-lowest flex justify-between items-center shrink-0">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-data-mono text-data-mono text-tertiary">REQ-2023-11A</span>
+<span class="text-tertiary">/</span>
+<span class="font-data-mono text-data-mono text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">auto_awesome</span> AI Extracted</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Source Material</h1>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center border border-outline text-on-surface hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[18px]">zoom_in</span></button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline text-on-surface hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[18px]">zoom_out</span></button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 relative group bg-[#f0eee9]">
+<!-- Simulated Document Paper -->
+<div class="max-w-2xl mx-auto bg-white p-12 shadow-sm border border-outline/30 min-h-full font-body-md text-on-surface-variant leading-relaxed">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline pb-2">REQUEST FOR QUOTATION: CUSTOM MACHINED COMPONENTS</h2>
+<p class="mb-4">Date: October 24, 2023<br>Project: Aerospace Sub-Assembly Alpha</p>
+<p class="mb-4">Please provide a quotation for the following items based on the provided specifications. Note that strict adherence to material certs is required for all line items.</p>
+<div class="bg-primary/10 -mx-2 px-2 py-1 rounded relative group cursor-pointer border border-primary/20 hover:border-primary/50 transition-colors">
+<span class="absolute -left-6 top-1.5 w-4 h-4 bg-primary text-white text-[10px] flex items-center justify-center rounded-full font-bold">1</span>
+<h3 class="font-bold text-on-surface mt-4 mb-2">Item 1: Mounting Bracket (P/N: BRK-992-A)</h3>
+<p class="mb-2">We need <strong class="text-on-surface">500 units</strong> of the main mounting bracket. Material should be <strong class="text-on-surface">Al-7075-T6</strong>. Standard machining processes apply, but the central bore requires <strong class="text-on-surface">+/- 0.005mm</strong> tolerance. Surface finish must be <strong class="text-on-surface">MIL-A-8625 Type II Class 2 Black Anodize</strong>.</p>
+</div>
+<div class="bg-surface-variant/50 -mx-2 px-2 py-1 rounded relative group cursor-pointer border border-transparent hover:border-outline/50 mt-6 transition-colors">
+<h3 class="font-bold text-on-surface mt-4 mb-2">Item 2: Sensor Housing (P/N: HSG-404-B)</h3>
+<p class="mb-2">Quantity required: <strong class="text-on-surface">250 pieces</strong>. The material specified is <strong class="text-on-surface bg-yellow-200/50">Stainless Steel (type not specified, assume 316L for quote but confirm)</strong>. Requires 5-axis CNC. Tolerances on the mating flange are critical at <strong class="text-on-surface">+/- 0.01mm</strong>. Passivate per ASTM A967.</p>
+<div class="absolute right-2 top-2 bg-yellow-100 text-yellow-800 text-[10px] font-bold px-2 py-0.5 rounded border border-yellow-300">AMBIGUITY DETECTED</div>
+</div>
+<div class="mt-6">
+<h3 class="font-bold text-on-surface mt-4 mb-2">Item 3: Alignment Pin (P/N: PIN-101-C)</h3>
+<p class="mb-2">Qty: 1000. Material: Titanium Grade 5 (Ti-6Al-4V). Swiss turn. General tolerances +/- 0.1mm unless noted on drawing. <span class="bg-yellow-200/50">Need clarification on heat treat requirement.</span></p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Structured Requirements -->
+<section class="w-full md:w-1/2 flex flex-col bg-surface-container-lowest h-full overflow-hidden">
+<header class="p-6 hairline-b bg-surface-container-lowest flex justify-between items-center shrink-0">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Structured Requirements</h2>
+<p class="font-data-mono text-data-mono text-tertiary mt-1">Review extracted entities before RFQ generation.</p>
+</div>
+<div class="flex gap-4">
+<button class="text-on-surface-variant border border-outline hover:bg-surface-container-low px-4 py-2 text-data-mono font-data-mono uppercase transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit All
+                    </button>
+<button class="bg-secondary text-on-secondary hover:bg-secondary-fixed-dim px-4 py-2 text-data-mono font-data-mono uppercase transition-colors border border-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span> Confirm
+                    </button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-6 space-y-6 bg-surface">
+<!-- Card 1 (Clean) -->
+<article class="hairline bg-surface-container-lowest relative overflow-hidden group hover:border-primary transition-colors">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="p-5 flex justify-between items-start hairline-b bg-surface-bright">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="bg-primary/10 text-primary font-data-mono text-[11px] px-2 py-0.5 rounded border border-primary/20">ITEM 01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface m-0">Mounting Bracket</h3>
+</div>
+<div class="font-data-mono text-data-mono text-tertiary">P/N: BRK-992-A</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">CONFIDENCE</div>
+<div class="flex items-center gap-1 text-secondary font-data-mono text-data-mono">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 98%
+                            </div>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-y lg:divide-y-0 divide-outline-variant/50">
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">QUANTITY</div>
+<div class="font-data-mono text-data-mono text-on-surface">500 units</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">MATERIAL</div>
+<div class="font-data-mono text-data-mono text-on-surface">Al-7075-T6</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">PROCESS</div>
+<div class="font-data-mono text-data-mono text-on-surface">Machining</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">TOLERANCE (CRIT)</div>
+<div class="font-data-mono text-data-mono text-on-surface">+/- 0.005mm</div>
+</div>
+</div>
+<div class="hairline-t p-3 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2 font-data-mono text-data-mono text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">layers</span> MIL-A-8625 Type II Cl 2 Black
+                        </div>
+<button class="text-primary font-label-caps hover:underline opacity-0 group-hover:opacity-100 transition-opacity">EDIT ITEM</button>
+</div>
+</article>
+<!-- Card 2 (Amber/Uncertain) -->
+<article class="hairline bg-surface-container-lowest relative overflow-hidden group border-yellow-600/50 shadow-[0_0_0_1px_rgba(202,138,4,0.1)]">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-yellow-500"></div>
+<div class="p-5 flex justify-between items-start hairline-b bg-yellow-50/30">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="bg-surface-variant text-on-surface-variant font-data-mono text-[11px] px-2 py-0.5 rounded border border-outline">ITEM 02</span>
+<h3 class="font-headline-md text-headline-md text-on-surface m-0">Sensor Housing</h3>
+<span class="material-symbols-outlined text-yellow-600 text-[20px]" title="Missing or uncertain fields">warning</span>
+</div>
+<div class="font-data-mono text-data-mono text-tertiary">P/N: HSG-404-B</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">CONFIDENCE</div>
+<div class="flex items-center gap-1 text-yellow-600 font-data-mono text-data-mono">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span> 65%
+                            </div>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-y lg:divide-y-0 divide-outline-variant/50">
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">QUANTITY</div>
+<div class="font-data-mono text-data-mono text-on-surface">250 pieces</div>
+</div>
+<div class="p-4 bg-yellow-100/30 relative">
+<div class="absolute top-0 right-0 w-0 h-0 border-t-8 border-r-8 border-t-transparent border-r-yellow-500"></div>
+<div class="font-label-caps text-label-caps text-yellow-800 mb-1 flex items-center gap-1">MATERIAL <span class="material-symbols-outlined text-[12px]">edit</span></div>
+<div class="font-data-mono text-data-mono text-on-surface border-b border-dashed border-yellow-600 pb-0.5 inline-block">Stainless Steel (316L?)</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">PROCESS</div>
+<div class="font-data-mono text-data-mono text-on-surface">5-axis CNC</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">TOLERANCE (CRIT)</div>
+<div class="font-data-mono text-data-mono text-on-surface">+/- 0.01mm</div>
+</div>
+</div>
+<div class="hairline-t p-3 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2 font-data-mono text-data-mono text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">water_drop</span> Passivate ASTM A967
+                        </div>
+<button class="text-yellow-700 font-label-caps hover:underline">RESOLVE ISSUE</button>
+</div>
+</article>
+<!-- Card 3 (Amber/Uncertain) -->
+<article class="hairline bg-surface-container-lowest relative overflow-hidden group border-outline-variant">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-surface-variant"></div>
+<div class="p-5 flex justify-between items-start hairline-b bg-surface-bright">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="bg-surface-variant text-on-surface-variant font-data-mono text-[11px] px-2 py-0.5 rounded border border-outline">ITEM 03</span>
+<h3 class="font-headline-md text-headline-md text-on-surface m-0">Alignment Pin</h3>
+<span class="material-symbols-outlined text-yellow-600 text-[20px]" title="Missing or uncertain fields">warning</span>
+</div>
+<div class="font-data-mono text-data-mono text-tertiary">P/N: PIN-101-C</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">CONFIDENCE</div>
+<div class="flex items-center gap-1 text-yellow-600 font-data-mono text-data-mono">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span> 82%
+                            </div>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-y lg:divide-y-0 divide-outline-variant/50">
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">QUANTITY</div>
+<div class="font-data-mono text-data-mono text-on-surface">1000</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">MATERIAL</div>
+<div class="font-data-mono text-data-mono text-on-surface">Ti-6Al-4V</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">PROCESS</div>
+<div class="font-data-mono text-data-mono text-on-surface">Swiss Turn</div>
+</div>
+<div class="p-4">
+<div class="font-label-caps text-label-caps text-tertiary mb-1">TOLERANCE (GEN)</div>
+<div class="font-data-mono text-data-mono text-on-surface">+/- 0.1mm</div>
+</div>
+</div>
+<div class="hairline-t p-3 bg-yellow-50/50 flex justify-between items-center border-t border-yellow-200">
+<div class="flex items-center gap-2 font-data-mono text-data-mono text-yellow-800">
+<span class="material-symbols-outlined text-[16px]">question_mark</span> Heat treat requirement missing/unclear.
+                        </div>
+<button class="text-yellow-700 font-label-caps hover:underline">CLARIFY</button>
+</div>
+</article>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - Assembly Workspace (Purchase Order)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e3e2e1",
+                      "primary-fixed": "#ffdbd1",
+                      "inverse-primary": "#ffb5a0",
+                      "surface-container": "#eeeeed",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#dadad9",
+                      "secondary-fixed-dim": "#aed500",
+                      "inverse-surface": "#2f3130",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#862201",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#dfc0b7",
+                      "surface-container-high": "#e9e8e7",
+                      "inverse-on-surface": "#f1f0f0",
+                      "on-secondary-fixed": "#171e00",
+                      "background": "#faf9f8",
+                      "on-secondary-container": "#576c00",
+                      "error-container": "#ffdad6",
+                      "primary": "#a43716",
+                      "outline": "#8b716a",
+                      "on-surface-variant": "#58423c",
+                      "on-secondary-fixed-variant": "#3d4d00",
+                      "surface-container-highest": "#e3e2e1",
+                      "secondary-fixed": "#c8f323",
+                      "secondary-container": "#c8f323",
+                      "on-error": "#ffffff",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-fixed": "#3b0900",
+                      "on-primary-container": "#fffbff",
+                      "secondary": "#526600",
+                      "primary-container": "#c54f2c",
+                      "surface": "#faf9f8",
+                      "surface-container-low": "#f4f3f2",
+                      "tertiary-container": "#757474",
+                      "tertiary": "#5d5c5b",
+                      "surface-tint": "#a73918",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#faf9f8",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#ffb5a0",
+                      "on-tertiary-container": "#f7feff",
+                      "on-background": "#1a1c1c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "grid-cols": "12",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .grid-bg {
+              background-image: 
+                  linear-gradient(to right, var(--tw-colors-surface-variant) 1px, transparent 1px),
+                  linear-gradient(to bottom, var(--tw-colors-surface-variant) 1px, transparent 1px);
+              background-size: 20px 20px;
+          }
+      </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">PartFlow</h1>
+<!-- Search Bar (on_left) -->
+<div class="hidden md:flex items-center border border-outline-variant px-3 py-1.5 rounded-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-data-mono font-data-mono p-0 text-sm w-48 text-on-surface placeholder:text-on-surface-variant" placeholder="Search..." type="text">
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-6 h-full">
+<a class="text-on-surface-variant hover:text-on-surface font-body-md text-body-md h-full flex items-center hover:bg-surface-container-low transition-colors px-2" href="#">Intake</a>
+<a class="text-on-surface-variant hover:text-on-surface font-body-md text-body-md h-full flex items-center hover:bg-surface-container-low transition-colors px-2" href="#">Requirements</a>
+<a class="text-on-surface-variant hover:text-on-surface font-body-md text-body-md h-full flex items-center hover:bg-surface-container-low transition-colors px-2" href="#">Suppliers</a>
+<a class="text-on-surface-variant hover:text-on-surface font-body-md text-body-md h-full flex items-center hover:bg-surface-container-low transition-colors px-2" href="#">RFQs</a>
+<a class="text-on-surface-variant hover:text-on-surface font-body-md text-body-md h-full flex items-center hover:bg-surface-container-low transition-colors px-2" href="#">Quotes</a>
+<a class="text-on-surface-variant hover:text-on-surface font-body-md text-body-md h-full flex items-center hover:bg-surface-container-low transition-colors px-2" href="#">Analysis</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md h-full flex items-center px-2" href="#">PO</a>
+</nav>
+<div class="flex items-center gap-4">
+<!-- Trailing Actions -->
+<button class="hidden lg:block border border-outline text-on-surface font-label-caps text-label-caps px-4 py-2 hover:bg-surface-container-low transition-colors">Export Map</button>
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-4 py-2 hover:bg-surface-tint transition-colors border border-primary">Execute PO</button>
+<!-- Icon Actions -->
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<!-- Profile Image Placeholder -->
+<div class="w-8 h-8 bg-surface-container-high rounded-full border border-outline-variant overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A minimalist, high-contrast, black and white abstract geometric portrait resembling a structural blueprint. The design features sharp lines, pure white background, and precise dark ink linework, maintaining a professional industrial feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABykaHLLuhOXw60UHG8FP4NLfxgr1dw7BUYaVikLbNjVPMg8STFbyegzgmixT-Ouo0Q6hfATe1nWO5T6PdLdl5qzmfCNnK0zQU29wABzmZYf_iDiztXanYjXwnTMN3OJj2HiDZMB47waKQ86dk5Oz8UgF_TvZdO2Vu1pHvsC7DCXTJm55u5QgqWStCGlnuw6pM9NGIPv7o0RVmo1YQU948vt6TkroovlD317UwfzJXxXuApRnRCXqa">
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex-1 mt-16 flex overflow-hidden">
+<!-- Canvas Area (Document Assembly View) -->
+<div class="flex-1 bg-surface-container-lowest grid-bg overflow-y-auto p-margin-desktop relative">
+<!-- Document Container -->
+<div class="max-w-4xl mx-auto bg-surface border border-outline shadow-sm relative mt-4">
+<!-- Status Bar -->
+<div class="absolute -top-3 left-6 bg-surface-container border border-outline-variant px-3 py-1 flex items-center gap-2 z-10">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest uppercase">Draft PO</span>
+</div>
+<!-- Document Header -->
+<div class="border-b border-outline-variant p-8 pb-6 flex justify-between items-start">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">PURCHASE ORDER</h2>
+<div class="font-data-mono text-data-mono text-on-surface-variant">PO-2024-8992-A</div>
+</div>
+<div class="text-right border-l border-outline-variant pl-6">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">DATE ISSUED</div>
+<div class="font-data-mono text-data-mono text-on-surface mb-4">2024-10-27</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">SUPPLIER ID</div>
+<div class="font-data-mono text-data-mono text-on-surface">SUP-77-DELTA</div>
+</div>
+</div>
+<!-- Supplier Info Grids -->
+<div class="grid grid-cols-2 border-b border-outline-variant">
+<div class="p-6 border-r border-outline-variant">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4 border-b border-outline-variant pb-2">VENDOR INFO</div>
+<div class="font-body-md text-body-md text-on-surface">
+<strong>Delta Machining Corp.</strong><br>
+                            1400 Industrial Parkway<br>
+                            Sector 4, Build-Zone<br>
+                            Attn: J. Miller
+                        </div>
+</div>
+<div class="p-6">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4 border-b border-outline-variant pb-2">BILL TO</div>
+<div class="font-body-md text-body-md text-on-surface">
+<strong>PartFlow Assembly Node</strong><br>
+                            9900 Vertex Avenue<br>
+                            Central Processing<br>
+                            Acct: #009-AC
+                        </div>
+</div>
+</div>
+<!-- Line Items Grid (Slotted Requirement Nodes) -->
+<div class="p-8">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">view_list</span>
+                        APPROVED LINE ITEMS
+                    </div>
+<!-- Item Header Table-like structure -->
+<div class="grid grid-cols-12 gap-4 border-b-2 border-outline pb-2 mb-2 font-label-caps text-label-caps text-on-surface-variant">
+<div class="col-span-1">ITEM</div>
+<div class="col-span-5">DESCRIPTION / SPEC</div>
+<div class="col-span-2 text-right">QTY</div>
+<div class="col-span-2 text-right">UNIT PRICE</div>
+<div class="col-span-2 text-right">TOTAL</div>
+</div>
+<!-- Slotted Node 1 -->
+<div class="grid grid-cols-12 gap-4 py-3 border-b border-surface-variant items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="col-span-1 font-data-mono text-data-mono">01</div>
+<div class="col-span-5">
+<div class="font-body-md text-body-md font-semibold">Titanium Strut Assembly</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-[11px]">REQ-TSA-44 / MAT-TI-90</div>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">150</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">$420.00</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono font-semibold">$63,000.00</div>
+</div>
+<!-- Slotted Node 2 -->
+<div class="grid grid-cols-12 gap-4 py-3 border-b border-surface-variant items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="col-span-1 font-data-mono text-data-mono">02</div>
+<div class="col-span-5">
+<div class="font-body-md text-body-md font-semibold">Ceramic Bearing Housing</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-[11px]">REQ-CBH-12 / MAT-CER-02</div>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">300</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">$85.50</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono font-semibold">$25,650.00</div>
+</div>
+<!-- Slotted Node 3 -->
+<div class="grid grid-cols-12 gap-4 py-3 border-b border-outline items-center bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="col-span-1 font-data-mono text-data-mono">03</div>
+<div class="col-span-5">
+<div class="font-body-md text-body-md font-semibold">Calibration Sensor Suite</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-[11px]">REQ-CSS-99 / ELEC-SN-1</div>
+</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">50</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono">$1,200.00</div>
+<div class="col-span-2 text-right font-data-mono text-data-mono font-semibold">$60,000.00</div>
+</div>
+<!-- Totals Block -->
+<div class="mt-6 flex justify-end">
+<div class="w-64">
+<div class="flex justify-between border-b border-surface-variant py-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SUBTOTAL</span>
+<span class="font-data-mono text-data-mono">$148,650.00</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant py-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TAX (8%)</span>
+<span class="font-data-mono text-data-mono">$11,892.00</span>
+</div>
+<div class="flex justify-between py-2 border-b-2 border-primary mt-1">
+<span class="font-label-caps text-label-caps text-primary font-bold">TOTAL USD</span>
+<span class="font-data-mono text-data-mono font-bold text-primary">$160,542.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative framing elements -->
+<div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-outline-variant"></div>
+<div class="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-outline-variant"></div>
+<div class="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-outline-variant"></div>
+<div class="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-outline-variant"></div>
+</div>
+<!-- Side Panel (Approval Trail) -->
+<aside class="w-80 bg-surface border-l border-outline-variant flex flex-col h-full z-10">
+<div class="p-4 border-b border-outline-variant flex items-center gap-2 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-on-surface-variant">timeline</span>
+<h3 class="font-label-caps text-label-caps text-on-surface">APPROVAL TRAIL</h3>
+</div>
+<div class="p-6 flex-1 overflow-y-auto">
+<div class="relative border-l border-outline-variant ml-3 space-y-8 pb-4">
+<!-- Step 1: Intake -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant border-2 border-background"></div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">INTAKE CREATED</div>
+<div class="font-body-md text-body-md text-on-surface">Req-Group Alpha initiated by Engineering.</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-[11px] mt-1">OCT 12, 09:44 AM</div>
+</div>
+<!-- Step 2: Requirements -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant border-2 border-background"></div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">REQUIREMENTS LOCKED</div>
+<div class="font-body-md text-body-md text-on-surface">Technical specs verified and locked.</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-[11px] mt-1">OCT 14, 14:20 PM</div>
+</div>
+<!-- Step 3: Suppliers -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant border-2 border-background"></div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">SUPPLIER SELECTED</div>
+<div class="font-body-md text-body-md text-on-surface">Delta Machining Corp. selected post-RFQ.</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-[11px] mt-1">OCT 20, 11:05 AM</div>
+</div>
+<!-- Step 4: Quotes -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant border-2 border-background"></div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">QUOTE APPROVED</div>
+<div class="font-body-md text-body-md text-on-surface">Financial approval from Dept Head.</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-[11px] mt-1">OCT 25, 16:30 PM</div>
+</div>
+<!-- Current Step: PO Assembly -->
+<div class="relative pl-6">
+<div class="absolute -left-[6px] top-1 w-3 h-3 rounded-none bg-primary border-2 border-background transform rotate-45"></div>
+<div class="font-label-caps text-label-caps text-primary mb-1 font-bold">PO ASSEMBLY</div>
+<div class="font-body-md text-body-md text-on-surface">Document generation in progress. Awaiting execution.</div>
+<div class="font-data-mono text-data-mono text-primary text-[11px] mt-1">CURRENT</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-low">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-2">NEXT ACTION</div>
+<button class="w-full bg-surface border border-outline text-on-surface font-label-caps text-label-caps py-3 flex justify-center items-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                    REQUEST SIGNATURE
+                </button>
+</div>
+</aside>
+</main>
+</body></html>

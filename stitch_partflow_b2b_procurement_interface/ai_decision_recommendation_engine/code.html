@@ -1,0 +1,360 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - AI Decision Visualization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e3e2e1",
+                      "primary-fixed": "#ffdbd1",
+                      "inverse-primary": "#ffb5a0",
+                      "surface-container": "#eeeeed",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#dadad9",
+                      "secondary-fixed-dim": "#aed500",
+                      "inverse-surface": "#2f3130",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#862201",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#dfc0b7",
+                      "surface-container-high": "#e9e8e7",
+                      "inverse-on-surface": "#f1f0f0",
+                      "on-secondary-fixed": "#171e00",
+                      "background": "#faf9f8",
+                      "on-secondary-container": "#576c00",
+                      "error-container": "#ffdad6",
+                      "primary": "#a43716",
+                      "outline": "#8b716a",
+                      "on-surface-variant": "#58423c",
+                      "on-secondary-fixed-variant": "#3d4d00",
+                      "surface-container-highest": "#e3e2e1",
+                      "secondary-fixed": "#c8f323",
+                      "secondary-container": "#c8f323",
+                      "on-error": "#ffffff",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-fixed": "#3b0900",
+                      "on-primary-container": "#fffbff",
+                      "secondary": "#526600",
+                      "primary-container": "#c54f2c",
+                      "surface": "#faf9f8",
+                      "surface-container-low": "#f4f3f2",
+                      "tertiary-container": "#757474",
+                      "tertiary": "#5d5c5b",
+                      "surface-tint": "#a73918",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#faf9f8",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#ffb5a0",
+                      "on-tertiary-container": "#f7feff",
+                      "on-background": "#1a1c1c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "grid-cols": "12",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopNavBar Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-6 h-full">
+<span class="font-headline-md text-headline-md font-bold text-primary">PartFlow</span>
+<nav class="hidden md:flex items-center h-full gap-6 ml-8">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 h-full flex items-center" href="#">Intake</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 h-full flex items-center" href="#">Requirements</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 h-full flex items-center" href="#">Suppliers</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 h-full flex items-center" href="#">RFQs</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 h-full flex items-center" href="#">Quotes</a>
+<a class="text-primary border-b-2 border-primary h-full flex items-center font-bold px-2" href="#">Analysis</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors px-2 py-1 h-full flex items-center" href="#">PO</a>
+</nav>
+</div>
+<!-- Search bar on left logic dictates it should be near the logo, but following standard patterns for top nav layout usually places it in the middle or end if trailing actions exist. I'll place a compact search input here -->
+<div class="hidden lg:flex flex-1 max-w-md mx-6">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant text-on-surface pl-10 pr-4 py-1.5 font-data-mono text-data-mono focus:outline-none focus:border-primary transition-colors" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block bg-surface border border-outline-variant text-on-surface px-4 py-1.5 font-label-caps text-label-caps hover:border-primary transition-colors uppercase tracking-wider">Export Map</button>
+<button class="bg-primary text-on-primary px-4 py-1.5 font-label-caps text-label-caps hover:bg-primary-container transition-colors uppercase tracking-wider">Execute PO</button>
+<div class="flex gap-2 border-l border-outline-variant pl-4 ml-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors" data-icon="settings">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User Profile" class="w-6 h-6 rounded-full border border-outline-variant ml-2 object-cover" data-alt="A small circular user profile picture showing a professional headshot of an industrial buyer in light mode warm ivory environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAaWW7LQNfAbcdxIMIhqjb_qj_ja_7g8fae-XS2o9-ztMDEvbQ22R9fCmyfusVYKdM7pJ58J_YLuRUxPuWsb236jaZZatMH9pOZBNPy5L2Y3oQiajb808qjAl1bVXBPZ9CYr9Dm7Fo3oZzw5JuTMdIV4JCYedpT7TRKCzT84PoRZSyy_MzvnoRTcwicStJOU9EgYs0FI2_1HmKjiLZhrrY2G5NdPfYAYw-CxaFEkVfz44v6_rCzJZR">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-16 p-margin-desktop bg-background grid grid-cols-12 gap-gutter relative">
+<!-- Background Grid Lines (Architectural touch) -->
+<div class="absolute inset-0 pointer-events-none flex justify-between px-margin-desktop opacity-20">
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+<div class="w-px h-full bg-outline-variant"></div>
+</div>
+<!-- Left Column: Evidence Threads & Specs -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-8 z-10">
+<div class="border-t border-outline-variant pt-4 relative">
+<div class="absolute -top-1.5 left-0 w-3 h-3 bg-secondary-fixed-dim"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="font-data-mono text-data-mono text-on-surface-variant">REC_ID: </span>
+<span class="font-data-mono text-data-mono bg-surface-container-low px-2 py-0.5 border border-outline-variant">#AXP-992-B</span>
+<span class="ml-auto font-label-caps text-label-caps text-secondary-fixed-dim bg-secondary-fixed-dim/10 px-2 py-0.5 border border-secondary-fixed-dim">AI SUGGESTED</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Apex Precision</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Recommended supplier for complex multi-axis machined components based on historical performance and current RFQ analysis.</p>
+</div>
+<!-- Evidence Block 1 -->
+<div class="border border-outline-variant bg-surface p-4 relative group hover:border-primary transition-colors cursor-default">
+<!-- Thread connection line (visual only) -->
+<div class="absolute top-1/2 -right-16 w-16 h-px bg-outline-variant group-hover:bg-primary transition-colors hidden lg:block"></div>
+<div class="absolute top-1/2 -right-16 w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors hidden lg:block translate-x-1.5 -translate-y-1/2"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">EVIDENCE: QUALITY</h3>
+<div class="font-data-mono text-data-mono space-y-1">
+<div class="flex justify-between border-b border-surface-variant pb-1">
+<span>Tolerance Match:</span>
+<span class="text-on-surface">±0.005mm (Req: ±0.01)</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-1 pt-1">
+<span>Defect Rate (3Y):</span>
+<span class="text-on-surface">0.02%</span>
+</div>
+<div class="flex justify-between pt-1">
+<span>Certifications:</span>
+<span class="text-on-surface">AS9100, ISO9001</span>
+</div>
+</div>
+</div>
+<!-- Evidence Block 2 -->
+<div class="border border-outline-variant bg-surface p-4 relative group hover:border-primary transition-colors cursor-default">
+<!-- Thread connection line -->
+<div class="absolute top-1/4 -right-16 w-16 h-px bg-outline-variant group-hover:bg-primary transition-colors hidden lg:block"></div>
+<div class="absolute top-1/4 -right-16 w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors hidden lg:block translate-x-1.5 -translate-y-1/2"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">EVIDENCE: SPEED</h3>
+<div class="font-data-mono text-data-mono space-y-1">
+<div class="flex justify-between border-b border-surface-variant pb-1">
+<span>Lead Time:</span>
+<span class="text-on-surface">14 Days (Req: &lt;21)</span>
+</div>
+<div class="flex justify-between pt-1">
+<span>On-Time Delivery:</span>
+<span class="text-on-surface">98.5% (Historical)</span>
+</div>
+</div>
+</div>
+<!-- Evidence Block 3 -->
+<div class="border border-outline-variant bg-surface p-4 relative group hover:border-primary transition-colors cursor-default">
+<!-- Thread connection line -->
+<div class="absolute top-3/4 -right-16 w-16 h-px bg-outline-variant group-hover:bg-primary transition-colors hidden lg:block"></div>
+<div class="absolute top-3/4 -right-16 w-1.5 h-1.5 rounded-full bg-outline-variant group-hover:bg-primary transition-colors hidden lg:block translate-x-1.5 -translate-y-1/2"></div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">EVIDENCE: RISK</h3>
+<div class="font-data-mono text-data-mono space-y-1">
+<div class="flex justify-between border-b border-surface-variant pb-1">
+<span>Geopolitical Score:</span>
+<span class="text-on-surface">Low (Domestic)</span>
+</div>
+<div class="flex justify-between pt-1">
+<span>Financial Health:</span>
+<span class="text-on-surface">Stable (Dun &amp; Bradstreet)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Center/Right Column: Factor Radar & Action -->
+<div class="col-span-12 lg:col-span-8 flex flex-col items-center justify-center z-10 border-l border-outline-variant pl-gutter relative min-h-[600px]">
+<!-- Structural Crosshairs -->
+<div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-30">
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="absolute h-full w-px bg-outline-variant"></div>
+</div>
+<div class="text-center mb-8 bg-surface px-6 py-2 border border-outline-variant">
+<span class="font-headline-lg text-headline-lg text-on-surface block">Decision Node</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">FACTOR_RADAR_ANALYSIS // V2.4</span>
+</div>
+<!-- Radar Chart Representation (CSS/SVG Hybrid approach for structural look) -->
+<div class="relative w-80 h-80 my-8">
+<!-- SVG Polygon Base -->
+<svg class="w-full h-full absolute inset-0 overflow-visible" viewBox="0 0 100 100">
+<!-- Grid Lines (Pentagon) -->
+<polygon class="text-outline-variant" fill="none" points="50,5 95,38 78,90 22,90 5,38" stroke="currentColor" stroke-width="0.5"></polygon>
+<polygon class="text-outline-variant" fill="none" points="50,25 80,48 68,80 32,80 20,48" stroke="currentColor" stroke-width="0.5"></polygon>
+<polygon class="text-outline-variant" fill="none" points="50,40 68,55 60,70 40,70 32,55" stroke="currentColor" stroke-width="0.5"></polygon>
+<!-- Axes -->
+<line class="text-outline-variant" stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="50" y2="5"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="0.5" x1="50" x2="95" y1="50" y2="38"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="0.5" x1="50" x2="78" y1="50" y2="90"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="0.5" x1="50" x2="22" y1="50" y2="90"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="0.5" x1="50" x2="5" y1="50" y2="38"></line>
+<!-- Data Area (Apex Precision Performance) -->
+<!-- Points corresponding roughly to: Quality(High), Price(Med), Fit(High), Risk(Low/Good), Speed(High) -->
+<polygon class="text-primary" fill="currentColor" fill-opacity="0.1" points="50,15 85,42 72,85 28,80 10,40" stroke="currentColor" stroke-width="2"></polygon>
+<!-- Data points -->
+<circle class="text-primary" cx="50" cy="15" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="85" cy="42" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="72" cy="85" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="28" cy="80" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="10" cy="40" fill="currentColor" r="2"></circle>
+</svg>
+<!-- Labels positioned absolutely around the SVG -->
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-label-caps text-label-caps text-on-surface bg-background px-2 border border-outline-variant">QUALITY</div>
+<div class="absolute top-[35%] -right-16 font-label-caps text-label-caps text-on-surface bg-background px-2 border border-outline-variant">PRICE</div>
+<div class="absolute -bottom-6 right-4 font-label-caps text-label-caps text-on-surface bg-background px-2 border border-outline-variant">FIT</div>
+<div class="absolute -bottom-6 left-4 font-label-caps text-label-caps text-on-surface bg-background px-2 border border-outline-variant">RISK</div>
+<div class="absolute top-[35%] -left-16 font-label-caps text-label-caps text-on-surface bg-background px-2 border border-outline-variant">SPEED</div>
+</div>
+<!-- Contextual Data Grid below Radar -->
+<div class="w-full max-w-lg border border-outline-variant bg-surface mb-8">
+<div class="grid grid-cols-3 border-b border-outline-variant bg-surface-container-low">
+<div class="p-2 font-label-caps text-label-caps text-on-surface-variant border-r border-outline-variant">METRIC</div>
+<div class="p-2 font-label-caps text-label-caps text-on-surface-variant border-r border-outline-variant">SCORE</div>
+<div class="p-2 font-label-caps text-label-caps text-on-surface-variant">WEIGHT</div>
+</div>
+<div class="grid grid-cols-3 border-b border-outline-variant">
+<div class="p-2 font-data-mono text-data-mono border-r border-outline-variant">Quality</div>
+<div class="p-2 font-data-mono text-data-mono border-r border-outline-variant text-primary">0.92</div>
+<div class="p-2 font-data-mono text-data-mono">High</div>
+</div>
+<div class="grid grid-cols-3 border-b border-outline-variant">
+<div class="p-2 font-data-mono text-data-mono border-r border-outline-variant">Speed</div>
+<div class="p-2 font-data-mono text-data-mono border-r border-outline-variant text-primary">0.88</div>
+<div class="p-2 font-data-mono text-data-mono">Med</div>
+</div>
+<div class="grid grid-cols-3">
+<div class="p-2 font-data-mono text-data-mono border-r border-outline-variant">Price</div>
+<div class="p-2 font-data-mono text-data-mono border-r border-outline-variant text-on-surface-variant">0.75</div>
+<div class="p-2 font-data-mono text-data-mono">Low</div>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="bg-primary text-on-primary border border-primary px-12 py-4 font-headline-md text-headline-md hover:bg-primary-container transition-colors uppercase tracking-widest shadow-[4px_4px_0_0_rgba(164,55,22,0.2)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transform duration-200">
+                APPROVE FOR PO
+            </button>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-size: 16px;">verified</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">Action creates Draft PO #4429</span>
+</div>
+</div>
+</main>
+</body></html>

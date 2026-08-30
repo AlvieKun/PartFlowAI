@@ -1,0 +1,297 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Spatial Map - Sourcing Request</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#58423c",
+                        "surface-dim": "#dadad9",
+                        "on-primary-container": "#fffbff",
+                        "secondary": "#526600",
+                        "surface": "#faf9f8",
+                        "surface-tint": "#a73918",
+                        "on-primary": "#ffffff",
+                        "background": "#faf9f8",
+                        "secondary-fixed-dim": "#aed500",
+                        "on-secondary-container": "#576c00",
+                        "on-secondary-fixed": "#171e00",
+                        "on-background": "#1a1c1c",
+                        "surface-bright": "#faf9f8",
+                        "outline-variant": "#dfc0b7",
+                        "tertiary": "#5d5c5b",
+                        "on-primary-fixed": "#3b0900",
+                        "inverse-on-surface": "#f1f0f0",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "error": "#ba1a1a",
+                        "outline": "#8b716a",
+                        "surface-variant": "#e3e2e1",
+                        "surface-container": "#eeeeed",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#862201",
+                        "primary": "#a43716",
+                        "inverse-primary": "#ffb5a0",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-container": "#f7feff",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-error": "#ffffff",
+                        "primary-container": "#c54f2c",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container-low": "#f4f3f2",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "primary-fixed": "#ffdbd1",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#c8f323",
+                        "tertiary-container": "#757474",
+                        "on-secondary-fixed-variant": "#3d4d00",
+                        "inverse-surface": "#2f3130",
+                        "surface-container-highest": "#e3e2e1",
+                        "secondary-container": "#c8f323",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e9e8e7",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#ffb5a0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "grid-cols": "12",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["15px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .grid-bg {
+            background-image: linear-gradient(to right, var(--tw-colors-surface-variant) 1px, transparent 1px),
+                              linear-gradient(to bottom, var(--tw-colors-surface-variant) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .connection-line {
+            position: absolute;
+            z-index: 0;
+            border-left: 1px solid var(--tw-colors-outline-variant);
+            border-bottom: 1px solid var(--tw-colors-outline-variant);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative font-body-md grid-bg overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant dark:border-outline">
+<div class="flex items-center space-x-6">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">PartFlow</span>
+<div class="hidden md:flex space-x-4">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-1" href="#">Intake</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-1" href="#">Requirements</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold" href="#">Analysis</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-1" href="#">RFQs</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-1" href="#">Quotes</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-1" href="#">Suppliers</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-1" href="#">PO</a>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded px-8 py-1 text-data-mono font-data-mono focus:border-primary focus:ring-0 text-sm" placeholder="Search..." type="text">
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1 rounded transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded border border-primary hover:bg-primary-container transition-colors font-data-mono text-data-mono">Execute PO</button>
+<button class="border border-outline text-on-surface px-4 py-1.5 rounded hover:bg-surface-container-low transition-colors font-data-mono text-data-mono">Export Map</button>
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional headshot of an industrial engineer in a bright, modern office setting. Light mode aesthetic, sharp focus, natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFgml7Mb21ZT7gywVOEH971HjmH-fB4_z4_mM7YRldcpM2KtMouoLro0Yc4P5sn05xT1bJpc-RILt6MDMXR5Pssot1GPC1r4N_lSrOHHespoAaENPCrLdBKGFLgQPpu4UHZ4tdIBl49ysAfpH8naOFDidcKTCwaNCdiPAT1vN4DI2CZ4fizVYFQ5vaUlO3iy9idZz1DPGavgu19GmLOj1wR4mehbl9jSQ8lLwigkai85uqVd7G7MjC">
+</div>
+</div>
+</nav>
+<!-- Main Content Area - Spatial Map -->
+<main class="pt-24 pb-32 px-margin-desktop min-h-screen flex flex-col items-center relative z-10">
+<!-- Top: Requirements Specs -->
+<div class="w-full max-w-3xl mb-12">
+<div class="flex items-center space-x-2 text-on-surface-variant mb-2">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-primary">Request Details</span>
+<span class="font-data-mono text-data-mono opacity-50">/</span>
+<span class="font-data-mono text-data-mono">REQ-2094A</span>
+</div>
+<div class="bg-surface border border-outline p-6 flex flex-wrap gap-6 relative shadow-sm">
+<!-- Inner grid lines for structural look -->
+<div class="absolute inset-0 pointer-events-none grid grid-cols-3">
+<div class="border-r border-outline-variant/30"></div>
+<div class="border-r border-outline-variant/30"></div>
+</div>
+<div class="flex-1 min-w-[200px] z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Material</p>
+<p class="font-data-mono text-data-mono font-bold">6061-T6 Aluminum</p>
+</div>
+<div class="flex-1 min-w-[100px] z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Qty</p>
+<p class="font-data-mono text-data-mono font-bold">500 units</p>
+</div>
+<div class="flex-1 min-w-[150px] z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Finish</p>
+<p class="font-data-mono text-data-mono font-bold">Anodized (Clear)</p>
+</div>
+<div class="flex-1 min-w-[150px] z-10">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Target Date</p>
+<p class="font-data-mono text-data-mono font-bold">Oct 24, 2023</p>
+</div>
+</div>
+</div>
+<!-- Middle: Central Anchor Node -->
+<div class="relative w-full max-w-4xl flex justify-center mb-24 z-20">
+<!-- Vertical line connecting down to node -->
+<div class="absolute w-[1px] h-12 bg-outline-variant top-[-48px] left-1/2 -translate-x-1/2"></div>
+<div class="bg-surface-container border-2 border-outline px-8 py-4 text-center z-10 relative">
+<h1 class="font-headline-lg text-headline-lg text-on-background m-0">CNC Machined Enclosures</h1>
+<p class="font-data-mono text-data-mono text-on-surface-variant mt-2">Central Node</p>
+<!-- Connection lines going out to suppliers -->
+<div class="absolute top-full left-1/2 w-[1px] h-16 bg-outline-variant -translate-x-1/2"></div>
+<!-- Horizontal connector line -->
+<div class="absolute top-[calc(100%+64px)] left-[-150px] right-[-150px] h-[1px] bg-outline-variant"></div>
+</div>
+</div>
+<!-- Surrounding Suppliers Tier -->
+<div class="w-full max-w-5xl flex justify-between relative mb-24 z-20">
+<!-- Supplier B (Left) -->
+<div class="w-72 bg-surface border border-outline relative">
+<div class="absolute top-[-33px] left-1/2 w-[1px] h-[33px] bg-outline-variant -translate-x-1/2"></div>
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<span class="font-headline-md text-headline-md text-base">Supplier B</span>
+<span class="font-data-mono text-data-mono text-xs text-on-surface-variant">ID: S-042</span>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Cost</span>
+<span class="font-data-mono text-data-mono">$24,100</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Lead Time</span>
+<span class="font-data-mono text-data-mono">10 days</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Quality</span>
+<span class="font-data-mono text-data-mono">94%</span>
+</div>
+</div>
+</div>
+<!-- Supplier A (Center - Recommended) -->
+<div class="w-80 bg-surface border-2 border-primary relative -mt-4 shadow-[0_0_0_4px_rgba(164,55,22,0.1)]">
+<div class="absolute top-[-17px] left-1/2 w-[1px] h-[17px] bg-outline-variant -translate-x-1/2"></div>
+<div class="bg-primary text-on-primary font-label-caps text-label-caps py-1 px-4 text-center tracking-widest flex items-center justify-center space-x-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>AI RECOMMENDED</span>
+</div>
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<span class="font-headline-md text-headline-md text-lg text-primary">Supplier A</span>
+<span class="font-data-mono text-data-mono text-xs text-on-surface-variant">ID: S-019</span>
+</div>
+<div class="p-5 space-y-4">
+<div class="flex justify-between items-end border-b border-outline-variant/30 pb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Total Cost</span>
+<span class="font-data-mono text-data-mono font-bold text-lg">$21,300</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant/30 pb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Lead Time</span>
+<span class="font-data-mono text-data-mono font-bold">12 days</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Quality Score</span>
+<span class="font-data-mono text-data-mono font-bold text-secondary">98%</span>
+</div>
+</div>
+<!-- Line connecting to AI Summary -->
+<div class="absolute top-full left-1/2 w-[1px] h-12 bg-primary -translate-x-1/2"></div>
+</div>
+<!-- Supplier C (Right) -->
+<div class="w-72 bg-surface border border-outline relative">
+<div class="absolute top-[-33px] left-1/2 w-[1px] h-[33px] bg-outline-variant -translate-x-1/2"></div>
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<span class="font-headline-md text-headline-md text-base">Supplier C</span>
+<span class="font-data-mono text-data-mono text-xs text-on-surface-variant">ID: S-118</span>
+</div>
+<div class="p-4 space-y-3 opacity-70">
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Cost</span>
+<span class="font-data-mono text-data-mono">$19,500</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Lead Time</span>
+<span class="font-data-mono text-data-mono text-error">24 days</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Quality</span>
+<span class="font-data-mono text-data-mono">89%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Recommendation Summary -->
+<div class="w-full max-w-2xl bg-surface border border-outline p-6 relative mb-16 z-20">
+<!-- Decorative corner accent -->
+<div class="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary"></div>
+<div class="flex items-start space-x-4">
+<div class="w-8 h-8 rounded bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm">memory</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-base mb-2">Rationale</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Supplier A provides the optimal balance of cost ($21,300) and reliable lead time (12 days) for 6061-T6 Aluminum. Their historical quality score for anodized finishes is 98%, mitigating rework risks associated with cheaper alternatives (Supplier C).</p>
+</div>
+</div>
+<!-- Line connecting down to PO -->
+<div class="absolute top-full left-1/2 w-[1px] h-16 bg-outline-variant -translate-x-1/2"></div>
+</div>
+<!-- Bottom: PO Draft Zone -->
+<div class="w-full max-w-4xl bg-surface-container-low border border-outline border-dashed p-8 text-center relative z-20">
+<div class="absolute top-0 left-1/2 w-4 h-4 rounded-full bg-surface border border-outline-variant -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-4xl mb-4">description</span>
+<h2 class="font-headline-lg text-headline-lg mb-2">Draft Purchase Order</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 max-w-lg mx-auto">Ready to generate PO for Supplier A. This will lock in the quoted price of $21,300 and initiate the 12-day production timeline.</p>
+<div class="flex justify-center space-x-4">
+<button class="border border-outline text-on-surface px-6 py-2 hover:bg-surface-container transition-colors font-data-mono text-data-mono">Review Details</button>
+<button class="bg-primary text-on-primary px-6 py-2 border border-primary hover:bg-primary-container transition-colors font-data-mono text-data-mono flex items-center space-x-2">
+<span>Execute PO</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

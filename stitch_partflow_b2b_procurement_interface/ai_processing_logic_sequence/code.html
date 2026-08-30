@@ -1,0 +1,247 @@
+<!DOCTYPE html><html class="h-full" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AI Processing State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3d4d00",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-container": "#eeeeed",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#a73918",
+                        "outline-variant": "#dfc0b7",
+                        "on-secondary-fixed": "#171e00",
+                        "secondary-container": "#c8f323",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface-bright": "#faf9f8",
+                        "inverse-on-surface": "#f1f0f0",
+                        "outline": "#8b716a",
+                        "primary-container": "#c54f2c",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "surface": "#faf9f8",
+                        "surface-container-high": "#e9e8e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#862201",
+                        "secondary": "#526600",
+                        "on-primary-fixed": "#3b0900",
+                        "on-surface-variant": "#58423c",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3130",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#ffb5a0",
+                        "on-surface": "#1a1c1c",
+                        "surface-variant": "#e3e2e1",
+                        "secondary-fixed": "#c8f323",
+                        "on-secondary-container": "#576c00",
+                        "on-tertiary-container": "#f7feff",
+                        "tertiary": "#5d5c5b",
+                        "primary-fixed": "#ffdbd1",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#a43716",
+                        "surface-container-low": "#f4f3f2",
+                        "surface-dim": "#dadad9",
+                        "tertiary-container": "#757474",
+                        "secondary-fixed-dim": "#aed500",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-highest": "#e3e2e1",
+                        "background": "#faf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "grid-cols": "12",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["15px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pulse-node {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(0.8); opacity: 1; }
+        }
+        
+        .connector-line {
+            stroke-dasharray: 4;
+            animation: dash 10s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -100; }
+        }
+
+        .milestone-active .status-indicator {
+            background-color: theme('colors.secondary-fixed');
+            border-color: theme('colors.secondary-fixed');
+        }
+        .milestone-pending .status-indicator {
+            background-color: transparent;
+            border-color: theme('colors.outline');
+        }
+        .milestone-completed .status-indicator {
+            background-color: theme('colors.on-surface');
+            border-color: theme('colors.on-surface');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-full flex flex-col font-body-md overflow-hidden relative">
+<!-- Grid Overlay for structural feel -->
+<div class="absolute inset-0 pointer-events-none opacity-5" style="background-image: linear-gradient(to right, theme('colors.on-surface') 1px, transparent 1px), linear-gradient(to bottom, theme('colors.on-surface') 1px, transparent 1px); background-size: theme('spacing.margin-desktop') theme('spacing.margin-desktop');"></div>
+<main class="flex-1 flex flex-col items-center justify-center relative z-10 w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<header class="absolute top-margin-desktop left-margin-desktop">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">System Initializing</h1>
+<p class="font-data-mono text-data-mono text-on-surface-variant mt-unit">PROC_ID: 0x8F92A</p>
+</header>
+<!-- Spatial Sequence Visualization -->
+<div class="relative w-full max-w-4xl aspect-[2/1] flex items-center justify-center">
+<!-- Central Processing Node -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-32 h-32 relative flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border border-primary/20 pulse-node"></div>
+<div class="absolute inset-4 rounded-full border border-primary/40 pulse-node" style="animation-delay: 0.2s"></div>
+<div class="absolute inset-8 rounded-full border border-primary/60 pulse-node" style="animation-delay: 0.4s"></div>
+<div class="w-4 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(164,55,22,0.8)]"></div>
+</div>
+</div>
+<!-- Connecting Lines (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: -1;">
+<!-- Center is at 50%, 50% -->
+<!-- Top Left -->
+<line class="text-outline-variant connector-line" stroke="currentColor" stroke-width="1" x1="25%" x2="50%" y1="25%" y2="50%"></line>
+<!-- Top Right -->
+<line class="text-outline-variant connector-line" stroke="currentColor" stroke-width="1" x1="75%" x2="50%" y1="25%" y2="50%"></line>
+<!-- Bottom Left -->
+<line class="text-outline-variant connector-line" stroke="currentColor" stroke-width="1" x1="25%" x2="50%" y1="75%" y2="50%"></line>
+<!-- Bottom Right -->
+<line class="text-outline-variant connector-line" stroke="currentColor" stroke-width="1" x1="75%" x2="50%" y1="75%" y2="50%"></line>
+</svg>
+<!-- Milestones Grid -->
+<div class="grid grid-cols-2 gap-x-64 gap-y-32 w-full h-full relative z-10 p-8">
+<!-- Milestone 1 -->
+<div class="flex flex-col items-end text-right justify-end pb-8 pr-8 milestone-completed">
+<div class="flex items-center gap-3 mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">01</span>
+<div class="w-3 h-3 border status-indicator rounded-sm"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Understanding Request</h3>
+<p class="font-data-mono text-data-mono text-tertiary max-w-[200px] mt-2">Parsing input parameters and extracting key entities.</p>
+</div>
+<!-- Milestone 2 -->
+<div class="flex flex-col items-start text-left justify-end pb-8 pl-8 milestone-active">
+<div class="flex items-center gap-3 mb-2 flex-row-reverse">
+<span class="font-data-mono text-data-mono text-on-surface-variant">02</span>
+<div class="w-3 h-3 border status-indicator rounded-sm"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Structuring Requirements</h3>
+<p class="font-data-mono text-data-mono text-tertiary max-w-[200px] mt-2">Generating formal specifications and constraints.</p>
+</div>
+<!-- Milestone 3 -->
+<div class="flex flex-col items-end text-right justify-start pt-8 pr-8 milestone-pending">
+<div class="flex items-center gap-3 mb-2">
+<span class="font-data-mono text-data-mono text-outline">03</span>
+<div class="w-3 h-3 border status-indicator rounded-sm"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">Finding Suppliers</h3>
+<p class="font-data-mono text-data-mono text-outline max-w-[200px] mt-2">Querying vendor network for capability match.</p>
+</div>
+<!-- Milestone 4 -->
+<div class="flex flex-col items-start text-left justify-start pt-8 pl-8 milestone-pending">
+<div class="flex items-center gap-3 mb-2 flex-row-reverse">
+<span class="font-data-mono text-data-mono text-outline">04</span>
+<div class="w-3 h-3 border status-indicator rounded-sm"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface-variant">Preparing RFQs</h3>
+<p class="font-data-mono text-data-mono text-outline max-w-[200px] mt-2">Drafting request for quotation packages.</p>
+</div>
+</div>
+</div>
+<!-- Progress Log -->
+<div class="absolute bottom-margin-desktop w-full max-w-2xl px-margin-desktop border-t border-outline-variant pt-4">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Execution Log</span>
+<span class="font-data-mono text-data-mono text-secondary-fixed-dim">45%</span>
+</div>
+<div class="h-[1px] w-full bg-surface-container-high relative">
+<div class="absolute top-0 left-0 h-full bg-secondary-fixed w-[45%]"></div>
+</div>
+<div class="mt-4 font-data-mono text-data-mono text-tertiary space-y-1 h-12 overflow-hidden" id="log-container">
+<div class="opacity-50">&gt; Initializing sequence... OK</div>
+<div class="opacity-75">&gt; Request parsed successfully.</div>
+<div>&gt; Building structural framework... IN PROGRESS</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to simulate log updates
+        const logs = [
+            "> Validating constraints... OK",
+            "> Establishing connection to vendor DB... OK",
+            "> Structuring requirements... IN PROGRESS"
+        ];
+        let currentLog = 0;
+        const logContainer = document.getElementById('log-container');
+
+        setInterval(() => {
+            if (currentLog < logs.length) {
+                const newLog = document.createElement('div');
+                newLog.textContent = logs[currentLog];
+                
+                // Fade out oldest
+                if(logContainer.children.length >= 3) {
+                     logContainer.removeChild(logContainer.children[0]);
+                }
+                
+                // Update opacities
+                Array.from(logContainer.children).forEach((child, index) => {
+                    child.className = index === logContainer.children.length - 1 ? 'opacity-75' : 'opacity-50';
+                });
+
+                logContainer.appendChild(newLog);
+                currentLog++;
+            }
+        }, 3000);
+    </script>
+</body></html>

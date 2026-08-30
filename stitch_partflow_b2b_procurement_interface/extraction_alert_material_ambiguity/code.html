@@ -1,0 +1,348 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - Material Specification Ambiguity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-background": "#1a1c1c",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3d4d00",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "surface-container": "#eeeeed",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#a73918",
+                    "outline-variant": "#dfc0b7",
+                    "on-secondary-fixed": "#171e00",
+                    "secondary-container": "#c8f323",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "surface-bright": "#faf9f8",
+                    "inverse-on-surface": "#f1f0f0",
+                    "outline": "#8b716a",
+                    "primary-container": "#c54f2c",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "surface": "#faf9f8",
+                    "surface-container-high": "#e9e8e7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#862201",
+                    "secondary": "#526600",
+                    "on-primary-fixed": "#3b0900",
+                    "on-surface-variant": "#58423c",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f3130",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#ffb5a0",
+                    "on-surface": "#1a1c1c",
+                    "surface-variant": "#e3e2e1",
+                    "secondary-fixed": "#c8f323",
+                    "on-secondary-container": "#576c00",
+                    "on-tertiary-container": "#f7feff",
+                    "tertiary": "#5d5c5b",
+                    "primary-fixed": "#ffdbd1",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#a43716",
+                    "surface-container-low": "#f4f3f2",
+                    "surface-dim": "#dadad9",
+                    "tertiary-container": "#757474",
+                    "secondary-fixed-dim": "#aed500",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-highest": "#e3e2e1",
+                    "background": "#faf9f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "grid-cols": "12",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "data-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "body-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-caps": [
+                            "JetBrains Mono"
+                    ],
+                    "display-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "body-md": [
+                            "Hanken Grotesk"
+                    ]
+            },
+            "fontSize": {
+                    "data-mono": [
+                            "13px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "0.06em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "15px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #faf9f8;
+            color: #1a1c1c;
+        }
+        
+        /* Utility for 1px rigid borders */
+        .grid-border {
+            border: 1px solid #8b716a;
+        }
+        .border-b-rigid {
+            border-bottom: 1px solid #8b716a;
+        }
+        .border-r-rigid {
+            border-right: 1px solid #8b716a;
+        }
+        
+        /* Acid Lime status marker */
+        .status-marker-lime {
+            width: 8px;
+            height: 8px;
+            background-color: #c8f323;
+            display: inline-block;
+        }
+        
+        /* AI Uncertainty Highlighting */
+        .highlight-uncertain {
+            background-color: #ffdbd1; /* primary-fixed */
+            color: #3b0900; /* on-primary-fixed */
+            padding: 0 4px;
+            border-bottom: 2px dotted #a43716; /* primary */
+        }
+        
+        .pulse-border {
+            animation: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse-border {
+            0%, 100% {
+                border-color: #8b716a;
+            }
+            50% {
+                border-color: #a43716;
+            }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- Top Navigation (Shell suppressed as per prompt context - focused intervention state) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-16 px-margin-desktop bg-background/95 backdrop-blur-sm border-b border-outline-variant flat no shadows hidden md:flex">
+<div class="flex items-center gap-8 h-full">
+<div class="font-headline-md text-headline-md font-bold text-primary flex items-center h-full">
+                PartFlow
+            </div>
+<!-- Breadcrumbs -->
+<nav class="flex items-center text-data-mono font-data-mono text-tertiary">
+<span class="hover:text-on-surface cursor-pointer">Projects</span>
+<span class="mx-2">/</span>
+<span class="hover:text-on-surface cursor-pointer">PRJ-8821</span>
+<span class="mx-2">/</span>
+<span class="hover:text-on-surface cursor-pointer">Intake</span>
+<span class="mx-2">/</span>
+<span class="text-on-surface">Extraction Review</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<div class="w-8 h-8 bg-surface-variant rounded-full border border-outline flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A small, professional avatar headshot of a technical user in a minimalist corporate environment, cool lighting, modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_S4-qNbXO4N-o_2pffIOhwMow3zPum4E8SboN76OcMlSl0UDpSdbjfbJgJuy1liz3HtiqRnzY80UJAoCyOrDx8hjke3CY1lu5mlQO2dvbXpO6RCcpy10NFStSvdOml74TjywBtioDncjzxhSRDIHZDYsZSt8OPPTRkqL_yUB0vp84CVXvUH_W1pVS41wghHbiZggF_1OXWvzkL32zICqKQyu5YEHibGJsEjbjxasxl2x_-FyUMURO">
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-12 px-margin-mobile md:px-margin-desktop flex justify-center items-start">
+<!-- Intervention Container -->
+<div class="w-full max-w-4xl grid-border bg-surface flex flex-col mt-8 md:mt-12 pulse-border relative overflow-hidden">
+<!-- Top Accent Bar -->
+<div class="h-1 w-full bg-primary absolute top-0 left-0"></div>
+<!-- Header Section -->
+<div class="p-6 md:p-8 border-b-rigid bg-surface-bright flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-start gap-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary" style="font-size: 28px;">policy</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h1 class="font-headline-md text-headline-md text-on-surface">Material Specification Ambiguity</h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary text-primary font-label-caps text-label-caps uppercase bg-primary-fixed-dim">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+                                Uncertain Extraction
+                            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                            PartFlow identified a requirement for "Titanium" but the specific alloy grade is missing from the source document.
+                        </p>
+</div>
+</div>
+<div class="text-right font-data-mono text-data-mono text-tertiary">
+<div>REQ-ID: <span class="text-on-surface">MTL-449-A</span></div>
+<div>CONFIDENCE: <span class="text-primary">42%</span></div>
+</div>
+</div>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-0 border-b-rigid">
+<!-- Left Column: Source Document Context -->
+<div class="md:col-span-7 border-r-rigid flex flex-col">
+<div class="px-6 py-4 border-b-rigid bg-surface-container-lowest flex justify-between items-center">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Source Document Context</h2>
+<span class="font-data-mono text-data-mono text-tertiary">pg. 4, §3.2</span>
+</div>
+<div class="p-6 flex-grow bg-surface-container-lowest relative overflow-hidden">
+<!-- Simulated Document Background Texture -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 23px, #000 23px, #000 24px);"></div>
+<div class="font-data-mono text-data-mono text-on-surface leading-relaxed max-w-full overflow-x-auto whitespace-pre-wrap">
+...The structural integrity of the main housing assembly is paramount to the successful deployment of the sensor payload. All structural components in Sub-Assembly B must be machined from high-strength <span class="highlight-uncertain">Titanium</span> to ensure minimal thermal expansion under load. Note that substitution of standard steel alloys is strictly prohibited due to weight constraints...
+                        </div>
+<div class="mt-8 p-4 border border-outline-variant bg-surface-container-low">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-[20px] mt-0.5">smart_toy</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+<strong class="text-on-surface">AI Analysis:</strong> The text mandates "Titanium" but fails to specify the grade (e.g., Grade 2, Ti-6Al-4V/Grade 5). Without the specific grade, structural simulations and accurate quoting cannot proceed.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Extracted Object Data -->
+<div class="md:col-span-5 flex flex-col bg-surface">
+<div class="px-6 py-4 border-b-rigid bg-surface-container-low flex justify-between items-center">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Extracted Requirement Object</h2>
+</div>
+<div class="flex-grow p-6 flex flex-col gap-6">
+<!-- JSON-like Data Representation -->
+<div class="font-data-mono text-data-mono flex flex-col gap-3">
+<div class="flex justify-between items-end border-b border-outline-variant pb-1">
+<span class="text-tertiary">category:</span>
+<span class="text-on-surface font-medium">Material Spec</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant pb-1">
+<span class="text-tertiary">target_component:</span>
+<span class="text-on-surface font-medium">Sub-Assembly B</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant pb-1">
+<span class="text-tertiary">base_material:</span>
+<span class="text-on-surface font-medium">Titanium</span>
+</div>
+<div class="flex justify-between items-end border-b border-primary pb-1 relative">
+<span class="text-primary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                    alloy_grade:
+                                </span>
+<span class="text-primary font-medium animate-pulse">NULL (Missing)</span>
+</div>
+</div>
+<!-- Manual Input Override -->
+<div class="mt-4">
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Manual Resolution</label>
+<div class="relative">
+<input class="w-full bg-surface-bright border border-outline text-on-surface font-data-mono text-data-mono p-3 focus:outline-none focus:border-primary transition-colors" placeholder="Enter specific grade (e.g., Ti-6Al-4V)" type="text">
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-tertiary">
+<span class="material-symbols-outlined text-[18px]">keyboard</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="p-4 md:p-6 bg-surface-container flex flex-col md:flex-row justify-between items-center gap-4">
+<button class="w-full md:w-auto px-4 py-2 flex items-center justify-center gap-2 text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest hover:text-on-surface transition-colors group">
+<span class="material-symbols-outlined text-[18px] group-hover:-rotate-45 transition-transform">sync</span>
+                    Retry Extraction
+                </button>
+<div class="flex w-full md:w-auto gap-3">
+<button class="flex-1 md:flex-none px-6 py-2 border border-outline text-on-surface font-label-caps text-label-caps uppercase tracking-widest hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+                        Skip (Risk Flag)
+                    </button>
+<button class="flex-1 md:flex-none px-6 py-2 bg-primary text-on-primary font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-primary-fixed-variant transition-colors border border-primary flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                        Edit Requirement
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

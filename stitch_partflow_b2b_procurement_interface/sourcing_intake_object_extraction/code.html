@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PartFlow - New Sourcing Intake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#faf9f8",
+                        "primary": "#a43716",
+                        "surface-bright": "#faf9f8",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#c54f2c",
+                        "tertiary": "#5d5c5b",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#576c00",
+                        "on-surface-variant": "#58423c",
+                        "inverse-primary": "#ffb5a0",
+                        "on-primary-container": "#fffbff",
+                        "inverse-on-surface": "#f1f0f0",
+                        "on-secondary-fixed-variant": "#3d4d00",
+                        "surface-container-highest": "#e3e2e1",
+                        "on-surface": "#1a1c1c",
+                        "on-background": "#1a1c1c",
+                        "on-tertiary-container": "#f7feff",
+                        "outline-variant": "#dfc0b7",
+                        "primary-fixed-dim": "#ffb5a0",
+                        "on-primary-fixed": "#3b0900",
+                        "inverse-surface": "#2f3130",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#171e00",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f2",
+                        "secondary-container": "#c8f323",
+                        "outline": "#8b716a",
+                        "on-primary-fixed-variant": "#862201",
+                        "primary-fixed": "#ffdbd1",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#aed500",
+                        "surface-dim": "#dadad9",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeeeed",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-container-high": "#e9e8e7",
+                        "surface-variant": "#e3e2e1",
+                        "surface-tint": "#a73918",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "secondary-fixed": "#c8f323",
+                        "background": "#faf9f8",
+                        "secondary": "#526600",
+                        "tertiary-container": "#757474"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "grid-cols": "12",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "data-mono": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["15px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, theme('colors.outline-variant') 1px, transparent 1px),
+                linear-gradient(to bottom, theme('colors.outline-variant') 1px, transparent 1px);
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen relative font-body-md text-body-md antialiased overflow-x-hidden">
+<div class="fixed inset-0 grid-bg pointer-events-none z-[-1]"></div>
+<!-- TopNavBar Component -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin-desktop py-4 max-w-full sticky top-0 z-50">
+<div class="flex items-center space-x-8">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">PartFlow</div>
+<nav class="hidden md:flex space-x-6">
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Sourcing</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Inventory</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Analytics</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Orders</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<div class="hidden md:flex relative border border-outline-variant bg-surface-container-low px-3 py-1.5 items-center">
+<span class="material-symbols-outlined text-tertiary mr-2 text-sm">search</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 font-data-mono text-data-mono text-on-surface placeholder-tertiary" placeholder="Search components..." type="text">
+</div>
+<button class="bg-primary text-on-primary font-data-mono text-data-mono px-4 py-2 border border-primary hover:bg-primary-container transition-colors">
+                New Request
+            </button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small circular avatar placeholder image showing a minimalistic geometric pattern in light shades, serving as a user profile indicator in a technical software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADR-Bf3h9IdfU5-epTIQVbqR5-ZmY6d-F7gnFkuifTHHstbPrZE3AORLcazgwGhzY0UWBd8CokwMYjfNRjDJ21Vwf-yze7XkTTKb2c_9HBKDd1ohFgjjMQJ_Nhfgw8PaWZiSMqmExaOS3dITX_73IjYHRmrvrNXEhHYcZLhTWGeRvWBYi57QGhNzI0e3NwFq4SLOdtB9QogC9Mz3cO7mvXx53sQQh4jXs1ueOdxTK9j_NbB0cu5HsL">
+</div>
+</header>
+<main class="flex-grow flex flex-col md:flex-row w-full max-w-screen-2xl mx-auto px-margin-mobile md:px-margin-desktop py-8 gap-8">
+<!-- Left Column: Source Material -->
+<section class="w-full md:w-5/12 flex flex-col space-y-6">
+<div class="border-b border-outline pb-4 flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">New Sourcing Intake</h1>
+<p class="font-data-mono text-data-mono text-tertiary mt-2">INGESTION / RAW_INPUT</p>
+</div>
+</div>
+<div class="border-l-2 border-primary pl-4 bg-surface-container-low p-6 flex flex-col relative group">
+<div class="absolute top-2 right-2 flex space-x-2">
+<span class="material-symbols-outlined text-tertiary text-sm cursor-pointer hover:text-primary">upload_file</span>
+<span class="material-symbols-outlined text-tertiary text-sm cursor-pointer hover:text-primary">content_paste</span>
+</div>
+<label class="font-label-caps text-label-caps text-tertiary uppercase mb-4 tracking-widest block">Input Source Document</label>
+<textarea class="w-full bg-surface border border-outline-variant p-4 font-data-mono text-data-mono text-on-surface min-h-[400px] resize-none focus:border-primary focus:ring-0 transition-colors" placeholder="Paste RFQ specification, technical drawing notes, or BOM details here... 
+
+Example: 'We need 500 units of M4x10 titanium socket head cap screws. Must meet DIN 912 specs. Required by end of Q3. Deliver to Terminal 01.'"></textarea>
+<div class="mt-4 flex justify-end">
+<button class="border border-outline text-on-surface font-data-mono text-data-mono px-4 py-2 hover:border-primary hover:text-primary transition-colors flex items-center">
+<span class="material-symbols-outlined mr-2 text-sm">auto_awesome</span> Parse Requirements
+                    </button>
+</div>
+</div>
+<div class="bg-surface-container p-4 border border-outline-variant text-sm font-data-mono text-data-mono text-tertiary">
+<span class="block text-on-surface font-bold mb-1">Processing Log:</span>
+                [10:42:01] System ready.<br>
+                [10:42:05] Awaiting input...
+            </div>
+</section>
+<!-- Center Divider -->
+<div class="hidden md:flex w-px bg-outline-variant relative justify-center">
+<div class="absolute top-1/3 -translate-y-1/2 bg-surface p-2 border border-outline-variant text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<!-- Right Column: Structured Requirements -->
+<section class="w-full md:w-7/12 flex flex-col space-y-6">
+<div class="border-b border-outline pb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Structured Requirements</h2>
+<p class="font-data-mono text-data-mono text-tertiary mt-2">EXTRACTION / AI_PARSED_NODES</p>
+</div>
+<!-- Empty State / Processing State -->
+<div class="flex-grow flex flex-col items-center justify-center border border-dashed border-outline-variant bg-surface-container-low p-12 text-center opacity-70">
+<span class="material-symbols-outlined text-4xl text-tertiary mb-4">account_tree</span>
+<p class="font-data-mono text-data-mono text-tertiary">Awaiting extraction.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-sm">Once a document is parsed, structured requirement nodes will populate here for validation before initiating the sourcing flow.</p>
+</div>
+<!-- Example extracted node (hidden initially, shown for structural reference) -->
+<div class="hidden border border-outline bg-surface p-0 flex-col">
+<div class="bg-surface-container-high border-b border-outline-variant px-4 py-2 flex justify-between items-center">
+<span class="font-label-caps text-label-caps tracking-widest uppercase text-on-surface">Item Specification</span>
+<span class="bg-secondary text-on-secondary px-2 py-0.5 text-xs font-data-mono">CONFIDENCE: 98%</span>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4 font-data-mono text-data-mono">
+<div>
+<span class="text-tertiary block text-xs">COMPONENT</span>
+<span class="text-on-surface">Socket Head Cap Screw</span>
+</div>
+<div>
+<span class="text-tertiary block text-xs">MATERIAL</span>
+<span class="text-on-surface">Titanium</span>
+</div>
+<div>
+<span class="text-tertiary block text-xs">STANDARD</span>
+<span class="text-on-surface">DIN 912</span>
+</div>
+<div>
+<span class="text-tertiary block text-xs">DIMENSIONS</span>
+<span class="text-on-surface">M4x10</span>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-4 border-t border-outline-variant">
+<button class="bg-surface text-tertiary border border-outline-variant font-data-mono text-data-mono px-6 py-3 mr-4 hover:text-on-surface hover:border-outline transition-colors opacity-50 cursor-not-allowed">
+                    Clear
+                </button>
+<button class="bg-primary text-on-primary border border-primary font-data-mono text-data-mono px-6 py-3 flex items-center hover:bg-primary-container transition-colors opacity-50 cursor-not-allowed">
+                    Start Sourcing <span class="material-symbols-outlined ml-2 text-sm">play_arrow</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>
