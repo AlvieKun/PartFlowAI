@@ -65,5 +65,12 @@ async def get_db() -> AsyncSession:
 
 
 async def init_db():
-    """Production schema changes are managed by Alembic, not startup DDL."""
+    """Production schema changes are managed by Alembic, not startup DDL.
+
+    SQLite runtimes (automated tests / demo E2E) have no Alembic stack, so
+    they create the schema directly from the models.
+    """
+    if configured_url.startswith("sqlite+aiosqlite"):
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
     return None
