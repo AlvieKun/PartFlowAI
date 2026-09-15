@@ -1,3 +1,83 @@
 "use client";
 import { Recommendation } from "@/types";
-export function RecommendationCard({ recommendation, onApprove, approving }: { recommendation: Recommendation; onApprove?: () => void; approving?: boolean }) { return <article className="border border-[var(--line)] bg-[var(--paper-bright)]"><header className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--line-soft)] bg-[var(--paper-low)] p-5"><div><div className="label-caps terracotta mb-2">AI DECISION OBJECT / RECOMMENDED SUPPLIER</div><h4 className="text-2xl font-semibold">{recommendation.supplier_name}</h4></div><span className={`label-caps border px-2 py-1 ${recommendation.status === "approved" ? "border-[var(--lime-ink)] text-[var(--lime-ink)]" : "border-[var(--terracotta)] terracotta"}`}>{recommendation.status === "approved" ? "USER APPROVED" : "AI SUGGESTED"}</span></header><div className="grid gap-0 lg:grid-cols-[1.4fr_1fr]"><div className="p-5"><div className="label-caps ink-muted mb-2">RATIONALE</div><p className="whitespace-pre-wrap text-base leading-relaxed ink-muted">{recommendation.reasoning || "No rationale provided."}</p></div>{recommendation.risks?.length ? <div className="border-t border-[var(--line-soft)] bg-[var(--paper-low)] p-5 lg:border-l lg:border-t-0"><div className="label-caps mb-3 text-red-700">RISKS / TRADE-OFFS</div><div className="space-y-3">{recommendation.risks.map((risk, index) => <div key={index} className="flex gap-3 text-sm"><span className="data-mono text-red-700">{risk.severity?.toUpperCase()}</span><span className="ink-muted">{risk.risk}</span></div>)}</div></div> : null}</div>{recommendation.status !== "approved" && onApprove && <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line-soft)] p-5"><span className="data-mono ink-muted">CONSEQUENTIAL ACTION / CREATES DRAFT PO</span><button disabled={approving} onClick={onApprove} className="label-caps border border-[var(--terracotta)] bg-[var(--terracotta)] px-5 py-3 text-white disabled:opacity-50">{approving ? "APPROVING..." : "APPROVE SUPPLIER →"}</button></footer>}</article>; }
+
+/**
+ * RecommendationCard — the decision object.
+ * The AI recommends; the human decides. Evidence-first:
+ *   WHY  (+) each supporting fact
+ *   RISK (!) each tradeoff
+ * Compact, explainable, traceable — no chatbot presentation.
+ */
+export function RecommendationCard({ recommendation, onApprove, approving }: {
+  recommendation: Recommendation;
+  onApprove?: () => void;
+  approving?: boolean;
+}) {
+  const approved = recommendation.status === "approved";
+  return (
+    <article className="border border-[var(--line)] bg-[var(--paper-bright)]">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-soft)] px-5 py-3.5">
+        <div className="flex items-baseline gap-3">
+          <span className="label-caps ink-faint">RECOMMENDED SUPPLIER</span>
+          <h4 className="text-lg font-semibold tracking-tight">{recommendation.supplier_name}</h4>
+        </div>
+        <span className={`label-caps border px-1.5 py-0.5 ${approved ? "border-[var(--lime-ink)]/40 text-[var(--lime-ink)]" : "border-[var(--terracotta)]/50 terracotta"}`}>
+          {approved ? "USER APPROVED" : "AI SUGGESTED"}
+        </span>
+      </header>
+
+      <div className="grid gap-0 md:grid-cols-[1.5fr_1fr]">
+        {/* WHY — evidence list */}
+        <div className="p-5">
+          <div className="label-caps mb-2.5 ink-faint">WHY</div>
+          <ul className="space-y-1.5">
+            {splitWhy(recommendation.reasoning).map((point, i) => (
+              <li key={i} className="flex gap-2.5 text-sm">
+                <span className="data-mono mt-0.5 shrink-0 text-[var(--lime-ink)]">+</span>
+                <span className="ink-muted">{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* RISKS */}
+        {recommendation.risks?.length ? (
+          <div className="border-t border-[var(--line-soft)] bg-[var(--paper-low)]/60 p-5 md:border-l md:border-t-0">
+            <div className="label-caps mb-2.5 ink-faint">RISKS</div>
+            <ul className="space-y-1.5">
+              {recommendation.risks.map((risk, index) => (
+                <li key={index} className="flex gap-2.5 text-sm">
+                  <span className={`data-mono mt-0.5 shrink-0 ${risk.severity === "high" ? "text-[var(--red-ink)]" : "text-[var(--amber-ink)]"}`}>
+                    {risk.severity === "high" ? "!!" : "!"}
+                  </span>
+                  <span className="ink-muted">{risk.risk}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+
+      {recommendation.status !== "approved" && onApprove && (
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-soft)] px-5 py-3">
+          <span className="data-mono text-xs ink-faint">CONSEQUENTIAL ACTION — CREATES DRAFT PO</span>
+          <div className="flex items-center gap-2">
+            <button disabled={approving} onClick={onApprove}
+              className="rounded-md bg-[var(--foreground)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--terracotta-hover)] disabled:opacity-40">
+              {approving ? "Approving…" : "Approve award →"}
+            </button>
+          </div>
+        </footer>
+      )}
+    </article>
+  );
+}
+
+/** Split prose reasoning into discrete evidence points at sentence boundaries. */
+function splitWhy(reasoning: string | null | undefined): string[] {
+  if (!reasoning) return ["No rationale provided."];
+  const parts = reasoning
+    .split(/(?<=[.;])\s+(?=[A-Z0-9])/)
+    .map((s) => s.trim().replace(/;$/, ""))
+    .filter(Boolean);
+  return parts.length ? parts : [reasoning];
+}

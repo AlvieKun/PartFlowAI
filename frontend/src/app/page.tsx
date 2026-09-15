@@ -4,16 +4,29 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { DashboardStats, SourcingRequest } from "@/types";
-import { ProvenanceTag } from "@/components/PartFlowPrimitives";
+import { ObjectStat, ProvenanceTag, StateChip, PageHeader, SectionLabel } from "@/components/PartFlowPrimitives";
+import { ConceptIcons, CloudMarkOutline } from "@/components/EmmetIcons";
 
 const STATUS_LABELS: Record<string, string> = {
-  draft: "Drafting", requirements_extracted: "Requirements", suppliers_found: "Suppliers found",
-  rfqs_sent: "RFQs generated", responses_received: "Responses", quotes_normalized: "Quotes normalized",
-  bids_leveled: "Bid leveled", recommendation_ready: "Decision ready", approved: "Approved",
+  draft: "Drafting", requirements_extracted: "Requirements ready", suppliers_found: "Suppliers found",
+  rfqs_sent: "RFQs out", responses_received: "Responses in", quotes_normalized: "Quotes normalized",
+  bids_leveled: "Bids leveled", recommendation_ready: "Decision ready", approved: "Approved",
   po_drafted: "PO drafted", completed: "Completed",
 };
 
-const STAGES = ["Drafting", "Review", "Suppliers", "Responses", "Analysis"];
+/** Which concrete next action the user should take for a request. */
+const NEXT_ACTION: Record<string, string> = {
+  draft: "Review extracted requirements",
+  requirements_extracted: "Discover suppliers",
+  suppliers_found: "Select suppliers & dispatch RFQs",
+  rfqs_sent: "Track supplier responses",
+  responses_received: "Review extracted quotes",
+  quotes_normalized: "Review quotes & exceptions",
+  bids_leveled: "Review recommendation",
+  recommendation_ready: "Approve or reject award",
+  approved: "Generate draft PO",
+  po_drafted: "Export PO & finalize",
+};
 
 export default function Dashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -28,63 +41,141 @@ export default function Dashboard() {
       .finally(() => setLoading(false));
   }, []);
 
-  const active = useMemo(() => requests.filter((request) => request.status !== "completed"), [requests]);
-  const stageIndex = (status: string) => {
-    if (["draft"].includes(status)) return 0;
-    if (["requirements_extracted", "recommendation_ready", "approved"].includes(status)) return 1;
-    if (["suppliers_found"].includes(status)) return 2;
-    if (["rfqs_sent", "responses_received"].includes(status)) return 3;
-    return 4;
-  };
+  const active = useMemo(() => requests.filter((r) => r.status !== "completed"), [requests]);
+  const completed = useMemo(() => requests.filter((r) => r.status === "completed"), [requests]);
 
-  if (loading) return <div className="min-h-full technical-grid flex items-center justify-center"><div className="label-caps ink-muted">Loading operations / connecting...</div></div>;
+  if (loading) {
+    return (
+      <div className="flex min-h-full items-center justify-center">
+        <div className="flex items-center gap-3 text-[var(--ink-faint)]">
+          <CloudMarkOutline size={22} className="animate-pulse" />
+          <span className="data-mono">Connecting workspace…</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-full technical-grid">
-      <header className="border-b border-[var(--line-soft)] bg-[var(--paper)] px-6 py-8 md:px-10">
-        <div className="mx-auto max-w-[1500px] flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="label-caps terracotta mb-3">SOURCING / OPERATIONS MAP</div>
-            <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Active operations.</h1>
-            <p className="mt-2 max-w-xl text-lg ink-muted">A spatial view of every sourcing request moving through the decision path.</p>
-          </div>
-          <Link href="/new" className="label-caps inline-flex w-fit items-center gap-3 border border-[var(--terracotta)] bg-[var(--terracotta)] px-5 py-3 text-white hover:bg-[#c54f2c]">+ NEW REQUEST</Link>
-        </div>
-      </header>
+    <div className="min-h-full">
+      <PageHeader
+        context="WORKSPACE"
+        title="What needs your attention"
+        sub="ordered by what blocks progress"
+        action={
+          <Link
+            href="/new"
+            className="inline-flex items-center gap-2 rounded-md bg-[var(--foreground)] px-3.5 py-2 text-sm font-medium text-white hover:bg-[var(--terracotta-hover)]"
+          >
+            <ConceptIcons.requirement size={14} /> New sourcing request
+          </Link>
+        }
+      />
 
-      <main className="mx-auto max-w-[1500px] px-6 py-8 md:px-10">
-        {error && <div role="alert" className="mb-6 border border-red-700 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</div>}
-        <section className="mb-10 grid grid-cols-2 border border-[var(--line-soft)] bg-[var(--paper-bright)] md:grid-cols-4">
-          <Metric label="Active sourcing" value={stats?.active ?? active.length} />
-          <Metric label="Awaiting responses" value={stats?.awaiting_responses ?? 0} />
-          <Metric label="Ready for review" value={stats?.ready_for_review ?? 0} />
-          <Metric label="Completed" value={stats?.completed ?? 0} />
+      <main className="mx-auto max-w-[1400px] px-6 py-6 md:px-8">
+        {error && (
+          <div role="alert" className="mb-6 rounded-md border border-[var(--red)]/30 bg-[var(--red-soft)] px-4 py-3 text-sm text-[var(--red-ink)]">{error}</div>
+        )}
+
+        {/* Work queue — the dashboard IS the attention list */}
+        <section className="mb-8">
+          <SectionLabel>NEEDS ATTENTION</SectionLabel>
+          {stats?.alerts?.length ? (
+            <div className="divide-y divide-[var(--line-soft)] rounded-lg border border-[var(--line-soft)] bg-[var(--paper-bright)]">
+              {stats.alerts.map((alert, index) => (
+                <Link key={index} href={`/sourcing/${alert.sourcing_request_id}`} className="group flex items-center gap-3 px-4 py-3 hover:bg-[var(--paper-low)]">
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${
+                    alert.severity === "high" ? "border-[var(--red)]/30 bg-[var(--red-soft)] text-[var(--red-ink)]"
+                    : alert.severity === "medium" ? "border-[var(--amber)]/40 bg-[var(--amber-soft)] text-[var(--amber-ink)]"
+                    : "border-[var(--line)] bg-[var(--paper-low)] ink-muted"}`}>
+                    {alert.type === "exception" ? <ConceptIcons.exception size={12} /> : alert.type === "overdue" ? <ConceptIcons.time size={12} /> : <ConceptIcons.quote size={12} />}
+                  </span>
+                  <span className="flex-1 text-sm">{alert.message}</span>
+                  <span className="data-mono hidden ink-faint group-hover:inline md:block">{alert.sourcing_request_title}</span>
+                  <span className="text-[var(--line)] transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
+              ))}
+            </div>
+          ) : active.length ? (
+            <div className="rounded-lg border border-dashed border-[var(--line-soft)] px-4 py-6 text-sm ink-faint">No blockers — every active request is waiting on its next scheduled step.</div>
+          ) : (
+            <div className="rounded-lg border border-dashed border-[var(--line-soft)] px-4 py-6 text-sm ink-faint">Nothing in flight. Start by importing an RFQ or BOM.</div>
+          )}
         </section>
 
-        <div className="mb-4 flex items-end justify-between border-b border-[var(--line)] pb-3">
-          <div><div className="label-caps ink-muted">LIVE FIELD</div><h2 className="mt-1 text-2xl font-semibold">Portfolio map</h2></div>
-          <div className="data-mono ink-muted">{active.length.toString().padStart(2, "0")} ACTIVE NODES</div>
-        </div>
-        <div className="overflow-x-auto border border-[var(--line-soft)] bg-[var(--paper-bright)]">
-          <div className="min-w-[820px]">
-            <div className="grid grid-cols-5 border-b border-[var(--line-soft)] bg-[var(--paper-low)]">
-              {STAGES.map((stage) => <div key={stage} className="label-caps border-r border-[var(--line-soft)] px-4 py-3 text-center ink-muted last:border-0">{stage}</div>)}
-            </div>
-            <div className="relative min-h-[340px] bg-[linear-gradient(to_right,rgba(139,113,106,.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(139,113,106,.08)_1px,transparent_1px)] bg-[size:40px_40px] p-5">
-              {active.length === 0 ? <EmptyPortfolio /> : <div className="grid gap-5 md:grid-cols-2">{active.map((request) => <OperationNode key={request.id} request={request} stage={stageIndex(request.status)} />)}</div>}
-            </div>
-          </div>
-        </div>
-
-        <section className="mt-10">
-          <div className="mb-4 flex items-end justify-between border-b border-[var(--line)] pb-3"><div><div className="label-caps ink-muted">DECISION LEDGER</div><h2 className="mt-1 text-2xl font-semibold">Recent requests</h2></div><div className="data-mono ink-muted">{requests.length.toString().padStart(2, "0")} RECORDS</div></div>
-          <div className="border border-[var(--line-soft)] bg-[var(--paper-bright)]">{requests.length === 0 ? <EmptyPortfolio /> : requests.map((request) => <Link key={request.id} href={`/sourcing/${request.id}`} className="grid gap-2 border-b border-[var(--line-soft)] p-5 transition-colors hover:bg-[var(--paper-low)] md:grid-cols-[1fr_180px_160px] md:items-center last:border-0"><div><div className="data-mono terracotta">{request.id.slice(0, 8).toUpperCase()}</div><div className="mt-1 text-lg font-semibold">{request.title}</div><div className="text-sm ink-muted">{request.description || "No additional context recorded."}</div></div><div className="flex items-center gap-2"><div className="label-caps ink-muted">{STATUS_LABELS[request.status] || request.status}</div>{request.status !== "completed" && <ProvenanceTag kind="ai" />}</div><div className="data-mono md:text-right">{new Date(request.created_at).toLocaleDateString()}</div></Link>)}</div>
+        {/* Compact object stats — a row, not a card grid */}
+        <section className="mb-8 grid grid-cols-2 divide-[var(--line-soft)] rounded-lg border border-[var(--line-soft)] bg-[var(--paper-bright)] sm:grid-cols-3 md:grid-cols-5 md:divide-x">
+          <ObjectStat icon="rfq" label="Active RFQs" value={stats?.active ?? active.length} />
+          <ObjectStat icon="time" label="Awaiting responses" value={stats?.awaiting_responses ?? 0} tone={stats?.awaiting_responses ? "warn" : "neutral"} />
+          <ObjectStat icon="review" label="Ready for review" value={stats?.ready_for_review ?? 0} tone={stats?.ready_for_review ? "info" : "neutral"} />
+          <ObjectStat icon="approval" label="Completed" value={stats?.completed ?? 0} tone="ok" />
+          <ObjectStat icon="exception" label="Open exceptions" value={(stats?.alerts ?? []).filter((a) => a.type === "exception").length} tone={(stats?.alerts ?? []).some((a) => a.type === "exception") ? "fail" : "neutral"} />
         </section>
+
+        {/* Active RFQ rows */}
+        <section className="mb-8">
+          <SectionLabel>ACTIVE RFQs · {active.length}</SectionLabel>
+          {active.length ? (
+            <div className="divide-y divide-[var(--line-soft)] rounded-lg border border-[var(--line-soft)] bg-[var(--paper-bright)]">
+              {active.map((request) => (
+                <Link key={request.id} href={`/sourcing/${request.id}`} className="group grid gap-2 px-4 py-3.5 hover:bg-[var(--paper-low)] md:grid-cols-[minmax(0,1fr)_170px_190px_20px] md:items-center">
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-medium">{request.title}</div>
+                    <div className="data-mono ink-faint">{request.rfq_number || request.id.slice(0, 8).toUpperCase()} · opened {new Date(request.created_at).toLocaleDateString()}</div>
+                  </div>
+                  <div><StateChip tone={statusTone(request.status)}>{STATUS_LABELS[request.status] || request.status}</StateChip></div>
+                  <div className="text-xs ink-muted">
+                    <span className="label-caps mr-1.5 ink-faint">next</span>{NEXT_ACTION[request.status] || "Review workspace"}
+                  </div>
+                  <span className="hidden text-[var(--line)] transition-transform group-hover:translate-x-0.5 md:block">→</span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <EmptyWorkspace />
+          )}
+        </section>
+
+        {/* Recent decisions — quiet ledger */}
+        {completed.length > 0 && (
+          <section>
+            <SectionLabel>COMPLETED DECISIONS · {completed.length}</SectionLabel>
+            <div className="divide-y divide-[var(--line-soft)] rounded-lg border border-[var(--line-soft)] bg-[var(--paper-bright)]">
+              {completed.map((request) => (
+                <Link key={request.id} href={`/sourcing/${request.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[var(--paper-low)]">
+                  <div className="min-w-0">
+                    <div className="truncate text-sm">{request.title}</div>
+                    <div className="data-mono ink-faint">{request.rfq_number || request.id.slice(0, 8).toUpperCase()}</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <ProvenanceTag kind="human" />
+                    <span className="data-mono ink-faint">{new Date(request.updated_at || request.created_at).toLocaleDateString()}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );
 }
 
-function Metric({ label, value }: { label: string; value: number }) { return <div className="border-r border-[var(--line-soft)] p-5 last:border-0"><div className="data-mono terracotta text-3xl font-bold">{value}</div><div className="label-caps mt-2 ink-muted">{label}</div></div>; }
-function OperationNode({ request, stage }: { request: SourcingRequest; stage: number }) { return <Link href={`/sourcing/${request.id}`} className="relative border border-[var(--line)] bg-[var(--paper)] p-4 hover:border-[var(--terracotta)]"><div className="mb-4 flex items-start justify-between gap-4"><div><div className="data-mono terracotta">REQ-{request.id.slice(0, 6).toUpperCase()}</div><div className="mt-1 text-lg font-semibold">{request.title}</div></div><span className="h-2 w-2 bg-[var(--lime)]" /></div><div className="mb-3 flex items-center gap-1">{STAGES.map((item, index) => <span key={item} className={`h-1 flex-1 ${index <= stage ? "bg-[var(--terracotta)]" : "bg-[var(--line-soft)]"}`} />)}</div><div className="flex justify-between"><span className="label-caps ink-muted">{STATUS_LABELS[request.status] || request.status}</span><span className="data-mono">{new Date(request.created_at).toLocaleDateString()}</span></div></Link>; }
-function EmptyPortfolio() { return <div className="flex min-h-[180px] flex-col items-center justify-center p-10 text-center"><div className="mb-4 text-4xl text-[var(--line)]">◇</div><div className="text-lg font-semibold">No active sourcing nodes.</div><div className="mt-1 text-sm ink-muted">Initiate a request to populate the operations map.</div><Link href="/new" className="label-caps mt-6 border border-[var(--terracotta)] px-4 py-2 terracotta">START INTAKE</Link></div>; }
+function statusTone(status: string): "neutral" | "info" | "ok" | "warn" | "fail" {
+  if (["recommendation_ready", "approved", "po_drafted"].includes(status)) return "ok";
+  if (["rfqs_sent", "responses_received"].includes(status)) return "warn";
+  if (["quotes_normalized", "bids_leveled"].includes(status)) return "info";
+  return "neutral";
+}
+
+function EmptyWorkspace() {
+  return (
+    <div className="rounded-lg border border-dashed border-[var(--line-soft)] px-6 py-12 text-center">
+      <CloudMarkOutline size={28} className="mx-auto mb-3 text-[var(--line)]" />
+      <div className="text-sm font-medium">No active sourcing requests</div>
+      <div className="mt-1 text-sm ink-faint">Import an RFQ email, BOM, or paste requirements — Emmet structures the rest.</div>
+      <Link href="/new" className="mt-4 inline-flex items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--paper-bright)] px-3.5 py-2 text-sm font-medium hover:border-[var(--foreground)]">
+        <ConceptIcons.requirement size={14} /> Start intake
+      </Link>
+    </div>
+  );
+}
