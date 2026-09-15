@@ -51,8 +51,8 @@ def test_supplier_validation():
 
 def test_quote_validation():
     result = validate_quote({})
-    assert result["unit_prices"] == []
-    assert result["total_price"] is None
+    assert result["line_items"] == []
+    assert result["moq"] is None
 
 
 def test_recommendation_validation():
@@ -83,7 +83,7 @@ async def test_full_demo_workflow_and_scoping():
         assert recommendation.supplier_id
         with pytest.raises(Exception):
             await generate_draft_po(db, sr.id, recommendation.id)
-        approved = await approve_recommendation(db, recommendation.id)
+        approved = await approve_recommendation(db, sr.id, recommendation.id)
         po = await generate_draft_po(db, sr.id, recommendation.id)
         assert approved.status == "approved"
         assert po.status == "draft"

@@ -468,8 +468,8 @@ async def run_e2e_tests():
             any(row["best_price"] for row in matrix["rows"]),
         )
         results.check(
-            "All rows have spec compliance",
-            all(len(row["spec_compliance"]) > 0 for row in matrix["rows"]),
+            "All rows carry completeness data",
+            all("completeness" in row for row in matrix["rows"]),
         )
 
     # ─── STEP 6: AI Recommendation ──────────────────────────────────
@@ -521,7 +521,7 @@ async def run_e2e_tests():
 
     async with async_session() as db:
         # Approve
-        approved = await approve_recommendation(db, rec.id)
+        approved = await approve_recommendation(db, sr.id, rec.id)
         sr = await get_sourcing_request(db, sr.id)
         print(f"  Approved recommendation: {approved.id}, status={approved.status}")
 

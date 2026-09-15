@@ -26,7 +26,7 @@ def test_validators_reject_non_object_ai_payloads():
 def test_quote_and_po_normalization_is_deterministic():
     quote = validate_quote({})
     po = validate_purchase_order({"items": [{"item": "Bracket", "quantity": 2, "unit_price": 3.5, "total": 7}]})
-    assert quote["unit_prices"] == []
+    assert quote["line_items"] == []
     assert po["items"][0]["total"] == 7
 
 
