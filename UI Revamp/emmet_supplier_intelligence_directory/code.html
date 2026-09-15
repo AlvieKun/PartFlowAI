@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Emmet — Precision Procurement Workspace</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","error-container":"#ffdad6","surface-variant":"#e2e2e2","on-secondary":"#ffffff","surface-container-high":"#e8e8e8","background":"#f9f9f9","on-tertiary-container":"#848387","outline":"#78767b","tertiary-fixed-dim":"#c8c6c9","secondary-fixed-dim":"#c6c5cf","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#1b1b1e","secondary":"#5d5e66","primary-container":"#1c1b1d","on-secondary-fixed-variant":"#46464e","on-primary-container":"#858386","surface-dim":"#dadada","primary-fixed":"#e5e1e4","surface-bright":"#f9f9f9","secondary-container":"#e3e1ec","on-tertiary":"#ffffff","surface-container-highest":"#e2e2e2","tertiary-container":"#1b1b1e","surface-container-low":"#f3f3f3","on-tertiary-fixed-variant":"#47464a","on-primary-fixed-variant":"#474649","primary":"#000000","inverse-on-surface":"#f0f1f1","on-primary-fixed":"#1c1b1d","on-error-container":"#93000a","outline-variant":"#c8c5ca","primary-fixed-dim":"#c8c6c8","inverse-primary":"#c8c6c8","on-error":"#ffffff","on-background":"#1a1c1c","error":"#ba1a1a","on-secondary-fixed":"#1a1b22","surface-tint":"#5f5e60","surface":"#f9f9f9","secondary-fixed":"#e3e1ec","tertiary":"#000000","inverse-surface":"#2f3131","on-surface-variant":"#47464a","tertiary-fixed":"#e4e1e5","on-secondary-container":"#63646c","on-surface":"#1a1c1c","surface-container":"#eeeeee"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-lg":"1rem",gutter:"0.75rem","space-xl":"1.5rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem"},fontFamily:{"headline-sm":["Geist"],"display-sm":["Geist"],"display-lg":["Geist"],"headline-md":["Geist"],"metric-mono-lg":["JetBrains Mono"],"body-md":["Geist"],"body-sm":["Geist"],"label-mono-sm":["JetBrains Mono"],"label-mono-xs":["JetBrains Mono"]},fontSize:{"headline-sm":["15px",{lineHeight:"20px",letterSpacing:"-0.015em",fontWeight:"500"}],"display-sm":["24px",{lineHeight:"30px",letterSpacing:"-0.025em",fontWeight:"600"}],"display-lg":["30px",{lineHeight:"36px",letterSpacing:"-0.03em",fontWeight:"600"}],"headline-md":["18px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"metric-mono-lg":["20px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"-0.01em",fontWeight:"400"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-mono-sm":["12px",{lineHeight:"16px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-mono-xs":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-surface-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-space-md border-b border-surface-variant flex items-center justify-between"><div class="flex items-center gap-space-sm"><svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewbox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path></svg><span class="font-headline-md text-headline-md tracking-tight text-primary lowercase">emmet</span></div><span class="font-label-mono-xs text-label-mono-xs uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded border border-outline-variant font-medium">PROD</span></div><div class="p-space-sm border-b border-surface-variant"><button class="w-full flex items-center justify-between px-space-sm py-1.5 rounded hover:bg-surface-container-low text-left transition-colors" type="button"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant truncate">Workspace</span><span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Acme Hardware Corp</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span></button></div><div class="p-space-sm"><div class="px-space-sm py-1 font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">Workspace Navigation</div><nav class="flex flex-col gap-0.5 mt-1" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">dashboard</span><span>Dashboard</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="projects-rfqs" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">folder_special</span><span>Projects / RFQs</span></div></a><a aria-current="page" class="flex items-center justify-between px-space-sm py-1.5 rounded transition-colors bg-surface-container-high text-on-surface font-medium" data-path="suppliers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">factory</span><span>Suppliers</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="quotes" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">request_quote</span><span>Quotes</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="purchase-orders" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">receipt_long</span><span>Purchase Orders</span></div></a></nav></div></div><div class="flex flex-col border-t border-surface-variant"><nav class="p-space-sm flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[16px]">settings</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[16px]">menu_book</span><span>Documentation</span></a></nav><div class="px-space-md py-space-sm border-t border-surface-variant flex items-center justify-between bg-surface-container-low/50"><div class="flex items-center gap-space-xs"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">SYSTEM: NORMAL</span></div><span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">v1.4.2</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-variant z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm">Quick search or command...</span></div><div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-mono-xs text-label-mono-xs"><span>⌘</span><span>K</span></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifications" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button aria-label="Audit Log" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">history</span></button><div class="h-4 w-[1px] bg-surface-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-surface min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- Page Header & Global Controls -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-mono-xs text-label-mono-xs uppercase tracking-wider mb-1">
+<span>Directory</span>
+<span>/</span>
+<span>Vendor Registry</span>
+<span>/</span>
+<span class="text-on-surface font-medium">Qualified Sources</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<h1 class="font-display-lg text-display-lg tracking-tight text-on-surface">Suppliers</h1>
+<span class="font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">48 AUDITED VENDORS</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+          Qualified manufacturing vendor network, past performance audits, and capability verification.
+        </p>
+</div>
+<!-- Actions Right -->
+<div class="flex items-center gap-space-sm">
+<button class="h-8 px-space-md bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-medium rounded shadow-sm hover:bg-surface-container-low transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Audit Ledger</span>
+</button>
+<button class="h-8 px-space-md bg-primary text-on-primary font-body-sm text-body-sm font-medium rounded shadow-sm hover:bg-secondary transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Onboard New Vendor</span>
+</button>
+</div>
+</div>
+<!-- Filter & Query Control Strip -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-2 p-2 bg-surface-container-lowest rounded shadow-sm">
+<!-- Search Input -->
+<div class="lg:col-span-5 flex items-center gap-2 px-3 py-1.5 bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">search</span>
+<input class="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none" placeholder="Filter by process, alloy, certifications, location..." type="text" value="5-Axis CNC, ISO 9001"/>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 bg-surface-container-high rounded text-on-surface-variant font-medium">MATCH: 4</span>
+</div>
+<!-- Filter: Process -->
+<div class="lg:col-span-2 flex items-center justify-between px-3 py-1.5 bg-surface-container-low rounded cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant leading-none">Process</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">5-Axis CNC (All)</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_drop_down</span>
+</div>
+<!-- Filter: Material Grade -->
+<div class="lg:col-span-2 flex items-center justify-between px-3 py-1.5 bg-surface-container-low rounded cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant leading-none">Material Grade</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Aerospace Al / Ti</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_drop_down</span>
+</div>
+<!-- Filter: Certs -->
+<div class="lg:col-span-2 flex items-center justify-between px-3 py-1.5 bg-surface-container-low rounded cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant leading-none">Certifications</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">AS9100D, ITAR</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_drop_down</span>
+</div>
+<!-- Quick Reset / Saved Queries -->
+<div class="lg:col-span-1 flex items-center justify-center">
+<button class="w-full h-full min-h-[32px] flex items-center justify-center gap-1 font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">tune</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Metric Summary Band -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant font-label-mono-xs text-label-mono-xs uppercase">
+<span>Network Quality Average</span>
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-metric-mono-lg text-metric-mono-lg font-semibold text-on-surface">99.12%</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">+0.3% vs Q2</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant font-label-mono-xs text-label-mono-xs uppercase">
+<span>Median Turnaround Time</span>
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-metric-mono-lg text-metric-mono-lg font-semibold text-on-surface">19.4 hrs</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">-4.1h fast-track</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant font-label-mono-xs text-label-mono-xs uppercase">
+<span>Active Production Batches</span>
+<span class="material-symbols-outlined text-[16px]">precision_manufacturing</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-metric-mono-lg text-metric-mono-lg font-semibold text-on-surface">18 Lots</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">$428,500 WIP</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant font-label-mono-xs text-label-mono-xs uppercase">
+<span>ITAR Verified Capacity</span>
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-metric-mono-lg text-metric-mono-lg font-semibold text-on-surface">14 Nodes</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">Domestic Tier-1</span>
+</div>
+</div>
+</section>
+<!-- Main Content: Two-Pane Split Layout (60% Directory Table / 40% Supplier Inspection Dossier) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANE: 60% Width (col-span-7) Supplier Directory Table -->
+<div class="lg:col-span-7 flex flex-col bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<!-- Table Top Toolbar -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface">Directory Results</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Showing 4 of 48 active nodes</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-mono-xs text-label-mono-xs">
+<span class="text-on-surface-variant">SORT BY:</span>
+<button class="font-medium text-on-surface underline decoration-dotted" type="button">QUALITY YIELD (DESC)</button>
+</div>
+</div>
+<!-- Precision Data Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="h-7 bg-surface-container-high text-on-surface-variant font-label-mono-xs text-label-mono-xs uppercase tracking-wider">
+<th class="px-space-md font-medium">Vendor / Facility</th>
+<th class="px-space-sm font-medium">Location</th>
+<th class="px-space-sm font-medium">Capabilities</th>
+<th class="px-space-sm font-medium">Certifications</th>
+<th class="px-space-sm font-medium text-right">Yield</th>
+<th class="px-space-sm font-medium text-right">OTD</th>
+<th class="px-space-md font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-body-sm text-body-sm">
+<!-- Row 1: Apex Precision Machining (Selected / Active) -->
+<tr class="h-14 bg-surface-container-low cursor-pointer transition-colors" id="row-apex">
+<td class="px-space-md py-2">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-7 bg-primary rounded-full"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-medium text-on-surface">Apex Precision Machining</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface" title="Primary Verified">verified</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">CAGE: 4K918 • Plant 02</span>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<span class="font-body-sm text-body-sm text-on-surface">Detroit, MI</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">US (DOMESTIC)</span>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex flex-wrap gap-1 max-w-[150px]">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">5-Axis CNC</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">EDM</span>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex items-center gap-1">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-semibold">AS9100D</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-semibold">ITAR</span>
+</div>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">99.4%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">0 RMA</span>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">96.5%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">±0.4d</span>
+</td>
+<td class="px-space-md py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2 py-1 bg-primary text-on-primary font-label-mono-xs text-label-mono-xs uppercase rounded font-medium shadow-sm" type="button">
+                    Inspecting
+                  </button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded hover:bg-surface-container-high transition-colors" title="RFQ Dispatch" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Nexus Fabrication -->
+<tr class="h-14 hover:bg-surface-container-low/60 cursor-pointer transition-colors">
+<td class="px-space-md py-2">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-7 bg-transparent rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Nexus Fabrication</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">CAGE: 7R220 • Silicon South</span>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<span class="font-body-sm text-body-sm text-on-surface">San Jose, CA</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">US (BAY AREA)</span>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex flex-wrap gap-1 max-w-[150px]">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">Sheet Metal</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Laser Fab</span>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex items-center gap-1">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface">ISO 9001</span>
+</div>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">98.1%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">1 RMA</span>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">94.2%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">±1.2d</span>
+</td>
+<td class="px-space-md py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2 py-1 bg-surface-container-high text-on-surface font-label-mono-xs text-label-mono-xs uppercase rounded font-medium hover:bg-primary hover:text-on-primary transition-colors" type="button">
+                    Inspect
+                  </button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded hover:bg-surface-container-high transition-colors" title="RFQ Dispatch" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Global Tech Precision -->
+<tr class="h-14 hover:bg-surface-container-low/60 cursor-pointer transition-colors">
+<td class="px-space-md py-2">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-7 bg-transparent rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Global Tech Precision</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">TAX ID: 88102 • Science Park</span>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<span class="font-body-sm text-body-sm text-on-surface">Taichung, TW</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">APAC (OFFSHORE)</span>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex flex-wrap gap-1 max-w-[150px]">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">CNC Swiss</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Molding</span>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex items-center gap-1">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface">ISO 13485</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface">9001</span>
+</div>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">99.0%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">0 RMA</span>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">91.8%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">±2.0d</span>
+</td>
+<td class="px-space-md py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2 py-1 bg-surface-container-high text-on-surface font-label-mono-xs text-label-mono-xs uppercase rounded font-medium hover:bg-primary hover:text-on-primary transition-colors" type="button">
+                    Inspect
+                  </button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded hover:bg-surface-container-high transition-colors" title="RFQ Dispatch" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Synapse CNC -->
+<tr class="h-14 hover:bg-surface-container-low/60 cursor-pointer transition-colors">
+<td class="px-space-md py-2">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-7 bg-transparent rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Synapse CNC</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">CAGE: 1B880 • Tech Corridor</span>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<span class="font-body-sm text-body-sm text-on-surface">Austin, TX</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">US (DOMESTIC)</span>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex flex-wrap gap-1 max-w-[150px]">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">3/5-Axis</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Extrusion</span>
+</div>
+</td>
+<td class="px-space-sm py-2">
+<div class="flex items-center gap-1">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface">AS9100D</span>
+</div>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">97.6%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">2 RMA</span>
+</td>
+<td class="px-space-sm py-2 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">97.0%</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant">±0.2d</span>
+</td>
+<td class="px-space-md py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-2 py-1 bg-surface-container-high text-on-surface font-label-mono-xs text-label-mono-xs uppercase rounded font-medium hover:bg-primary hover:text-on-primary transition-colors" type="button">
+                    Inspect
+                  </button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded hover:bg-surface-container-high transition-colors" title="RFQ Dispatch" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Capacity Summary -->
+<div class="p-space-md bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>SPINDLE RUNTIME AGGREGATE: <strong class="text-on-surface">88.4%</strong></span>
+<span>DOMESTIC MIX: <strong class="text-on-surface">75%</strong></span>
+</div>
+<div class="flex items-center gap-1">
+<button class="h-7 px-2 bg-surface-container-lowest text-on-surface-variant rounded text-label-mono-xs hover:text-on-surface font-medium" type="button">Prev</button>
+<span class="px-2 font-label-mono-xs text-label-mono-xs text-on-surface font-medium">Page 1 of 12</span>
+<button class="h-7 px-2 bg-surface-container-lowest text-on-surface-variant rounded text-label-mono-xs hover:text-on-surface font-medium" type="button">Next</button>
+</div>
+</div>
+</div>
+<!-- RIGHT PANE: 40% Width (col-span-5) Selected Supplier Inspection Dossier -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Dossier Main Container -->
+<div class="bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<!-- Dossier Header -->
+<div class="p-space-lg bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="font-label-mono-xs text-label-mono-xs uppercase px-1.5 py-0.5 rounded bg-primary text-on-primary font-medium tracking-wide">VERIFIED TIER-1</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-mono">NODE ID: 0092-APX</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Apex Precision Machining</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Detroit Manufacturing District • Plant 02 (High Precision Mill/Turn)</span>
+</div>
+<button class="h-8 px-space-md bg-primary text-on-primary font-body-sm text-body-sm rounded font-medium hover:bg-secondary transition-colors flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Dispatch RFQ</span>
+</button>
+</div>
+<!-- Verified Credentials Chips -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-mono-xs text-label-mono-xs font-semibold">
+<span class="material-symbols-outlined text-[13px]">shield_with_heart</span>
+<span>ISO 9001:2015</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-mono-xs text-label-mono-xs font-semibold">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+<span>AS9100D</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-primary text-on-primary font-label-mono-xs text-label-mono-xs font-semibold">
+<span class="material-symbols-outlined text-[13px]">policy</span>
+<span>ITAR REGISTERED</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-mono-xs text-label-mono-xs font-medium">
+<span>NIST 800-171 OK</span>
+</div>
+</div>
+</div>
+<!-- Performance Radar & Metric Band -->
+<div class="p-space-lg grid grid-cols-3 gap-2 bg-surface-container-lowest">
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant">Quality Yield</span>
+<span class="font-metric-mono-lg text-metric-mono-lg font-semibold text-on-surface mt-1">99.4%</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">0 RMA / 6 Batches</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant">On-Time Delivery</span>
+<span class="font-metric-mono-lg text-metric-mono-lg font-semibold text-on-surface mt-1">96.5%</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">Median: 1.2d early</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant">Avg Turnaround</span>
+<span class="font-metric-mono-lg text-metric-mono-lg font-semibold text-on-surface mt-1">18 hrs</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">SLA Target: 24h</span>
+</div>
+</div>
+<!-- Performance Graph (Inline SVG Spark/Bar Radar Simulation) -->
+<div class="px-space-lg py-space-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">12-Month Quality Yield Audit Trend</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-mono">TOLERANCE ±0.0002"</span>
+</div>
+<div class="h-16 w-full flex items-end gap-1.5 bg-surface-container-low p-2 rounded">
+<!-- 12 Data bars representing trailing months -->
+<div class="h-[92%] flex-1 bg-surface-container-high rounded-t" title="Month 1: 99.1%"></div>
+<div class="h-[94%] flex-1 bg-surface-container-high rounded-t" title="Month 2: 99.2%"></div>
+<div class="h-[88%] flex-1 bg-surface-container-high rounded-t" title="Month 3: 98.7%"></div>
+<div class="h-[96%] flex-1 bg-surface-container-high rounded-t" title="Month 4: 99.4%"></div>
+<div class="h-[98%] flex-1 bg-surface-container-high rounded-t" title="Month 5: 99.6%"></div>
+<div class="h-[95%] flex-1 bg-surface-container-high rounded-t" title="Month 6: 99.3%"></div>
+<div class="h-[96%] flex-1 bg-surface-container-high rounded-t" title="Month 7: 99.4%"></div>
+<div class="h-[99%] flex-1 bg-surface-container-high rounded-t" title="Month 8: 99.7%"></div>
+<div class="h-[94%] flex-1 bg-surface-container-high rounded-t" title="Month 9: 99.2%"></div>
+<div class="h-[97%] flex-1 bg-surface-container-high rounded-t" title="Month 10: 99.5%"></div>
+<div class="h-[98%] flex-1 bg-primary rounded-t" title="Month 11: 99.6%"></div>
+<div class="h-[100%] flex-1 bg-primary rounded-t" title="Month 12 (Current): 99.8%"></div>
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-mono-xs text-label-mono-xs mt-1">
+<span>MAY 2023 (98.7%)</span>
+<span>APR 2024 (CURRENT: 99.8%)</span>
+</div>
+</div>
+<!-- Facility Telemetry Section -->
+<div class="p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">Facility Telemetry & Hardware Assets</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface">UPDATED 14M AGO</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px]">precision_manufacturing</span>
+<span class="font-body-sm text-body-sm font-semibold">24x Haas VF-4SS</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-1">5-Axis Simultaneous, 12,000 RPM high-torque spindles</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px]">search_check</span>
+<span class="font-body-sm text-body-sm font-semibold">Zeiss Contura</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-1">CMM Multi-sensor, optical scan & automated GD&T inspection</span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px]">science</span>
+<span class="font-body-sm text-body-sm font-semibold">Anodizing Line</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-1">In-house MIL-A-8625 Type II / Type III Class 2 Black & Clear</span>
+</div>
+</div>
+</div>
+<!-- Visual Proof Assets (Images with strict 50-100 word data-alt) -->
+<div class="px-space-lg pb-space-lg">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium block mb-2">Plant Floor Audit Captures</span>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="relative rounded overflow-hidden aspect-[16/9] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Industrial CNC machining floor inside a precision aerospace component factory. Clean architectural lighting casts sharp highlights on an array of Haas 5-axis vertical machining centers. Operators in dark engineering apparel inspect pristine milled aluminum housings. Strict monochrome industrial palette with subtle metallic silver and deep matte black tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAah4B0MSS8rXTWjn_r6NeEE7A551oUkgXK8oqLo3v7oBhbWeQtxfIBGRooVY2zNZTP3EI6Op3iQpM-jdmBZuGqsHVqcaZk3BrvSbsDZD889gdPpbzc1CRMdmBywQl_DP3jWr4xcwMcO1Dh1HKNAVZfEndi4vcK7nUqotDHbEWgFO9FuclThfu_eSuirsp_aKAABH5CU-235NdzjsEoLGhpmB4HGybKLNVM4Q57yNFBwqKp30XNxeuO"/>
+<div class="absolute bottom-1 left-1.5 px-1.5 py-0.5 bg-primary/80 backdrop-blur-sm rounded text-on-primary font-label-mono-xs text-label-mono-xs">
+                CELL-04 5-AXIS BAY
+              </div>
+</div>
+<div class="relative rounded overflow-hidden aspect-[16/9] bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Zeiss Contura coordinate measuring machine (CMM) inspecting a precision CNC machined aerospace aluminum enclosure. Ruby-tipped probe contacting a datum face with high-contrast reflection. Cleanroom temperature-controlled quality assurance inspection lab bathed in neutral laboratory white light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3G36Jnt_aNTlOHjzM_EsbO-iAkxakE2o6s4X8YkmygMBBQO1g4_4DwAG-UjCe16UVRtnPW602naqxLbVCR6VMtrnr4at-13QvZMMpWJlL9cif4gDMjbBGEJkLhIN0Z9htUKPwaReEGCuM-CNNqtfMDoH2l7cAPymlQMKHpvYQwP1EgD5FxO_T89hJI9Mwcxknez99LbtZPr4E6_ENEkxIPAnkJhgSWvfbAorxwDgeW4PHYEi0wpbS"/>
+<div class="absolute bottom-1 left-1.5 px-1.5 py-0.5 bg-primary/80 backdrop-blur-sm rounded text-on-primary font-label-mono-xs text-label-mono-xs">
+                CMM ZEISS METROLOGY LAB
+              </div>
+</div>
+</div>
+</div>
+<!-- Active Quotes & History Ledger with Acme Hardware Corp -->
+<div class="p-space-lg bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface font-medium">Procurement Ledger: Acme Hardware Corp</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-mono">$142,850 TOTAL VOLUME</span>
+</div>
+<div class="space-y-1.5">
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-mono">PO-8819</span>
+<span class="text-on-surface font-medium">Billet 6061-T6 Heat Sink Chassis</span>
+<span class="text-on-surface-variant font-label-mono-xs text-label-mono-xs">Qty: 250</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">$48,200</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">DELIVERED</span>
+</div>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-mono">PO-8640</span>
+<span class="text-on-surface font-medium">Titanium Grade 5 Sensor Brackets</span>
+<span class="text-on-surface-variant font-label-mono-xs text-label-mono-xs">Qty: 100</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">$31,650</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-medium">DELIVERED</span>
+</div>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-mono">RFQ-9042</span>
+<span class="text-on-surface font-medium">7075 Structural Core Ribs (Active)</span>
+<span class="text-on-surface-variant font-label-mono-xs text-label-mono-xs">Qty: 500</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">$63,000</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-primary text-on-primary font-medium">IN REVIEW</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sourcing Relationship Nodes -->
+<div class="p-space-lg flex flex-col gap-space-xs">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">Linked Sourcing Project Nodes</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-mono-xs text-label-mono-xs">
+<span class="material-symbols-outlined text-[14px]">folder_special</span>
+<span class="font-medium">PRJ-2049: Structural Enclosures</span>
+<span class="text-on-surface-variant">(Primary Source)</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface font-label-mono-xs text-label-mono-xs">
+<span class="material-symbols-outlined text-[14px]">folder_special</span>
+<span class="font-medium">PRJ-2042: Precision Fasteners</span>
+<span class="text-on-surface-variant">(Secondary Fallback)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Context Action Card -->
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-surface text-[20px]">assignment_turned_in</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Annual Quality Re-Audit Due in 44 Days</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Scheduled with Lead Auditor: M. Vance • ISO Recertification Cycle</span>
+</div>
+</div>
+<button class="h-7 px-space-sm bg-surface-container-high text-on-surface font-label-mono-xs text-label-mono-xs uppercase rounded font-medium hover:bg-primary hover:text-on-primary transition-colors" type="button">
+          View Audit Schedule
+        </button>
+</div>
+</div>
+</section>
+</div></main></div></body></html>

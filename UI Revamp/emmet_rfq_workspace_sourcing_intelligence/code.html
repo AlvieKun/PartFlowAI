@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Emmet — Precision Procurement Workspace</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","error-container":"#ffdad6","surface-variant":"#e2e2e2","on-secondary":"#ffffff","surface-container-high":"#e8e8e8","background":"#f9f9f9","on-tertiary-container":"#848387","outline":"#78767b","tertiary-fixed-dim":"#c8c6c9","secondary-fixed-dim":"#c6c5cf","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#1b1b1e","secondary":"#5d5e66","primary-container":"#1c1b1d","on-secondary-fixed-variant":"#46464e","on-primary-container":"#858386","surface-dim":"#dadada","primary-fixed":"#e5e1e4","surface-bright":"#f9f9f9","secondary-container":"#e3e1ec","on-tertiary":"#ffffff","surface-container-highest":"#e2e2e2","tertiary-container":"#1b1b1e","surface-container-low":"#f3f3f3","on-tertiary-fixed-variant":"#47464a","on-primary-fixed-variant":"#474649","primary":"#000000","inverse-on-surface":"#f0f1f1","on-primary-fixed":"#1c1b1d","on-error-container":"#93000a","outline-variant":"#c8c5ca","primary-fixed-dim":"#c8c6c8","inverse-primary":"#c8c6c8","on-error":"#ffffff","on-background":"#1a1c1c","error":"#ba1a1a","on-secondary-fixed":"#1a1b22","surface-tint":"#5f5e60","surface":"#f9f9f9","secondary-fixed":"#e3e1ec","tertiary":"#000000","inverse-surface":"#2f3131","on-surface-variant":"#47464a","tertiary-fixed":"#e4e1e5","on-secondary-container":"#63646c","on-surface":"#1a1c1c","surface-container":"#eeeeee"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-lg":"1rem",gutter:"0.75rem","space-xl":"1.5rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem"},fontFamily:{"headline-sm":["Geist"],"display-sm":["Geist"],"display-lg":["Geist"],"headline-md":["Geist"],"metric-mono-lg":["JetBrains Mono"],"body-md":["Geist"],"body-sm":["Geist"],"label-mono-sm":["JetBrains Mono"],"label-mono-xs":["JetBrains Mono"]},fontSize:{"headline-sm":["15px",{lineHeight:"20px",letterSpacing:"-0.015em",fontWeight:"500"}],"display-sm":["24px",{lineHeight:"30px",letterSpacing:"-0.025em",fontWeight:"600"}],"display-lg":["30px",{lineHeight:"36px",letterSpacing:"-0.03em",fontWeight:"600"}],"headline-md":["18px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"metric-mono-lg":["20px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"-0.01em",fontWeight:"400"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-mono-sm":["12px",{lineHeight:"16px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-mono-xs":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-surface-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-space-md border-b border-surface-variant flex items-center justify-between"><div class="flex items-center gap-space-sm"><svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewbox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path></svg><span class="font-headline-md text-headline-md tracking-tight text-primary lowercase">emmet</span></div><span class="font-label-mono-xs text-label-mono-xs uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded border border-outline-variant font-medium">PROD</span></div><div class="p-space-sm border-b border-surface-variant"><button class="w-full flex items-center justify-between px-space-sm py-1.5 rounded hover:bg-surface-container-low text-left transition-colors" type="button"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant truncate">Workspace</span><span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Acme Hardware Corp</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span></button></div><div class="p-space-sm"><div class="px-space-sm py-1 font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">Workspace Navigation</div><nav class="flex flex-col gap-0.5 mt-1" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">dashboard</span><span>Dashboard</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="projects-rfqs" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">folder_special</span><span>Projects / RFQs</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="suppliers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">factory</span><span>Suppliers</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="quotes" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">request_quote</span><span>Quotes</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="purchase-orders" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">receipt_long</span><span>Purchase Orders</span></div></a></nav></div></div><div class="flex flex-col border-t border-surface-variant"><nav class="p-space-sm flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[16px]">settings</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[16px]">menu_book</span><span>Documentation</span></a></nav><div class="px-space-md py-space-sm border-t border-surface-variant flex items-center justify-between bg-surface-container-low/50"><div class="flex items-center gap-space-xs"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">SYSTEM: NORMAL</span></div><span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">v1.4.2</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-variant z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm">Quick search or command...</span></div><div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-mono-xs text-label-mono-xs"><span>⌘</span><span>K</span></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifications" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button aria-label="Audit Log" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">history</span></button><div class="h-4 w-[1px] bg-surface-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-surface min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full">
+<!-- Header & Meta Bar -->
+<div class="flex flex-col gap-space-sm pb-space-md mb-space-md">
+<!-- Breadcrumb & Status Tag -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant tracking-wider">
+<span class="hover:text-on-surface cursor-pointer">Projects</span>
+<span class="text-outline">/</span>
+<span class="hover:text-on-surface cursor-pointer">PRJ-2049</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-medium bg-surface-container-high px-space-xs py-0.5 rounded">CNC Machined Enclosures (REV-C)</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          DECISION PHASE: ARBITRATION ACTIVE
+        </span>
+</div>
+</div>
+<!-- Title & Operational Primary Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-display-sm text-display-sm text-on-surface tracking-tight">CNC Machined Enclosures</h1>
+<span class="font-label-mono-xs text-label-mono-xs uppercase px-1.5 py-0.5 bg-surface-container-high text-on-surface rounded font-semibold">CAD REV-C</span>
+</div>
+<p class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-1 flex flex-wrap items-center gap-x-2">
+<span>SPEC: <strong class="text-on-surface font-medium">AL 6061-T6</strong></span>
+<span class="text-outline-variant">•</span>
+<span>VOLUME: <strong class="text-on-surface font-medium">500 units</strong></span>
+<span class="text-outline-variant">•</span>
+<span>TARGET LEAD: <strong class="text-on-surface font-medium">18 days</strong></span>
+<span class="text-outline-variant">•</span>
+<span>NORMALIZED BIDS: <strong class="text-on-surface font-medium">3 of 4</strong></span>
+<span class="text-outline-variant">•</span>
+<span>CLARITY SCORE: <strong class="text-on-surface font-medium">99.4% (HIGH)</strong></span>
+</p>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="h-8 px-space-sm rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-body-sm text-body-sm shadow-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+          Export CSV
+        </button>
+<button class="h-8 px-space-sm rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-body-sm text-body-sm shadow-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+          Edit Specs
+        </button>
+<button class="h-8 px-space-md rounded bg-primary text-on-primary hover:bg-surface-container-highest hover:text-on-surface font-body-sm text-body-sm font-medium flex items-center gap-1.5 shadow-sm transition-all" id="approvePoBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+          Approve Recommendation & Generate PO
+        </button>
+</div>
+</div>
+<!-- Sourcing Navigation Tabs -->
+<div class="flex items-center gap-1 overflow-x-auto pt-space-xs scrollbar-none">
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap">Overview</button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap flex items-center gap-1">Requirements (BOM) <span class="font-label-mono-xs text-label-mono-xs px-1 rounded bg-surface-container-high">3</span></button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap flex items-center gap-1">Suppliers <span class="font-label-mono-xs text-label-mono-xs px-1 rounded bg-surface-container-high">4</span></button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap flex items-center gap-1">Quotes <span class="font-label-mono-xs text-label-mono-xs px-1 rounded bg-surface-container-high">3</span></button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm bg-primary text-on-primary font-medium whitespace-nowrap flex items-center gap-1 shadow-sm">Quote Matching <span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span></button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap flex items-center gap-1">Technical Review <span class="font-label-mono-xs text-label-mono-xs px-1 rounded bg-error-container text-on-error-container font-semibold">1 Flag</span></button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap">Bid Leveling</button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap">Award</button>
+<button class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low whitespace-nowrap">Draft PO</button>
+</div>
+<!-- Lifecycle Ribbon / Procurement State Timeline -->
+<div class="w-full bg-surface-container-lowest rounded p-space-xs shadow-sm overflow-x-auto scrollbar-none">
+<div class="grid grid-cols-7 min-w-[760px] gap-1">
+<div class="flex flex-col px-space-xs py-1 rounded bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">01 INTAKE</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface">check_circle</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Verified</span>
+</div>
+<div class="flex flex-col px-space-xs py-1 rounded bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">02 REQS</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface">check_circle</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Extracted</span>
+</div>
+<div class="flex flex-col px-space-xs py-1 rounded bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">03 POOL</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface">check_circle</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">4 Matched</span>
+</div>
+<div class="flex flex-col px-space-xs py-1 rounded bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">04 DISPATCH</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface">check_circle</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">RFQs Sent</span>
+</div>
+<div class="flex flex-col px-space-xs py-1 rounded bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">05 INGESTION</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface">check_circle</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Normalized (3)</span>
+</div>
+<div class="flex flex-col px-space-xs py-1 rounded bg-primary text-on-primary">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-primary font-bold">06 LEVELING</span>
+<span class="material-symbols-outlined text-[14px] text-on-primary">radio_button_checked</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-primary font-semibold truncate">Decision Ready</span>
+</div>
+<div class="flex flex-col px-space-xs py-1 rounded bg-surface-container opacity-60">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">07 AWARD</span>
+<span class="material-symbols-outlined text-[14px] text-outline">pending</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">PO Generation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive 2-Column Precision Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- LEFT COLUMN: Engineering CAD Traceability, BOM-Quote Line Weaver & Exception Arbitrator -->
+<div class="xl:col-span-6 flex flex-col gap-space-md">
+<!-- Component 1: CAD 2D/3D Wireframe Spec Traceability Card -->
+<div class="bg-surface-container-lowest rounded shadow-sm p-space-md flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface">view_in_ar</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Drawing & Spec Traceability</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-mono-xs text-label-mono-xs">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-medium">DWG #8819-C</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-medium">STEP / GD&T</span>
+</div>
+</div>
+<!-- Wireframe Canvas & Interactive Hotspots -->
+<div class="relative w-full h-56 rounded bg-surface-container-lowest flex items-center justify-center overflow-hidden shadow-inner group">
+<!-- Subtle engineering schematic grid -->
+<div class="absolute inset-0 bg-[linear-gradient(to_right,#e8e8e8_1px,transparent_1px),linear-gradient(to_bottom,#e8e8e8_1px,transparent_1px)] bg-[size:16px_16px] opacity-40 pointer-events-none"></div>
+<!-- Vector Schematic Enclosure Geometry -->
+<svg class="w-72 h-44 text-on-surface transition-transform duration-300 group-hover:scale-[1.02]" fill="none" stroke="currentColor" viewbox="0 0 320 180">
+<!-- Outer Chassis -->
+<polygon class="stroke-primary fill-surface-container-lowest/50" points="40,30 240,30 280,70 280,150 80,150 40,110" stroke-width="1.5"></polygon>
+<!-- Interior Recess -->
+<polygon class="stroke-secondary" points="65,48 225,48 255,78 255,135 95,135 65,105" stroke-dasharray="3 3" stroke-width="1"></polygon>
+<!-- Precision Bore Center Left -->
+<circle class="stroke-primary" cx="110" cy="90" r="22" stroke-width="1.5"></circle>
+<circle class="stroke-secondary" cx="110" cy="90" r="14" stroke-dasharray="2 2" stroke-width="1"></circle>
+<line class="stroke-outline" stroke-width="0.75" x1="110" x2="110" y1="62" y2="118"></line>
+<line class="stroke-outline" stroke-width="0.75" x1="82" x2="138" y1="90" y2="90"></line>
+<!-- Mounting Holes -->
+<circle class="stroke-primary fill-surface-container" cx="56" cy="46" r="4" stroke-width="1.2"></circle>
+<circle class="stroke-primary fill-surface-container" cx="228" cy="46" r="4" stroke-width="1.2"></circle>
+<circle class="stroke-primary fill-surface-container" cx="266" cy="136" r="4" stroke-width="1.2"></circle>
+<circle class="stroke-primary fill-surface-container" cx="94" cy="136" r="4" stroke-width="1.2"></circle>
+<!-- Radii & Dimension Leader Lines -->
+<path class="stroke-outline" d="M 240,30 L 290,18" stroke-width="0.75"></path>
+<line class="stroke-outline" stroke-width="0.75" x1="290" x2="315" y1="18" y2="18"></line>
+</svg>
+<!-- Hotspot Callout 1: Material -->
+<button class="absolute top-4 left-6 flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-left shadow-sm" id="marker-mat" onclick="selectCallout('mat')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary group-hover:bg-on-primary"></span>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold">#AL 6061-T6</span>
+</button>
+<!-- Hotspot Callout 2: Critical Bore Tolerance -->
+<button class="absolute top-1/2 left-[36%] -translate-y-1/2 flex items-center gap-1 px-2 py-0.5 rounded bg-primary text-on-primary hover:bg-surface-container-highest hover:text-on-surface transition-colors shadow-sm" id="marker-bore" onclick="selectCallout('bore')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary animate-ping"></span>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold">±0.005mm Critical Bore</span>
+</button>
+<!-- Hotspot Callout 3: Total Mass -->
+<button class="absolute bottom-4 right-8 flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors shadow-sm" id="marker-mass" onclick="selectCallout('mass')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold">540g Dry Spec</span>
+</button>
+</div>
+<!-- Dynamic Spec Inspector Feedback Panel -->
+<div class="p-space-xs rounded bg-surface-container-low flex items-start justify-between" id="specDetailDrawer">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface font-semibold" id="callout-title">Critical Dimension: Ø 28.000mm (+0.005 / -0.000mm)</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1 rounded bg-surface-container-high text-on-surface">GD&T Form: Cylindricity</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="callout-desc">
+              High-speed bearing seat requirement. CMM inspection report mandatory upon first article delivery (FAI). Apex Precision verified 5-axis DMG MORI capability.
+            </p>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-outline shrink-0 ml-2">REQ-LINKED #BOM-01</span>
+</div>
+</div>
+<!-- Component 2: BOM-to-Quote Line Matching (Interactive Node-Connector) -->
+<div class="bg-surface-container-lowest rounded shadow-sm p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface">hub</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">BOM-to-Quote Line Matching</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded font-medium">3 of 3 Matched · 100% Coverage</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Structural alignment between Bill of Materials components and ingested supplier quote lines.
+        </p>
+<!-- Connector Canvas Structure -->
+<div class="flex flex-col gap-2 relative">
+<!-- Node Pair 1: Enclosure Body -->
+<div class="flex items-center justify-between gap-2 p-2 rounded bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2 min-w-0 w-5/12">
+<div class="w-2 h-2 rounded-full bg-primary shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface truncate">PRT-101 Enclosure Body</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Qty: 500 · 5-Axis CNC Milling</span>
+</div>
+</div>
+<!-- Visual Linkage Bridge -->
+<div class="flex items-center justify-center w-2/12">
+<div class="h-0.5 w-full bg-surface-container-high relative flex items-center justify-center">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.2 bg-surface-container text-on-surface rounded font-medium text-[10px]">1:1</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 min-w-0 w-5/12 text-right">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-end gap-1.5">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">Apex Line #1</span>
+<span class="font-metric-mono-lg text-body-md font-bold text-on-surface">$23.50/ea</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Confirmed Raw Stock AL6061</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface">link</span>
+</div>
+</div>
+<!-- Node Pair 2: Top Lid Plate -->
+<div class="flex items-center justify-between gap-2 p-2 rounded bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2 min-w-0 w-5/12">
+<div class="w-2 h-2 rounded-full bg-primary shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface truncate">PRT-102 Top Lid Plate</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Qty: 500 · 3-Axis Flat Surfacing</span>
+</div>
+</div>
+<div class="flex items-center justify-center w-2/12">
+<div class="h-0.5 w-full bg-surface-container-high relative flex items-center justify-center">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.2 bg-surface-container text-on-surface rounded font-medium text-[10px]">1:1</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 min-w-0 w-5/12 text-right">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-end gap-1.5">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">Apex Line #2</span>
+<span class="font-metric-mono-lg text-body-md font-bold text-on-surface">$4.20/ea</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Laser Etch Markings Incl.</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface">link</span>
+</div>
+</div>
+<!-- Node Pair 3: Helicoil Inserts -->
+<div class="flex items-center justify-between gap-2 p-2 rounded bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2 min-w-0 w-5/12">
+<div class="w-2 h-2 rounded-full bg-secondary shrink-0"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface truncate">PRT-103 Helicoil M3x1.5D</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Qty: 2,000 (4/unit) · Stainless</span>
+</div>
+</div>
+<div class="flex items-center justify-center w-2/12">
+<div class="h-0.5 w-full bg-surface-container-high relative flex items-center justify-center">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.2 bg-surface-container text-on-surface rounded font-medium text-[10px]">NRE BUNDLE</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 min-w-0 w-5/12 text-right">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-end gap-1.5">
+<span class="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">Setup & Assembly NRE</span>
+<span class="font-label-mono-sm text-label-mono-sm font-medium text-on-surface-variant">[Included in Setup]</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Tooling amortized across run</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface">inventory_2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Component 3: Technical Exception Branching Arbitrator -->
+<div class="bg-surface-container-lowest rounded shadow-sm p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-error">alt_route</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Technical Exception Branch</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs bg-error-container text-on-error-container font-semibold px-2 py-0.5 rounded">ACTION MANDATORY</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">Deviation Source: GlobalTech Machining Bid</span>
+<span class="font-label-mono-xs text-label-mono-xs text-error font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              Yield Strength Delta (-6.8%)
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
+<div class="p-2 rounded bg-surface-container-lowest">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">ENGINEERING SPEC</span>
+<span class="font-label-mono-sm text-label-mono-sm font-bold text-on-surface">AL 6061-T6</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block mt-0.5">Yield: 276 MPa</span>
+</div>
+<div class="flex items-center justify-center">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_forward</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Offered Sub</span>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-container-lowest">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">SUPPLIER OFFERING</span>
+<span class="font-label-mono-sm text-label-mono-sm font-bold text-on-surface">AL 6082-T6</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block mt-0.5">Yield: 255-260 MPa</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            GlobalTech requested EN-AW 6082 European standard stock availability. While corrosion behavior matches, structural finite element model (FEA) requires engineering sign-off for dynamic stress test thresholds.
+          </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-mono-xs text-label-mono-xs text-outline">SIGN-OFF REQUIRED: Lead Stress Analyst</span>
+<button class="h-7 px-space-sm rounded bg-surface-container-highest text-on-surface hover:bg-primary hover:text-on-primary font-body-sm text-body-sm transition-colors flex items-center gap-1" onclick="alert('Technical deviation review sheet opened for stress analyst sign-off.')" type="button">
+<span class="material-symbols-outlined text-[14px]">draw</span>
+              Review & Sign-off
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Sourcing Intelligence, Cost Stack, & Leveled Comparison Table -->
+<div class="xl:col-span-6 flex flex-col gap-space-md">
+<!-- Component 1: Optimal Leveled Recommendation Card -->
+<div class="bg-surface-container-lowest rounded shadow-sm p-space-md flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface">military_tech</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Optimal Leveled Recommendation</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-primary text-on-primary font-semibold tracking-wide uppercase">RANK #1 EVALUATED</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">Apex Precision Machining, LLC</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">Austin, TX · ISO 9001 / AS9100D Certified · Tier 1 Audited</span>
+</div>
+<div class="text-right">
+<span class="font-metric-mono-lg text-display-sm text-on-surface font-bold leading-tight">$14,250.00</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">TOTAL LANDED COST</span>
+</div>
+</div>
+<!-- 4-Stat Micro Strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block uppercase">Part Landed</span>
+<span class="font-metric-mono-lg text-body-md font-bold text-on-surface">$28.50</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">Target: $30.00</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block uppercase">Lead Time</span>
+<span class="font-metric-mono-lg text-body-md font-bold text-on-surface">14 Days</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">-4d vs target</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block uppercase">Spec Match</span>
+<span class="font-metric-mono-lg text-body-md font-bold text-on-surface">100%</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">0 Deviations</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block uppercase">Tooling NRE</span>
+<span class="font-metric-mono-lg text-body-md font-bold text-on-surface">$0.00</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">Standard tooling</span>
+</div>
+</div>
+</div>
+<!-- Component 2: Cost Composition Stack with Hover Breakdown -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface uppercase font-medium">Unit Landed Cost Breakdown ($28.50 / part)</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant" id="costHoverLabel">Inspect segments below</span>
+</div>
+<!-- Stacked Bar Visual -->
+<div class="w-full h-7 rounded bg-surface-container flex overflow-hidden cursor-crosshair">
+<div class="h-full bg-primary hover:opacity-85 transition-opacity" onmouseover="setCostBreakdown('Base 5-Axis CNC Milling', '$18.50', '64.9%', 'Machining center run time, coolant, roughing/finishing operations')" style="width: 64.9%;"></div>
+<div class="h-full bg-secondary hover:opacity-85 transition-opacity" onmouseover="setCostBreakdown('Tooling & Setup Amortization', '$3.50', '12.3%', 'Dedicated fixture setup and carbide end-mill replacement allotment')" style="width: 12.3%;"></div>
+<div class="h-full bg-outline hover:opacity-85 transition-opacity" onmouseover="setCostBreakdown('MIL-A-8625 Type II Anodize', '$4.20', '14.7%', 'Matte black architectural grade surface anodizing with nickel acetate seal')" style="width: 14.7%;"></div>
+<div class="h-full bg-outline-variant hover:opacity-85 transition-opacity" onmouseover="setCostBreakdown('Insured Domestic Ground Freight', '$2.30', '8.1%', 'Direct expedited LTL from Austin TX to Fremont Assembly Hub')" style="width: 8.1%;"></div>
+</div>
+<!-- Stacked Bar Legend Key -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-primary shrink-0"></span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant truncate">Milling: <strong>$18.50</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-secondary shrink-0"></span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant truncate">Setup: <strong>$3.50</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-outline shrink-0"></span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant truncate">Anodize: <strong>$4.20</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded bg-outline-variant shrink-0"></span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant truncate">Freight: <strong>$2.30</strong></span>
+</div>
+</div>
+<!-- Dynamic Inspection Output Box -->
+<div class="p-2 rounded bg-surface-container-low mt-1 flex items-center justify-between" id="costInspectionCard">
+<div class="flex flex-col">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-semibold" id="inspectTitle">Milling Operation (Primary Cost Driver)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="inspectSub">Machining center run time, coolant, roughing/finishing operations</span>
+</div>
+<div class="text-right">
+<span class="font-metric-mono-lg text-body-md font-bold text-on-surface" id="inspectAmount">$18.50</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block" id="inspectShare">64.9% of unit</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Component 3: Bid Leveling Comparison Matrix & Scatter Tradeoff -->
+<div class="bg-surface-container-lowest rounded shadow-sm p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface">balance</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Bid Leveling Arbitration</span>
+</div>
+<!-- Toggle View Pills -->
+<div class="inline-flex rounded p-0.5 bg-surface-container">
+<button class="px-2 py-0.5 rounded font-label-mono-xs text-label-mono-xs bg-surface-container-lowest text-on-surface font-semibold shadow-xs" id="tabTableBtn" onclick="switchLevelView('table')" type="button">
+              Authoritative Table
+            </button>
+<button class="px-2 py-0.5 rounded font-label-mono-xs text-label-mono-xs text-on-surface-variant hover:text-on-surface" id="tabScatterBtn" onclick="switchLevelView('scatter')" type="button">
+              Visual Tradeoff
+            </button>
+</div>
+</div>
+<!-- VIEW A: Authoritative Precision Bid Table -->
+<div class="flex flex-col w-full overflow-x-auto" id="authoritativeTableContainer">
+<table class="w-full text-left border-collapse min-w-[500px]">
+<thead>
+<tr class="h-7 bg-surface-container-low font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant">
+<th class="px-2 font-medium">Supplier</th>
+<th class="px-2 font-medium text-right">Unit Net</th>
+<th class="px-2 font-medium text-right">Landed (500)</th>
+<th class="px-2 font-medium text-center">Lead Time</th>
+<th class="px-2 font-medium text-center">Quality / Compliance</th>
+<th class="px-2 font-medium text-right">Score</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Supplier 1: Apex Precision (Winner) -->
+<tr class="h-10 hover:bg-surface-container-low transition-colors bg-surface-container-low/30">
+<td class="px-2 py-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<div>
+<span class="font-label-mono-sm text-label-mono-sm font-bold text-on-surface">Apex Precision</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">Austin, USA · In-Stock Bar</span>
+</div>
+</div>
+</td>
+<td class="px-2 py-1 text-right font-metric-mono-lg text-body-md font-bold text-on-surface">$27.70</td>
+<td class="px-2 py-1 text-right font-metric-mono-lg text-body-md font-bold text-on-surface">$14,250</td>
+<td class="px-2 py-1 text-center font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">14 Days</td>
+<td class="px-2 py-1 text-center">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">ISO 9001 · 100% Spec</span>
+</td>
+<td class="px-2 py-1 text-right">
+<span class="font-label-mono-sm text-label-mono-sm font-bold text-on-surface bg-surface-container px-1.5 py-0.5 rounded">98.2</span>
+</td>
+</tr>
+<!-- Supplier 2: GlobalTech Machining (Material Exception) -->
+<tr class="h-10 hover:bg-surface-container-low transition-colors">
+<td class="px-2 py-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div>
+<span class="font-label-mono-sm text-label-mono-sm font-medium text-on-surface">GlobalTech CNC</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">Stuttgart, DE · AL6082 Sub</span>
+</div>
+</div>
+</td>
+<td class="px-2 py-1 text-right font-metric-mono-lg text-body-md text-on-surface">$25.10</td>
+<td class="px-2 py-1 text-right font-metric-mono-lg text-body-md text-on-surface">$13,100</td>
+<td class="px-2 py-1 text-center font-label-mono-sm text-label-mono-sm text-on-surface">22 Days</td>
+<td class="px-2 py-1 text-center">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-semibold">Flag: Material Deviation</span>
+</td>
+<td class="px-2 py-1 text-right">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">87.4</span>
+</td>
+</tr>
+<!-- Supplier 3: Matrix Rapid Prototyping -->
+<tr class="h-10 hover:bg-surface-container-low transition-colors">
+<td class="px-2 py-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<div>
+<span class="font-label-mono-sm text-label-mono-sm font-medium text-on-surface">Matrix Precision Ltd</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant block">Shenzhen, CN · Air Cargo</span>
+</div>
+</div>
+</td>
+<td class="px-2 py-1 text-right font-metric-mono-lg text-body-md text-on-surface">$21.80</td>
+<td class="px-2 py-1 text-right font-metric-mono-lg text-body-md text-on-surface">$12,450</td>
+<td class="px-2 py-1 text-center font-label-mono-sm text-label-mono-sm text-on-surface">26 Days</td>
+<td class="px-2 py-1 text-center">
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Import Tariff 25% Excl</span>
+</td>
+<td class="px-2 py-1 text-right">
+<span class="font-label-mono-sm text-label-mono-sm text-on-surface-variant">84.1</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- VIEW B: Visual Tradeoff Scatter Plot (Hidden by Default) -->
+<div class="hidden flex-col gap-2" id="visualScatterContainer">
+<div class="relative w-full h-48 rounded bg-surface-container-low p-space-sm flex flex-col justify-between overflow-hidden">
+<!-- Scatter Axes Grid lines -->
+<div class="absolute inset-x-8 top-6 bottom-8 border-l border-b border-outline-variant flex flex-col justify-between pointer-events-none">
+<div class="w-full border-b border-surface-container-high border-dashed"></div>
+<div class="w-full border-b border-surface-container-high border-dashed"></div>
+<div class="w-full border-b border-surface-container-high border-dashed"></div>
+</div>
+<!-- Axis Labels -->
+<span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant pl-4">Lead Time (Faster ←)</span>
+<div class="flex justify-between px-8">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">10 Days</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">18 Days (Target)</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">30 Days</span>
+</div>
+<!-- Scatter Data Points -->
+<!-- Apex Precision: $14.2k, 14d -->
+<div class="absolute top-[35%] left-[26%] flex flex-col items-center cursor-pointer group">
+<div class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-mono-xs text-[10px] font-bold shadow-md ring-4 ring-primary/20">
+                1
+              </div>
+<span class="font-label-mono-xs text-label-mono-xs font-bold text-on-surface mt-1 bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">Apex: $14.2k (14d)</span>
+</div>
+<!-- GlobalTech: $13.1k, 22d -->
+<div class="absolute top-[52%] left-[58%] flex flex-col items-center cursor-pointer group">
+<div class="w-4 h-4 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-mono-xs text-[9px] font-bold shadow-xs">
+                2
+              </div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-1 bg-surface-container-lowest px-1 rounded whitespace-nowrap">GlobalTech: $13.1k (22d)</span>
+</div>
+<!-- Matrix: $12.4k, 26d -->
+<div class="absolute top-[68%] left-[76%] flex flex-col items-center cursor-pointer group">
+<div class="w-4 h-4 rounded-full bg-outline text-on-primary flex items-center justify-center font-label-mono-xs text-[9px] font-bold shadow-xs">
+                3
+              </div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-1 bg-surface-container-lowest px-1 rounded whitespace-nowrap">Matrix: $12.4k (26d)</span>
+</div>
+<!-- Pareto Frontier Curve SVG -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 400 200">
+<path class="text-outline-variant" d="M 80,60 Q 180,120 330,165" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"></path>
+</svg>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant text-center">Pareto frontier: Apex offers the lowest operational delivery risk with 0 tariff exposure.</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface">shield</span>
+<span class="font-body-sm text-body-sm text-on-surface">Procurement policy validation: <strong>3 competitive quotes received</strong></span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">FAR 15.404-1 COMPLIANT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Confirmation Modal Dialog (Popped on Award Action) -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-xs z-50 hidden items-center justify-center p-space-md" id="poModal">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-xl shadow-xl flex flex-col gap-space-md border border-surface-variant">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Generate Purchase Order</h3>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">PRJ-2049 · BINDING PROCUREMENT CONTRACT</span>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-on-surface rounded" onclick="closePoModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-1.5 font-label-mono-xs text-label-mono-xs">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Awardee Supplier:</span>
+<span class="text-on-surface font-semibold">Apex Precision Machining, LLC</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Total Value (500 Enclosures):</span>
+<span class="text-on-surface font-semibold">$14,250.00 USD</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Promised FAI Delivery Date:</span>
+<span class="text-on-surface font-semibold">In 14 Calendar Days</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">ERP Sync Destination:</span>
+<span class="text-on-surface font-semibold">NetSuite PO-2024-8841</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Approving this leveled recommendation locks the selected vendor, dispatches standard Terms of Service (Net 30), and triggers automated EDI transmission to Apex Precision.
+      </p>
+<div class="flex items-center justify-end gap-space-xs pt-space-xs">
+<button class="h-8 px-space-md rounded bg-surface-container text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm transition-colors" onclick="closePoModal()" type="button">
+          Cancel
+        </button>
+<button class="h-8 px-space-md rounded bg-primary text-on-primary hover:bg-surface-container-highest hover:text-on-surface font-body-sm text-body-sm font-medium transition-colors" onclick="confirmPoAward()" type="button">
+          Confirm PO Dispatch
+        </button>
+</div>
+</div>
+</div>
+<!-- Micro-Interactions Script -->
+<script>
+    function selectCallout(type) {
+      const titleEl = document.getElementById('callout-title');
+      const descEl = document.getElementById('callout-desc');
+      
+      if (type === 'mat') {
+        titleEl.textContent = 'Base Material: Aerospace Aluminum 6061-T6 (AMS 4027)';
+        descEl.textContent = 'Mil-spec certified bar stock with full material test reports (MTR) including tensile, yield strength, and chemical trace certification.';
+      } else if (type === 'bore') {
+        titleEl.textContent = 'Critical Dimension: Ø 28.000mm (+0.005 / -0.000mm)';
+        descEl.textContent = 'High-speed bearing seat requirement. CMM inspection report mandatory upon first article delivery (FAI). Apex Precision verified 5-axis DMG MORI capability.';
+      } else if (type === 'mass') {
+        titleEl.textContent = 'Mass Spec: 540g Dry Weight (Target 550g max)';
+        descEl.textContent = 'Internal pocketing rib lattice designed to reduce weight without compromising stiffness under 40G shock impulse tests.';
+      }
+    }
+
+    function setCostBreakdown(title, amount, share, desc) {
+      document.getElementById('inspectTitle').textContent = title;
+      document.getElementById('inspectAmount').textContent = amount;
+      document.getElementById('inspectShare').textContent = share + ' of unit';
+      document.getElementById('inspectSub').textContent = desc;
+      document.getElementById('costHoverLabel').textContent = title + ' (' + share + ')';
+    }
+
+    function switchLevelView(view) {
+      const table = document.getElementById('authoritativeTableContainer');
+      const scatter = document.getElementById('visualScatterContainer');
+      const tableBtn = document.getElementById('tabTableBtn');
+      const scatterBtn = document.getElementById('tabScatterBtn');
+
+      if (view === 'table') {
+        table.classList.remove('hidden');
+        scatter.classList.add('hidden');
+        tableBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        tableBtn.classList.remove('text-on-surface-variant');
+        scatterBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        scatterBtn.classList.add('text-on-surface-variant');
+      } else {
+        table.classList.add('hidden');
+        scatter.classList.remove('hidden');
+        scatterBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        scatterBtn.classList.remove('text-on-surface-variant');
+        tableBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        tableBtn.classList.add('text-on-surface-variant');
+      }
+    }
+
+    const approveBtn = document.getElementById('approvePoBtn');
+    const poModal = document.getElementById('poModal');
+
+    approveBtn.addEventListener('click', () => {
+      poModal.classList.remove('hidden');
+      poModal.classList.add('flex');
+    });
+
+    function closePoModal() {
+      poModal.classList.add('hidden');
+      poModal.classList.remove('flex');
+    }
+
+    function confirmPoAward() {
+      closePoModal();
+      approveBtn.textContent = 'PO-2024-8841 Dispatched';
+      approveBtn.classList.remove('bg-primary');
+      approveBtn.classList.add('bg-surface-container-highest', 'text-on-surface');
+      alert('Purchase Order PO-2024-8841 awarded to Apex Precision Machining ($14,250.00). Ingestion status updated.');
+    }
+  </script>
+</div></main></div></body></html>

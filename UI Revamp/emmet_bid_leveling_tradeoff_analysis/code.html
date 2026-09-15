@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Emmet — Precision Procurement Workspace</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","error-container":"#ffdad6","surface-variant":"#e2e2e2","on-secondary":"#ffffff","surface-container-high":"#e8e8e8","background":"#f9f9f9","on-tertiary-container":"#848387","outline":"#78767b","tertiary-fixed-dim":"#c8c6c9","secondary-fixed-dim":"#c6c5cf","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#1b1b1e","secondary":"#5d5e66","primary-container":"#1c1b1d","on-secondary-fixed-variant":"#46464e","on-primary-container":"#858386","surface-dim":"#dadada","primary-fixed":"#e5e1e4","surface-bright":"#f9f9f9","secondary-container":"#e3e1ec","on-tertiary":"#ffffff","surface-container-highest":"#e2e2e2","tertiary-container":"#1b1b1e","surface-container-low":"#f3f3f3","on-tertiary-fixed-variant":"#47464a","on-primary-fixed-variant":"#474649","primary":"#000000","inverse-on-surface":"#f0f1f1","on-primary-fixed":"#1c1b1d","on-error-container":"#93000a","outline-variant":"#c8c5ca","primary-fixed-dim":"#c8c6c8","inverse-primary":"#c8c6c8","on-error":"#ffffff","on-background":"#1a1c1c","error":"#ba1a1a","on-secondary-fixed":"#1a1b22","surface-tint":"#5f5e60","surface":"#f9f9f9","secondary-fixed":"#e3e1ec","tertiary":"#000000","inverse-surface":"#2f3131","on-surface-variant":"#47464a","tertiary-fixed":"#e4e1e5","on-secondary-container":"#63646c","on-surface":"#1a1c1c","surface-container":"#eeeeee"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-lg":"1rem",gutter:"0.75rem","space-xl":"1.5rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem"},fontFamily:{"headline-sm":["Geist"],"display-sm":["Geist"],"display-lg":["Geist"],"headline-md":["Geist"],"metric-mono-lg":["JetBrains Mono"],"body-md":["Geist"],"body-sm":["Geist"],"label-mono-sm":["JetBrains Mono"],"label-mono-xs":["JetBrains Mono"]},fontSize:{"headline-sm":["15px",{lineHeight:"20px",letterSpacing:"-0.015em",fontWeight:"500"}],"display-sm":["24px",{lineHeight:"30px",letterSpacing:"-0.025em",fontWeight:"600"}],"display-lg":["30px",{lineHeight:"36px",letterSpacing:"-0.03em",fontWeight:"600"}],"headline-md":["18px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"metric-mono-lg":["20px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"-0.01em",fontWeight:"400"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-mono-sm":["12px",{lineHeight:"16px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-mono-xs":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-surface-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-space-md border-b border-surface-variant flex items-center justify-between"><div class="flex items-center gap-space-sm"><svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewbox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path></svg><span class="font-headline-md text-headline-md tracking-tight text-primary lowercase">emmet</span></div><span class="font-label-mono-xs text-label-mono-xs uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded border border-outline-variant font-medium">PROD</span></div><div class="p-space-sm border-b border-surface-variant"><button class="w-full flex items-center justify-between px-space-sm py-1.5 rounded hover:bg-surface-container-low text-left transition-colors" type="button"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant truncate">Workspace</span><span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Acme Hardware Corp</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span></button></div><div class="p-space-sm"><div class="px-space-sm py-1 font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">Workspace Navigation</div><nav class="flex flex-col gap-0.5 mt-1" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">dashboard</span><span>Dashboard</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="projects-rfqs" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">folder_special</span><span>Projects / RFQs</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="suppliers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">factory</span><span>Suppliers</span></div></a><a aria-current="page" class="flex items-center justify-between px-space-sm py-1.5 rounded transition-colors bg-surface-container-high text-on-surface font-medium" data-path="quotes" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">request_quote</span><span>Quotes</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="purchase-orders" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">receipt_long</span><span>Purchase Orders</span></div></a></nav></div></div><div class="flex flex-col border-t border-surface-variant"><nav class="p-space-sm flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[16px]">settings</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[16px]">menu_book</span><span>Documentation</span></a></nav><div class="px-space-md py-space-sm border-t border-surface-variant flex items-center justify-between bg-surface-container-low/50"><div class="flex items-center gap-space-xs"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">SYSTEM: NORMAL</span></div><span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">v1.4.2</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-variant z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm">Quick search or command...</span></div><div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-mono-xs text-label-mono-xs"><span>⌘</span><span>K</span></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifications" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button aria-label="Audit Log" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">history</span></button><div class="h-4 w-[1px] bg-surface-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-surface min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full">
+<!-- Section: Header Bar & Decision Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant uppercase tracking-wider bg-surface-container-high px-1.5 py-0.5 rounded">PRJ-2049 • ENCLOSURES</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline"></span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant uppercase tracking-wider">Lot: 500 pcs (Alloy 6061-T6)</span>
+</div>
+<h1 class="font-display-sm text-display-sm text-primary tracking-tight">Bid Leveling & Tradeoff Analysis</h1>
+<p class="font-body-sm text-body-sm text-secondary">Comparative multi-variable evaluation across normalized landed cost, lead time, risk distribution, and spec tolerances for 500 pcs batch.</p>
+</div>
+<!-- Actions Toolbar -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<!-- Mode Toggle -->
+<div class="flex items-center p-0.5 bg-surface-container-high rounded" role="tablist">
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm rounded transition-colors flex items-center gap-1.5" id="view-table-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">table_rows</span>
+<span>Matrix Table</span>
+</button>
+<button class="px-2.5 py-1 bg-surface-container-lowest text-primary font-body-sm text-body-sm font-medium rounded shadow-sm flex items-center gap-1.5" id="view-canvas-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">bubble_chart</span>
+<span>Visual Tradeoff</span>
+</button>
+</div>
+<button class="px-3 py-1.5 bg-surface-container-lowest text-primary hover:bg-surface-container-low font-body-sm text-body-sm font-medium rounded shadow-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Request Re-Quote</span>
+</button>
+<button class="px-3.5 py-1.5 bg-primary text-on-primary hover:bg-surface-tint font-body-sm text-body-sm font-medium rounded shadow-sm flex items-center gap-1.5 transition-all" id="award-primary-action" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-primary">verified</span>
+<span>Award Optimal PO</span>
+</button>
+</div>
+</div>
+<!-- Section: Top Summary KPIs -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pb-space-xl">
+<!-- Card 1: Median & Spread -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant uppercase tracking-wider">Median Landed Quote</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container text-secondary font-medium">3 VENDORS</span>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-metric-mono-lg text-metric-mono-lg text-primary">$14,250 <span class="font-label-mono-xs text-label-mono-xs font-normal text-secondary">USD</span></span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant font-medium">Cap: $15,000</span>
+</div>
+<div class="pt-2 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-mono-xs text-label-mono-xs">Spread range</span>
+<span class="font-label-mono-xs text-label-mono-xs font-medium text-on-surface">$12,400 — $16,000</span>
+</div>
+</div>
+<!-- Card 2: Fastest Lead Time -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant uppercase tracking-wider">Fastest Delivery</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">DOMESTIC EXW</span>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-metric-mono-lg text-metric-mono-lg text-primary">12 <span class="font-headline-sm text-headline-sm font-normal text-secondary">Days</span></span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">-6d vs Target</span>
+</div>
+<div class="pt-2 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-mono-xs text-label-mono-xs">Vendor</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface truncate">Nexus Fab (San Jose, CA)</span>
+</div>
+</div>
+<!-- Card 3: Optimal Tradeoff Pick -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-6 -top-6 w-20 h-20 bg-surface-container-high rounded-full opacity-40 pointer-events-none"></div>
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-mono-xs text-label-mono-xs text-primary uppercase font-medium tracking-wider">Optimal Recommendation</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.5 rounded bg-primary text-on-primary font-medium">SCORE 94.8</span>
+</div>
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-headline-md text-headline-md text-primary font-medium">Apex Precision Machining</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary font-medium">14d Lead</span>
+</div>
+<div class="pt-2 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-mono-xs text-label-mono-xs">Budget Delta</span>
+<span class="font-label-mono-xs text-label-mono-xs font-medium text-on-surface">-5.0% ($750 savings vs cap)</span>
+</div>
+</div>
+</div>
+<!-- Core Section 1: Visual Tradeoff Canvas / Landscape & Supplier Inspector -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg pb-space-xl items-start">
+<!-- Visual Scatter Coordinate System (xl:col-span-8) -->
+<div class="xl:col-span-8 bg-surface-container-lowest p-space-lg rounded shadow-sm flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Tradeoff Surface: Landed Cost vs Lead Time</h2>
+<p class="font-label-mono-xs text-label-mono-xs text-secondary uppercase">Normalized multi-variable vector plane (Target: ≤ $15k, ≤ 18 Days)</p>
+</div>
+<!-- Legend Indicator -->
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span>Optimal</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Standard</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span class="inline-block w-3 h-0.5 bg-outline-variant"></span>
+<span>Target Crosshair</span>
+</div>
+</div>
+</div>
+<!-- Interactive Scatter Box -->
+<div class="relative w-full h-80 bg-surface rounded overflow-hidden select-none" id="tradeoff-canvas">
+<!-- Axes Coordinates and Grid Lines via CSS Background/SVG overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none text-outline-variant/40" preserveaspectratio="none" viewbox="0 0 1000 500">
+<defs>
+<pattern height="50" id="grid" patternunits="userSpaceOnUse" width="100">
+<path d="M 100 0 L 0 0 0 50" fill="none" stroke="currentColor" stroke-dasharray="2,2" stroke-width="0.75"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="500" width="1000"></rect>
+<!-- Target Benchmark Crosshairs (Budget Cap: $15.0k => Y=50%, Lead Time: 18d => X=43.3%) -->
+<!-- X axis spans 5d to 35d (range = 30d). 18d = (18 - 5)/30 = 43.3% -> X=433 -->
+<!-- Y axis spans $10k to $20k (range = 10k). $15k = (20 - 15)/10 = 50% -> Y=250 -->
+<line class="text-secondary" stroke="currentColor" stroke-dasharray="4,4" stroke-width="1.5" x1="433" x2="433" y1="0" y2="500"></line>
+<line class="text-secondary" stroke="currentColor" stroke-dasharray="4,4" stroke-width="1.5" x1="0" x2="1000" y1="250" y2="250"></line>
+<!-- Ideal Quadrant Shading: Low Cost (<$15k, Y>250), Fast Lead (<18d, X<433) -->
+<rect class="fill-surface-container-high/20" height="250" width="433" x="0" y="250"></rect>
+</svg>
+<!-- Quadrant Watermark Labels -->
+<div class="absolute top-2 right-3 font-label-mono-xs text-label-mono-xs text-on-surface-variant/40 uppercase tracking-widest pointer-events-none">
+          High Cost • Slow Delivery
+        </div>
+<div class="absolute bottom-2 left-3 font-label-mono-xs text-label-mono-xs text-on-surface uppercase tracking-widest font-medium pointer-events-none">
+          Preferred Domain (Low Cost • Rapid)
+        </div>
+<!-- Y-Axis Ticks (Normalized Cost) -->
+<div class="absolute left-2 inset-y-0 flex flex-col justify-between py-2 pointer-events-none font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>$20k</span>
+<span>$17.5k</span>
+<span class="text-secondary font-medium">$15k (Cap)</span>
+<span>$12.5k</span>
+<span>$10k</span>
+</div>
+<!-- X-Axis Ticks (Lead Time Days) -->
+<div class="absolute bottom-1 inset-x-0 flex justify-between px-12 pointer-events-none font-label-mono-xs text-label-mono-xs text-on-surface-variant">
+<span>5d</span>
+<span>10d</span>
+<span class="text-secondary font-medium">18d (Max)</span>
+<span>25d</span>
+<span>35d</span>
+</div>
+<!-- Node 1: Apex Precision (Optimal) -->
+<!-- Cost: $14,250 => (20-14.25)/10 = 57.5% from top. Lead: 14d => (14-5)/30 = 30% from left -->
+<div class="absolute group cursor-pointer transition-transform duration-150 hover:scale-110" onclick="selectVendor('apex')" style="top: 57.5%; left: 30%; transform: translate(-50%, -50%);">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-primary/10 animate-ping"></span>
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[14px]">star</span>
+</div>
+<!-- Pin Badge -->
+<div class="absolute left-7 whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded shadow-md pointer-events-none flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-primary">Apex Precision</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">$14,250 • 14d • 99.4% QA</span>
+</div>
+</div>
+</div>
+<!-- Node 2: Nexus Fabrication (Fastest) -->
+<!-- Cost: $16,000 => (20-16)/10 = 40% from top. Lead: 12d => (12-5)/30 = 23.3% from left -->
+<div class="absolute group cursor-pointer transition-transform duration-150 hover:scale-110" onclick="selectVendor('nexus')" style="top: 40%; left: 23.3%; transform: translate(-50%, -50%);">
+<div class="relative flex items-center justify-center">
+<div class="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+</div>
+<!-- Pin Badge -->
+<div class="absolute left-6 whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded shadow-md pointer-events-none flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-primary">Nexus Fab</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">$16,000 • 12d • 99.0% QA</span>
+</div>
+</div>
+</div>
+<!-- Node 3: Global Tech MFG (Budget) -->
+<!-- Cost: $12,400 => (20-12.4)/10 = 76% from top. Lead: 28d => (28-5)/30 = 76.6% from left -->
+<div class="absolute group cursor-pointer transition-transform duration-150 hover:scale-110" onclick="selectVendor('global')" style="top: 76%; left: 76.6%; transform: translate(-50%, -50%);">
+<div class="relative flex items-center justify-center">
+<div class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[13px]">savings</span>
+</div>
+<!-- Pin Badge -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded shadow-md pointer-events-none flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-primary">Global Tech MFG</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">$12,400 • 28d • 94.2% QA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tradeoff Synthesis Bar -->
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">lightbulb</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>Key Decision Driver:</strong> Apex is only 2 days slower than Nexus while shaving $1,750 in premium rush charges and passing 100% CMM GD&T inspectability.
+          </p>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant uppercase tracking-wider shrink-0">Confidence: 98.2%</span>
+</div>
+</div>
+<!-- Inspector Drawer / Vendor Detail Focus (xl:col-span-4) -->
+<div class="xl:col-span-4 bg-surface-container-lowest p-space-lg rounded shadow-sm flex flex-col justify-between" id="inspector-card">
+<div class="flex flex-col gap-space-md">
+<!-- Supplier Header -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-mono-xs text-label-mono-xs bg-primary text-on-primary px-1.5 py-0.5 rounded uppercase font-medium" id="insp-badge">OPTIMAL WINNER</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary" id="insp-cage">CAGE: 7V4X1</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mt-1" id="insp-title">Apex Precision Machining</h3>
+<span class="font-body-sm text-body-sm text-secondary" id="insp-location">Boulder, CO • ISO 9001 & AS9100D</span>
+</div>
+<div class="text-right">
+<span class="font-metric-mono-lg text-metric-mono-lg text-primary" id="insp-score">94.8</span>
+<span class="block font-label-mono-xs text-label-mono-xs text-on-surface-variant uppercase">Rank #1</span>
+</div>
+</div>
+<!-- Cost & Delta Breakdown -->
+<div class="bg-surface-container-low p-space-md rounded flex flex-col gap-space-xs">
+<div class="flex justify-between items-center">
+<span class="font-label-mono-xs text-label-mono-xs text-secondary uppercase">Normalized Landed</span>
+<span class="font-headline-sm text-headline-sm text-primary font-medium" id="insp-price">$14,250.00</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-mono-xs text-label-mono-xs">Unit Part Price (500x)</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium" id="insp-unit-price">$26.50 / pc</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-mono-xs text-label-mono-xs">Tooling & Fixture NRE</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium" id="insp-nre">$1,000.00</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-mono-xs text-label-mono-xs">Variance to Budget Cap</span>
+<span class="font-label-mono-xs text-label-mono-xs text-primary font-medium" id="insp-delta">-$750.00 (-5.0%)</span>
+</div>
+</div>
+<!-- Capability & Risk Verification Matrix -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-mono-xs text-label-mono-xs text-secondary uppercase tracking-wider">Quality & Compliance Audit</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-2 bg-surface-container-high/40 rounded flex flex-col">
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Spec Adherence</span>
+<span class="font-headline-sm text-headline-sm text-primary font-medium" id="insp-spec">99.4%</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-0.5">±0.002" Tol. Passed</span>
+</div>
+<div class="p-2 bg-surface-container-high/40 rounded flex flex-col">
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Lead Reliability</span>
+<span class="font-headline-sm text-headline-sm text-primary font-medium" id="insp-lead-rel">97.8%</span>
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant mt-0.5">Historical OTD</span>
+</div>
+</div>
+</div>
+<!-- Material & Finish Specification Details -->
+<div class="flex flex-col gap-1.5 text-on-surface">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-secondary">Surface Finish:</span>
+<span class="font-medium text-primary">MIL-A-8625 Type II Clear</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-secondary">Incoterms / Freight:</span>
+<span class="font-medium text-primary" id="insp-inco">FCA Denver (Air 2-Day)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-secondary">Payment Terms:</span>
+<span class="font-medium text-primary">Net 30 (Post-First Article)</span>
+</div>
+</div>
+</div>
+<!-- Action Footer for Drawer -->
+<div class="pt-space-md mt-space-sm flex flex-col gap-space-xs">
+<button class="w-full py-2 bg-primary text-on-primary hover:bg-surface-tint font-body-sm text-body-sm font-medium rounded transition-colors flex items-center justify-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download_done</span>
+<span>Draft PO for Apex Precision</span>
+</button>
+<button class="w-full py-1.5 bg-surface-container-lowest text-secondary hover:text-on-surface font-body-sm text-body-sm font-medium rounded transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Inspect Full Technical Package</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Core Section 2: Authoritative Leveling Matrix Breakdown Table -->
+<div class="bg-surface-container-lowest rounded shadow-sm overflow-hidden mb-space-xl">
+<div class="px-space-lg py-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs bg-surface-container-low/40">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Authoritative Leveling Matrix</h2>
+<p class="font-label-mono-xs text-label-mono-xs text-secondary uppercase tracking-wider">Normalized landed values, non-recurring engineering (NRE), and QA assurance flags</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface bg-surface-container-lowest rounded shadow-sm text-body-sm font-body-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">tune</span>
+<span>Normalization Rules</span>
+</button>
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface bg-surface-container-lowest rounded shadow-sm text-body-sm font-body-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Export Matrix CSV</span>
+</button>
+</div>
+</div>
+<!-- Data Grid Component -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/30 font-label-mono-xs text-label-mono-xs text-secondary uppercase tracking-wider">
+<th class="py-2.5 px-space-md">Supplier & Facility</th>
+<th class="py-2.5 px-space-md text-right">Tooling / NRE</th>
+<th class="py-2.5 px-space-md text-right">Unit Price</th>
+<th class="py-2.5 px-space-md text-right">Total Quoted</th>
+<th class="py-2.5 px-space-md">Lead Time</th>
+<th class="py-2.5 px-space-md">Tolerance & QA Compliance</th>
+<th class="py-2.5 px-space-md">Incoterms</th>
+<th class="py-2.5 px-space-md text-center">Score</th>
+<th class="py-2.5 px-space-md text-right">Commercial Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-body-sm text-body-sm">
+<!-- Row 1: Apex Precision (Winner) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<div>
+<div class="font-medium text-primary flex items-center gap-1.5">
+<span>Apex Precision Machining</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1.5 py-0.2 bg-primary text-on-primary rounded uppercase">Optimal</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">Boulder, CO • 5-Axis CNC / Haas Automation</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right font-metric-mono-lg text-[13px] text-primary">$1,000</td>
+<td class="py-3 px-space-md text-right font-metric-mono-lg text-[13px] text-primary">$26.50</td>
+<td class="py-3 px-space-md text-right">
+<div class="font-metric-mono-lg text-[14px] text-primary font-medium">$14,250</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">-5.0% vs cap</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-1 text-primary font-medium">
+<span>14 Days</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">schedule</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">Target: ≤ 18d</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-1.5">
+<div class="w-12 bg-surface-container-high rounded h-1.5 overflow-hidden">
+<div class="bg-primary h-full w-[99.4%]"></div>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs font-medium text-primary">99.4%</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">±0.002" • CMM Certified</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="font-label-mono-xs text-label-mono-xs text-primary font-medium">FCA Boulder</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">Freight: $450</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="font-label-mono-xs text-label-mono-xs font-semibold px-2 py-0.5 rounded bg-surface-container-high text-primary">94.8</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<button class="px-2.5 py-1 bg-primary text-on-primary font-label-mono-xs text-label-mono-xs font-medium rounded hover:bg-surface-tint shadow-sm transition-colors" type="button">
+                Award PO
+              </button>
+</td>
+</tr>
+<!-- Row 2: Nexus Fabrication -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">bolt</span>
+<div>
+<div class="font-medium text-primary flex items-center gap-1.5">
+<span>Nexus Fabrication</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1 py-0.2 bg-surface-container text-secondary rounded uppercase">Fastest</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">San Jose, CA • DMG Mori Cell</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right font-metric-mono-lg text-[13px] text-primary">$1,600</td>
+<td class="py-3 px-space-md text-right font-metric-mono-lg text-[13px] text-primary">$28.80</td>
+<td class="py-3 px-space-md text-right">
+<div class="font-metric-mono-lg text-[14px] text-primary font-medium">$16,000</div>
+<div class="font-label-mono-xs text-label-mono-xs text-error">+6.7% vs cap</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-1 text-primary font-medium">
+<span>12 Days</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">speed</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">Rush Expedited</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-1.5">
+<div class="w-12 bg-surface-container-high rounded h-1.5 overflow-hidden">
+<div class="bg-secondary h-full w-[99.0%]"></div>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs font-medium text-primary">99.0%</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">±0.002" Standard</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="font-label-mono-xs text-label-mono-xs text-primary font-medium">EXW San Jose</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">Courier 1-Day</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="font-label-mono-xs text-label-mono-xs font-semibold px-2 py-0.5 rounded bg-surface-container text-secondary">88.4</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<button class="px-2.5 py-1 bg-surface-container-high text-primary hover:bg-surface-variant font-label-mono-xs text-label-mono-xs font-medium rounded shadow-sm transition-colors" type="button">
+                Select
+              </button>
+</td>
+</tr>
+<!-- Row 3: Global Tech MFG -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-lowest">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">public</span>
+<div>
+<div class="font-medium text-primary flex items-center gap-1.5">
+<span>Global Tech MFG</span>
+<span class="font-label-mono-xs text-label-mono-xs px-1 py-0.2 bg-surface-container text-secondary rounded uppercase">Lowest Cost</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">Taichung, TW • High-volume Cell</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right font-metric-mono-lg text-[13px] text-primary">$800</td>
+<td class="py-3 px-space-md text-right font-metric-mono-lg text-[13px] text-primary">$23.20</td>
+<td class="py-3 px-space-md text-right">
+<div class="font-metric-mono-lg text-[14px] text-primary font-medium">$12,400</div>
+<div class="font-label-mono-xs text-label-mono-xs text-primary">-17.3% vs cap</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-1 text-primary font-medium">
+<span>28 Days</span>
+<span class="material-symbols-outlined text-[14px] text-error">warning</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-error font-medium">+10d over target</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-1.5">
+<div class="w-12 bg-surface-container-high rounded h-1.5 overflow-hidden">
+<div class="bg-outline h-full w-[94.2%]"></div>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs font-medium text-on-surface">94.2%</span>
+</div>
+<div class="font-label-mono-xs text-label-mono-xs text-error">Dev: Surface Spec 125 Ra</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="font-label-mono-xs text-label-mono-xs text-primary font-medium">DDP Los Angeles</div>
+<div class="font-label-mono-xs text-label-mono-xs text-secondary">Ocean + Customs incl.</div>
+</td>
+<td class="py-3 px-space-md text-center">
+<span class="font-label-mono-xs text-label-mono-xs font-semibold px-2 py-0.5 rounded bg-surface-container text-secondary">79.1</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<button class="px-2.5 py-1 bg-surface-container-high text-primary hover:bg-surface-variant font-label-mono-xs text-label-mono-xs font-medium rounded shadow-sm transition-colors" type="button">
+                Select
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Core Section 3: Cost Composition Stack & Scenario Modeling -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg pb-space-lg items-stretch">
+<!-- Component Cost Breakdown Stack (8 cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-space-lg rounded shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Cost Composition Stack per Unit ($/pc)</h2>
+<p class="font-label-mono-xs text-label-mono-xs text-secondary uppercase">Normalized comparison of raw billets, cycle time, anodizing, and transit logistics</p>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-space-sm font-label-mono-xs text-label-mono-xs text-on-surface-variant flex-wrap">
+<div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-primary"></span><span>Material (6061-T6)</span></div>
+<div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-secondary"></span><span>Machining CNC</span></div>
+<div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-outline"></span><span>Finishing MIL-A-8625</span></div>
+<div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-surface-container-highest"></span><span>Logistics / Duty</span></div>
+</div>
+</div>
+<!-- Horizontal Stacks -->
+<div class="flex flex-col gap-space-md pt-2">
+<!-- Stack 1: Apex -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-baseline">
+<span class="font-body-sm text-body-sm font-medium text-primary">Apex Precision Machining</span>
+<span class="font-label-mono-xs text-label-mono-xs text-primary font-medium">$28.50 / pc ($14,250 Total)</span>
+</div>
+<div class="w-full h-7 bg-surface-container rounded overflow-hidden flex text-on-primary font-label-mono-xs text-[10px] items-center">
+<div class="h-full bg-primary flex items-center justify-center" style="width: 32%;" title="Base Material $9.12">32% Mat</div>
+<div class="h-full bg-secondary flex items-center justify-center" style="width: 44%;" title="CNC Machining $12.54">44% CNC</div>
+<div class="h-full bg-outline flex items-center justify-center" style="width: 16%;" title="Anodizing $4.56">16% Fin</div>
+<div class="h-full bg-surface-container-highest text-primary flex items-center justify-center" style="width: 8%;" title="Freight $2.28">8% Log</div>
+</div>
+</div>
+<!-- Stack 2: Nexus -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-baseline">
+<span class="font-body-sm text-body-sm font-medium text-primary">Nexus Fabrication (Rush)</span>
+<span class="font-label-mono-xs text-label-mono-xs text-primary font-medium">$32.00 / pc ($16,000 Total)</span>
+</div>
+<div class="w-full h-7 bg-surface-container rounded overflow-hidden flex text-on-primary font-label-mono-xs text-[10px] items-center">
+<div class="h-full bg-primary flex items-center justify-center" style="width: 29%;" title="Base Material $9.28">29% Mat</div>
+<div class="h-full bg-secondary flex items-center justify-center" style="width: 53%;" title="CNC Machine Overtime $16.96">53% CNC</div>
+<div class="h-full bg-outline flex items-center justify-center" style="width: 13%;" title="Anodizing $4.16">13% Fin</div>
+<div class="h-full bg-surface-container-highest text-primary flex items-center justify-center" style="width: 5%;" title="Local Courier $1.60">5% Log</div>
+</div>
+</div>
+<!-- Stack 3: Global Tech -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-baseline">
+<span class="font-body-sm text-body-sm font-medium text-primary">Global Tech MFG</span>
+<span class="font-label-mono-xs text-label-mono-xs text-primary font-medium">$24.80 / pc ($12,400 Total)</span>
+</div>
+<div class="w-full h-7 bg-surface-container rounded overflow-hidden flex text-on-primary font-label-mono-xs text-[10px] items-center">
+<div class="h-full bg-primary flex items-center justify-center" style="width: 35%;" title="Billet $8.68">35% Mat</div>
+<div class="h-full bg-secondary flex items-center justify-center" style="width: 33%;" title="Machining $8.18">33% CNC</div>
+<div class="h-full bg-outline flex items-center justify-center" style="width: 14%;" title="Finishing $3.47">14% Fin</div>
+<div class="h-full bg-surface-container-highest text-primary flex items-center justify-center" style="width: 18%;" title="Ocean Freight & Tariff $4.46">18% Log</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Micro-Insight -->
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+          Raw material certs: AMS-QQ-A-250/11 Mill test included across all 3 proposals.
+        </span>
+<span>Index Date: Current Week</span>
+</div>
+</div>
+<!-- Scenario Sensitivity Calculator (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest p-space-lg rounded shadow-sm flex flex-col justify-between">
+<div>
+<div class="pb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-primary">Scenario Sensitivity</h2>
+<p class="font-label-mono-xs text-label-mono-xs text-secondary uppercase">Volume scaling & batch lead simulation</p>
+</div>
+<!-- Controls -->
+<div class="flex flex-col gap-space-md pt-2">
+<!-- Batch Quantity Slider -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-body-sm text-body-sm text-primary font-medium" for="slider-qty">Batch Run Size</label>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold text-primary px-1.5 py-0.5 bg-surface-container rounded" id="slider-qty-val">500 pcs</span>
+</div>
+<input class="w-full accent-primary bg-surface-container-high h-1.5 rounded appearance-none cursor-pointer" id="slider-qty" max="2500" min="200" step="100" type="range" value="500"/>
+<div class="flex justify-between font-label-mono-xs text-label-mono-xs text-secondary">
+<span>200 (Pilot)</span>
+<span>1,000</span>
+<span>2,500 (Full Vol)</span>
+</div>
+</div>
+<!-- Lead Time Penalty Weight Slider -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-body-sm text-body-sm text-primary font-medium" for="slider-lead">Lead Time Urgency</label>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold text-primary px-1.5 py-0.5 bg-surface-container rounded" id="slider-lead-val">Medium (1.0x)</span>
+</div>
+<input class="w-full accent-primary bg-surface-container-high h-1.5 rounded appearance-none cursor-pointer" id="slider-lead" max="3" min="1" step="1" type="range" value="2"/>
+<div class="flex justify-between font-label-mono-xs text-label-mono-xs text-secondary">
+<span>Low (Cost First)</span>
+<span>Balanced</span>
+<span>Critical Rush</span>
+</div>
+</div>
+<!-- Dynamic Output Prediction -->
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col gap-1">
+<span class="font-label-mono-xs text-label-mono-xs text-secondary uppercase">Simulated Break-Even</span>
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm font-medium text-primary">Global Tech MFG crosses Apex</span>
+<span class="font-label-mono-xs text-label-mono-xs font-semibold text-primary">> 1,450 pcs</span>
+</div>
+<p class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">Below 1,450 pcs, Apex domestic logistics and zero tariff exposure offsets overseas tooling delta.</p>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="pt-space-md">
+<button class="w-full py-1.5 bg-surface-container text-primary hover:bg-surface-container-high font-body-sm text-body-sm font-medium rounded transition-colors text-center" type="button">
+          Lock Scenario Model Baseline
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic Vendor Selection in Inspector Drawer
+  const vendorProfiles = {
+    apex: {
+      name: "Apex Precision Machining",
+      location: "Boulder, CO • ISO 9001 & AS9100D",
+      badge: "OPTIMAL WINNER",
+      cage: "CAGE: 7V4X1",
+      score: "94.8",
+      rank: "Rank #1",
+      price: "$14,250.00",
+      unit: "$26.50 / pc",
+      nre: "$1,000.00",
+      delta: "-$750.00 (-5.0%)",
+      spec: "99.4%",
+      leadRel: "97.8%",
+      inco: "FCA Boulder (Air 2-Day)"
+    },
+    nexus: {
+      name: "Nexus Fabrication",
+      location: "San Jose, CA • ITAR Registered",
+      badge: "FASTEST VELOCITY",
+      cage: "CAGE: 3K2P9",
+      score: "88.4",
+      rank: "Rank #2",
+      price: "$16,000.00",
+      unit: "$28.80 / pc",
+      nre: "$1,600.00",
+      delta: "+$1,000.00 (+6.7%)",
+      spec: "99.0%",
+      leadRel: "99.4%",
+      inco: "EXW San Jose (1-Day Ground)"
+    },
+    global: {
+      name: "Global Tech MFG",
+      location: "Taichung, TW • ISO 13485",
+      badge: "LOWEST LANDED COST",
+      cage: "NCAGE: SBF82",
+      score: "79.1",
+      rank: "Rank #3",
+      price: "$12,400.00",
+      unit: "$23.20 / pc",
+      nre: "$800.00",
+      delta: "-$2,600.00 (-17.3%)",
+      spec: "94.2%",
+      leadRel: "86.1%",
+      inco: "DDP Long Beach (Ocean 28d)"
+    }
+  };
+
+  function selectVendor(key) {
+    const v = vendorProfiles[key];
+    if (!v) return;
+
+    document.getElementById('insp-title').textContent = v.name;
+    document.getElementById('insp-location').textContent = v.location;
+    document.getElementById('insp-badge').textContent = v.badge;
+    document.getElementById('insp-cage').textContent = v.cage;
+    document.getElementById('insp-score').textContent = v.score;
+    document.getElementById('insp-price').textContent = v.price;
+    document.getElementById('insp-unit-price').textContent = v.unit;
+    document.getElementById('insp-nre').textContent = v.nre;
+    document.getElementById('insp-delta').textContent = v.delta;
+    document.getElementById('insp-spec').textContent = v.spec;
+    document.getElementById('insp-lead-rel').textContent = v.leadRel;
+    document.getElementById('insp-inco').textContent = v.inco;
+
+    const inspector = document.getElementById('inspector-card');
+    inspector.classList.add('bg-surface-container-low');
+    setTimeout(() => inspector.classList.remove('bg-surface-container-low'), 180);
+  }
+
+  // Interactive Slider Listeners
+  const sliderQty = document.getElementById('slider-qty');
+  const sliderQtyVal = document.getElementById('slider-qty-val');
+  if (sliderQty && sliderQtyVal) {
+    sliderQty.addEventListener('input', (e) => {
+      sliderQtyVal.textContent = Number(e.target.value).toLocaleString() + ' pcs';
+    });
+  }
+
+  const sliderLead = document.getElementById('slider-lead');
+  const sliderLeadVal = document.getElementById('slider-lead-val');
+  const leadLabels = { '1': 'Low (Cost First)', '2': 'Medium (1.0x)', '3': 'High (Critical Rush)' };
+  if (sliderLead && sliderLeadVal) {
+    sliderLead.addEventListener('input', (e) => {
+      sliderLeadVal.textContent = leadLabels[e.target.value] || 'Balanced';
+    });
+  }
+
+  // Visual Toggle Button State
+  const viewTableBtn = document.getElementById('view-table-btn');
+  const viewCanvasBtn = document.getElementById('view-canvas-btn');
+  if (viewTableBtn && viewCanvasBtn) {
+    viewTableBtn.addEventListener('click', () => {
+      viewTableBtn.className = "px-2.5 py-1 bg-surface-container-lowest text-primary font-body-sm text-body-sm font-medium rounded shadow-sm flex items-center gap-1.5";
+      viewCanvasBtn.className = "px-2.5 py-1 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm rounded transition-colors flex items-center gap-1.5";
+      window.scrollTo({ top: 520, behavior: 'smooth' });
+    });
+    viewCanvasBtn.addEventListener('click', () => {
+      viewCanvasBtn.className = "px-2.5 py-1 bg-surface-container-lowest text-primary font-body-sm text-body-sm font-medium rounded shadow-sm flex items-center gap-1.5";
+      viewTableBtn.className = "px-2.5 py-1 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm rounded transition-colors flex items-center gap-1.5";
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    });
+  }
+</script></main></div></body></html>

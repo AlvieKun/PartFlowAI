@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Emmet — Precision Procurement Workspace</title><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary":"#ffffff","error-container":"#ffdad6","surface-variant":"#e2e2e2","on-secondary":"#ffffff","surface-container-high":"#e8e8e8","background":"#f9f9f9","on-tertiary-container":"#848387","outline":"#78767b","tertiary-fixed-dim":"#c8c6c9","secondary-fixed-dim":"#c6c5cf","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#1b1b1e","secondary":"#5d5e66","primary-container":"#1c1b1d","on-secondary-fixed-variant":"#46464e","on-primary-container":"#858386","surface-dim":"#dadada","primary-fixed":"#e5e1e4","surface-bright":"#f9f9f9","secondary-container":"#e3e1ec","on-tertiary":"#ffffff","surface-container-highest":"#e2e2e2","tertiary-container":"#1b1b1e","surface-container-low":"#f3f3f3","on-tertiary-fixed-variant":"#47464a","on-primary-fixed-variant":"#474649","primary":"#000000","inverse-on-surface":"#f0f1f1","on-primary-fixed":"#1c1b1d","on-error-container":"#93000a","outline-variant":"#c8c5ca","primary-fixed-dim":"#c8c6c8","inverse-primary":"#c8c6c8","on-error":"#ffffff","on-background":"#1a1c1c","error":"#ba1a1a","on-secondary-fixed":"#1a1b22","surface-tint":"#5f5e60","surface":"#f9f9f9","secondary-fixed":"#e3e1ec","tertiary":"#000000","inverse-surface":"#2f3131","on-surface-variant":"#47464a","tertiary-fixed":"#e4e1e5","on-secondary-container":"#63646c","on-surface":"#1a1c1c","surface-container":"#eeeeee"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-lg":"1rem",gutter:"0.75rem","space-xl":"1.5rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"0.75rem","space-sm":"0.5rem"},fontFamily:{"headline-sm":["Geist"],"display-sm":["Geist"],"display-lg":["Geist"],"headline-md":["Geist"],"metric-mono-lg":["JetBrains Mono"],"body-md":["Geist"],"body-sm":["Geist"],"label-mono-sm":["JetBrains Mono"],"label-mono-xs":["JetBrains Mono"]},fontSize:{"headline-sm":["15px",{lineHeight:"20px",letterSpacing:"-0.015em",fontWeight:"500"}],"display-sm":["24px",{lineHeight:"30px",letterSpacing:"-0.025em",fontWeight:"600"}],"display-lg":["30px",{lineHeight:"36px",letterSpacing:"-0.03em",fontWeight:"600"}],"headline-md":["18px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"metric-mono-lg":["20px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"-0.01em",fontWeight:"400"}],"body-sm":["13px",{lineHeight:"18px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-mono-sm":["12px",{lineHeight:"16px",letterSpacing:"-0.01em",fontWeight:"500"}],"label-mono-xs":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-surface-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-space-md border-b border-surface-variant flex items-center justify-between"><div class="flex items-center gap-space-sm"><svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewbox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path></svg><span class="font-headline-md text-headline-md tracking-tight text-primary lowercase">emmet</span></div><span class="font-label-mono-xs text-label-mono-xs uppercase px-space-xs py-0.5 bg-surface-container text-on-surface-variant rounded border border-outline-variant font-medium">PROD</span></div><div class="p-space-sm border-b border-surface-variant"><button class="w-full flex items-center justify-between px-space-sm py-1.5 rounded hover:bg-surface-container-low text-left transition-colors" type="button"><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant truncate">Workspace</span><span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Acme Hardware Corp</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span></button></div><div class="p-space-sm"><div class="px-space-sm py-1 font-label-mono-xs text-label-mono-xs uppercase text-on-surface-variant font-medium">Workspace Navigation</div><nav class="flex flex-col gap-0.5 mt-1" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a aria-current="page" class="flex items-center justify-between px-space-sm py-1.5 rounded transition-colors bg-surface-container-high text-on-surface font-medium" data-path="dashboard" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">dashboard</span><span>Dashboard</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="projects-rfqs" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">folder_special</span><span>Projects / RFQs</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="suppliers" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">factory</span><span>Suppliers</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="quotes" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">request_quote</span><span>Quotes</span></div></a><a class="flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="purchase-orders" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px]">receipt_long</span><span>Purchase Orders</span></div></a></nav></div></div><div class="flex flex-col border-t border-surface-variant"><nav class="p-space-sm flex flex-col gap-0.5" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[16px]">settings</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[16px]">menu_book</span><span>Documentation</span></a></nav><div class="px-space-md py-space-sm border-t border-surface-variant flex items-center justify-between bg-surface-container-low/50"><div class="flex items-center gap-space-xs"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span class="font-label-mono-xs text-label-mono-xs text-on-surface font-medium">SYSTEM: NORMAL</span></div><span class="font-label-mono-xs text-label-mono-xs text-on-surface-variant">v1.4.2</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-surface-variant z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm">Quick search or command...</span></div><div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-mono-xs text-label-mono-xs"><span>⌘</span><span>K</span></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifications" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button aria-label="Audit Log" class="p-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">history</span></button><div class="h-4 w-[1px] bg-surface-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-surface min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- Operational Context Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm bg-surface-container-lowest p-space-lg rounded-lg shadow-sm">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-mono-xs text-label-mono-xs uppercase tracking-wider">
+<span>Hardware Operations</span>
+<span>/</span>
+<span class="text-primary font-medium">Triage Queue</span>
+</div>
+<h1 class="font-display-sm text-display-sm text-on-background tracking-tight">Dashboard</h1>
+<p class="font-body-sm text-body-sm text-secondary max-w-2xl">
+        Actionable sourcing queue and operational status across active hardware programs.
+      </p>
+</div>
+<!-- Restrained Micro-Metrics Toolbar -->
+<div class="flex items-center gap-space-md py-1.5 px-space-md bg-surface-container-low rounded text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+<div class="flex items-baseline gap-1">
+<span class="text-secondary">Active RFQs:</span>
+<span class="font-metric-mono-lg text-headline-sm text-on-surface">12</span>
+</div>
+<span class="text-surface-variant">·</span>
+<div class="flex items-baseline gap-1">
+<span class="text-secondary">In Review:</span>
+<span class="font-metric-mono-lg text-headline-sm text-on-surface">3</span>
+</div>
+<span class="text-surface-variant">·</span>
+<div class="flex items-baseline gap-1">
+<span class="text-secondary">Dispatched:</span>
+<span class="font-metric-mono-lg text-headline-sm text-on-surface">5</span>
+</div>
+<span class="text-surface-variant">·</span>
+<div class="flex items-baseline gap-1">
+<span class="text-secondary">Projected Savings:</span>
+<span class="font-metric-mono-lg text-headline-sm text-on-surface">$24,850</span>
+</div>
+</div>
+</div>
+<!-- Needs Attention Triage Strip -->
+<section aria-labelledby="triage-title" class="flex flex-col bg-surface-container-lowest rounded-lg shadow-sm overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<h2 class="font-label-mono-xs text-label-mono-xs uppercase text-on-surface tracking-wider font-semibold" id="triage-title">
+          Needs Attention — Sourcing Exceptions & Approvals
+        </h2>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono-xs text-label-mono-xs">
+          5 Pending
+        </span>
+</div>
+<div class="flex items-center gap-space-xs font-label-mono-xs text-label-mono-xs text-secondary">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>P1 Queue Prioritized</span>
+</div>
+</div>
+<!-- Triage Grid Items -->
+<div class="grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-surface-container bg-surface-container-lowest">
+<!-- Action 1: Quotes Review -->
+<a class="group flex flex-col justify-between p-space-md hover:bg-surface-container-low/60 transition-colors text-left" href="#">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-medium">Review Bids</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">2h ago</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary">3 Quotes need review</div>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-2">PRJ-2049 (Chassis), PRJ-2045 (Heat Sink) pending sign-off against target BOM cost.</p>
+</div>
+<div class="flex items-center gap-1 font-label-mono-xs text-label-mono-xs text-primary font-medium mt-3 pt-2">
+<span>Evaluate delta</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Action 2: Technical Exceptions -->
+<a class="group flex flex-col justify-between p-space-md hover:bg-surface-container-low/60 transition-colors text-left bg-surface-container-low/20" href="#">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-medium">Flagged</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">4h ago</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary">2 Technical exceptions</div>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-2">AL 6082-T6 substitution proposal; O-ring groove depth +0.05mm deviation.</p>
+</div>
+<div class="flex items-center gap-1 font-label-mono-xs text-label-mono-xs text-primary font-medium mt-3 pt-2">
+<span>Resolve spec</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Action 3: Unresponsive Suppliers -->
+<a class="group flex flex-col justify-between p-space-md hover:bg-surface-container-low/60 transition-colors text-left" href="#">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-medium">Awaiting</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">48h remaining</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary">4 Suppliers non-responsive</div>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-2">RFQ-8821 precision CNC tier-1 suppliers missing quotes before deadline.</p>
+</div>
+<div class="flex items-center gap-1 font-label-mono-xs text-label-mono-xs text-primary font-medium mt-3 pt-2">
+<span>Ping suppliers</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Action 4: Ready for Award -->
+<a class="group flex flex-col justify-between p-space-md hover:bg-surface-container-low/60 transition-colors text-left" href="#">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-fixed-variant font-medium">Action Ready</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Verified</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary">1 RFQ ready for award</div>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-2">PRJ-2049 Enclosures passed tolerance stack and tooling verification.</p>
+</div>
+<div class="flex items-center gap-1 font-label-mono-xs text-label-mono-xs text-primary font-medium mt-3 pt-2">
+<span>Award sign-off</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Action 5: Expiring Quotes -->
+<a class="group flex flex-col justify-between p-space-md hover:bg-surface-container-low/60 transition-colors text-left" href="#">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-mono-xs text-label-mono-xs uppercase px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-medium">Expiring</span>
+<span class="font-label-mono-xs text-label-mono-xs text-error font-medium">3 days left</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary">2 Quotes expiring soon</div>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-2">Apex Precision 30-day index pricing expiring on extrusion lot #402.</p>
+</div>
+<div class="flex items-center gap-1 font-label-mono-xs text-label-mono-xs text-primary font-medium mt-3 pt-2">
+<span>Lock pricing</span>
+<span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Main Body: Active Sourcing Projects Table -->
+<section aria-labelledby="projects-title" class="flex flex-col bg-surface-container-lowest rounded-lg shadow-sm overflow-hidden">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between px-space-md py-3 bg-surface-container-low/70 gap-2">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight" id="projects-title">Active Sourcing Projects</h2>
+<span class="font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-medium">6 Ongoing Programs</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center px-2 py-1 bg-surface-container-lowest rounded text-on-surface-variant text-label-mono-xs font-label-mono-xs">
+<span class="material-symbols-outlined text-[14px] mr-1 text-secondary">filter_list</span>
+<span>Filter: All Active</span>
+</div>
+<button class="flex items-center px-2 py-1 bg-surface-container-lowest hover:bg-surface-container-high rounded text-on-surface text-label-mono-xs font-label-mono-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] mr-1">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- High-density Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-mono-xs text-label-mono-xs uppercase text-secondary">
+<th class="py-2.5 px-space-md font-medium" scope="col">Project / Assembly</th>
+<th class="py-2.5 px-space-md font-medium" scope="col">Commodity</th>
+<th class="py-2.5 px-space-md font-medium" scope="col">Suppliers / Bids</th>
+<th class="py-2.5 px-space-md font-medium" scope="col">Lead Time</th>
+<th class="py-2.5 px-space-md font-medium" scope="col">Status</th>
+<th class="py-2.5 px-space-md font-medium text-right" scope="col">Next Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-body-sm font-body-sm text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">PRJ-2049 Enclosures</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary bg-surface-container px-1 rounded">REV C</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Industrial Edge Gateway Chassis · 12,000 pcs</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface bg-surface-container-low px-1.5 py-0.5 rounded">CNC Milling / AL 6061</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span class="text-primary font-medium">4</span>
+<span class="text-secondary">/ 4 received</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span>3.5 wks</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-surface-container text-on-surface font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Ready for Award
+              </span>
+</td>
+<td class="py-3 px-space-md text-right font-label-mono-xs text-label-mono-xs">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-medium" href="#">
+<span>Approve PO</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">PRJ-2045 Thermal Module</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary bg-surface-container px-1 rounded">REV B</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Skived Fin Heat Sink · 5,000 pcs</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface bg-surface-container-low px-1.5 py-0.5 rounded">Thermal / Copper Skiving</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span class="text-primary font-medium">3</span>
+<span class="text-secondary">/ 5 received</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span>4.0 wks</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Quotes In Review
+              </span>
+</td>
+<td class="py-3 px-space-md text-right font-label-mono-xs text-label-mono-xs">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-medium" href="#">
+<span>Review Bids</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">PRJ-2041 Precision Actuator</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary bg-surface-container px-1 rounded">REV D</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Gearing Subassembly · 2,400 pcs</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface bg-surface-container-low px-1.5 py-0.5 rounded">Powder Metallurgy / Steel</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span class="text-primary font-medium">2</span>
+<span class="text-secondary">/ 3 received</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span>6.0 wks</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-error-container/60 text-on-error-container font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Spec Exception
+              </span>
+</td>
+<td class="py-3 px-space-md text-right font-label-mono-xs text-label-mono-xs">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-medium" href="#">
+<span>Resolve Spec</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">PRJ-2038 Main Harness</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary bg-surface-container px-1 rounded">REV A</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">IP67 Waterproof Wire Loom · 8,000 pcs</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface bg-surface-container-low px-1.5 py-0.5 rounded">Wiring & Harness</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span class="text-primary font-medium">0</span>
+<span class="text-secondary">/ 4 received</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span>2.5 wks</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-surface-container-high text-secondary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                RFQ Dispatched
+              </span>
+</td>
+<td class="py-3 px-space-md text-right font-label-mono-xs text-label-mono-xs">
+<a class="inline-flex items-center gap-1 text-secondary hover:text-primary hover:underline font-medium" href="#">
+<span>View RFQ</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">PRJ-2033 Front Bezel Optical</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary bg-surface-container px-1 rounded">REV E</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Optical PMMA Lens Array · 25,000 pcs</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface bg-surface-container-low px-1.5 py-0.5 rounded">Injection Molding</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span class="text-primary font-medium">5</span>
+<span class="text-secondary">/ 6 received</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span>5.0 wks</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Quotes In Review
+              </span>
+</td>
+<td class="py-3 px-space-md text-right font-label-mono-xs text-label-mono-xs">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-medium" href="#">
+<span>Review Bids</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">PRJ-2029 Gasket Seal Ring</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary bg-surface-container px-1 rounded">REV A</span>
+</div>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">Fluoroelastomer O-Ring · 40,000 pcs</span>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="font-label-mono-xs text-label-mono-xs text-on-surface bg-surface-container-low px-1.5 py-0.5 rounded">Elastomers / Compression</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span class="text-primary font-medium">1</span>
+<span class="text-secondary">/ 4 received</span>
+</td>
+<td class="py-3 px-space-md font-label-mono-sm text-label-mono-sm">
+<span>2.0 wks</span>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center gap-1 font-label-mono-xs text-label-mono-xs px-2 py-0.5 rounded bg-surface-container-high text-secondary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                RFQ Dispatched
+              </span>
+</td>
+<td class="py-3 px-space-md text-right font-label-mono-xs text-label-mono-xs">
+<a class="inline-flex items-center gap-1 text-secondary hover:text-primary hover:underline font-medium" href="#">
+<span>View RFQ</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low/50 text-label-mono-xs font-label-mono-xs text-secondary">
+<div class="flex items-center gap-1">
+<span>Displaying rows 1–6 of 12</span>
+<span class="text-surface-variant">|</span>
+<span>Filter applied: Status!=Archived</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container-lowest text-secondary hover:text-on-surface transition-colors disabled:opacity-40" disabled="" type="button">Previous</button>
+<button class="px-2 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+<!-- Secondary Section: Recent Sourcing Activity Stream -->
+<section aria-labelledby="activity-title" class="flex flex-col bg-surface-container-lowest rounded-lg shadow-sm overflow-hidden">
+<div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low">
+<div class="flex items-center gap-space-sm">
+<!-- Brand geometric cloud marker -->
+<div class="w-5 h-5 flex items-center justify-center text-primary">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path>
+</svg>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight" id="activity-title">Recent Sourcing Activity</h2>
+</div>
+<div class="flex items-center gap-space-xs font-label-mono-xs text-label-mono-xs text-secondary">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Ledger Synchronized</span>
+</div>
+</div>
+<!-- Activity Stream Rows -->
+<div class="divide-y divide-surface-container">
+<!-- Activity item 1 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md hover:bg-surface-container-low/30 transition-colors gap-2">
+<div class="flex items-start gap-space-sm">
+<div class="p-1 rounded bg-surface-container text-primary mt-0.5">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Quote submitted by QuickPrecision Ltd.</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">PRJ-2049</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+              Unit price $14.20 (-8.4% under BOM target). Quantity step: 10,000–25,000 units. Tooling NRE waived.
+            </p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between font-label-mono-xs text-label-mono-xs text-secondary gap-1">
+<span class="text-on-surface">14 mins ago</span>
+<span class="text-secondary font-mono tracking-tighter">hash:7f4c..9e1a</span>
+</div>
+</div>
+<!-- Activity item 2 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md hover:bg-surface-container-low/30 transition-colors gap-2">
+<div class="flex items-start gap-space-sm">
+<div class="p-1 rounded bg-surface-container text-primary mt-0.5">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">DFM engineering redline returned</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">PRJ-2041</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+              Delta Castings flagged draft angle on boss feature #14. Recommended angle change from 1.0° to 1.5°.
+            </p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between font-label-mono-xs text-label-mono-xs text-secondary gap-1">
+<span class="text-on-surface">1 hr ago</span>
+<span class="text-secondary font-mono tracking-tighter">hash:2b88..330f</span>
+</div>
+</div>
+<!-- Activity item 3 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md hover:bg-surface-container-low/30 transition-colors gap-2">
+<div class="flex items-start gap-space-sm">
+<div class="p-1 rounded bg-surface-container text-primary mt-0.5">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">RFQ Dispatched to 6 vetted suppliers</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">PRJ-2038</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+              Wire harness manufacturing spec bundle v1.1 dispatched with encrypted drawing packages.
+            </p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between font-label-mono-xs text-label-mono-xs text-secondary gap-1">
+<span class="text-on-surface">3 hrs ago</span>
+<span class="text-secondary font-mono tracking-tighter">hash:9a01..dc42</span>
+</div>
+</div>
+<!-- Activity item 4 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md hover:bg-surface-container-low/30 transition-colors gap-2">
+<div class="flex items-start gap-space-sm">
+<div class="p-1 rounded bg-surface-container text-primary mt-0.5">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Material specification signed off</span>
+<span class="font-label-mono-xs text-label-mono-xs text-secondary">PRJ-2033</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">
+              Optical PMMA Grade 8N raw resin certificates validated against RoHS/REACH compliance standards.
+            </p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between font-label-mono-xs text-label-mono-xs text-secondary gap-1">
+<span class="text-on-surface">6 hrs ago</span>
+<span class="text-secondary font-mono tracking-tighter">hash:44ee..810b</span>
+</div>
+</div>
+</div>
+</section>
+</div></main></div></body></html>
