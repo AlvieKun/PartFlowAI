@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import init_db
 from app.routers.sourcing import router as sourcing_router
+from app.routers.integrations import router as integrations_router
 from app.config import get_settings
 
 
@@ -43,6 +44,7 @@ app.add_middleware(
 )
 
 app.include_router(sourcing_router)
+app.include_router(integrations_router)
 
 
 @app.get("/api/health")
