@@ -1,20 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #faf9f8;
-  --foreground: #1a1c1c;
-  --paper: #faf9f8;
+  /* Surfaces — zinc-neutral foundation */
+  --background: #fafafa;
+  --foreground: #09090b;
+  --paper: #fafafa;
   --paper-bright: #ffffff;
-  --paper-low: #f4f3f2;
-  --paper-high: #eeeeed;
-  --ink-muted: #58423c;
-  --line: #8b716a;
-  --line-soft: #dfc0b7;
-  --terracotta: #a43716;
-  --terracotta-light: #ffdbd1;
-  --lime: #c8f323;
-  --lime-ink: #3d4d00;
+  --paper-low: #f4f4f5;
+  --paper-high: #e4e4e7;
+  /* Ink + lines — cool neutrals */
+  --ink-muted: #52525b;
+  --ink-faint: #8f8f96;
+  --line: #d4d4d8;
+  --line-soft: #e4e4e7;
+  /* Emmet brand — the molten accent. Industrial rust, not developer-tool blue. */
+  --terracotta: #b5451b;            /* primary accent: kiln-rust */
+  --terracotta-hover: #9a3a16;
+  --terracotta-light: #f6e8e2;
+  --terracotta-ink: #7c2d12;
+  --accent: #b5451b;                /* selection/active shares the brand accent */
+  --accent-soft: #fdf3ee;
+  /* Deterministic semantics (state only — never decoration) */
+  --lime: #059669;                  /* verified / compliant / approved */
+  --lime-ink: #047857;
+  --lime-soft: #ecfdf5;
+  --amber: #d97706;                 /* needs review / uncertainty */
+  --amber-ink: #b45309;
+  --amber-soft: #fffbeb;
+  --red: #dc2626;                   /* exception / blocked */
+  --red-ink: #b91c1c;
+  --red-soft: #fef2f2;
 }
 
 * { box-sizing: border-box; }
@@ -22,28 +38,59 @@ html, body { min-height: 100%; }
 body {
   color: var(--foreground);
   background: var(--paper);
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', 'Hanken Grotesk', system-ui, sans-serif;
+  font-feature-settings: 'cv05' 1, 'ss01' 1;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
-::selection { background: var(--terracotta-light); color: #3b0900; }
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--line-soft); border-radius: 0; }
-::-webkit-scrollbar-thumb:hover { background: var(--line); }
+::selection { background: var(--terracotta-light); color: var(--terracotta-ink); }
+
+/* Scrollbar discipline: scrolling always works; scrollbar UI stays invisible.
+   No horizontal scrollbar may ever appear at page level (body overflow-x: hidden
+   + every table wrapped in .tbl-scroll which converts to a collapse affordance). */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar { display: none; }
+body::-webkit-scrollbar { display: none; }
+* { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+*::-webkit-scrollbar { width: 0; height: 0; }
+/* Tiny contained scroll areas (drawers, long panels) keep a hairline indicator */
+.scroll-fine { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.scroll-fine::-webkit-scrollbar { width: 3px; height: 3px; }
+.scroll-fine::-webkit-scrollbar-thumb { background: var(--line); border-radius: 2px; }
+.scroll-fine::-webkit-scrollbar-track { background: transparent; }
 
 @layer utilities {
   .font-display { font-family: 'Hanken Grotesk', sans-serif; }
   .font-data { font-family: 'JetBrains Mono', monospace; }
-  .label-caps { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.2; letter-spacing: .06em; font-weight: 700; text-transform: uppercase; }
-  .data-mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.4; letter-spacing: .02em; }
-  .technical-grid { background-image: linear-gradient(to right, rgba(139,113,106,.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(139,113,106,.10) 1px, transparent 1px); background-size: 32px 32px; }
-  .hairline { border: 1px solid var(--line); }
+  .label-caps { font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.4; letter-spacing: .08em; font-weight: 500; text-transform: uppercase; }
+  .data-mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.5; letter-spacing: 0; }
+  .technical-grid { background-image: linear-gradient(to right, rgba(0,0,0,.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.025) 1px, transparent 1px); background-size: 32px 32px; }
+  .hairline { border: 1px solid var(--line-soft); }
   .hairline-b { border-bottom: 1px solid var(--line-soft); }
-  .object-surface { background: var(--paper-bright); border: 1px solid var(--line); }
+  .object-surface { background: var(--paper-bright); border: 1px solid var(--line-soft); }
   .ink-muted { color: var(--ink-muted); }
+  .ink-faint { color: var(--ink-faint); }
   .terracotta { color: var(--terracotta); }
   .bg-paper { background: var(--paper); }
   .bg-paper-low { background: var(--paper-low); }
   .bg-paper-high { background: var(--paper-high); }
+  /* Numeric alignment for tables/metrics */
+  .num { font-variant-numeric: tabular-nums; }
+  /* Page-level horizontal overflow guard: wide tables clip instead of scrolling
+     the page; interaction lives in expand/detail rows. */
+  .clip-x { overflow-x: hidden; }
+  /* Procurement diff — required vs offered deviation rendering */
+  .diff-req { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink-muted); text-decoration: line-through; text-decoration-color: var(--red)/60; text-decoration-thickness: 1px; }
+  .diff-off { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--red-ink); }
+  .diff-req-warn { text-decoration-color: var(--amber)/60; }
+  .diff-off-warn { color: var(--amber-ink); }
 }
+
+/* Quiet transitions everywhere — the "mist" feeling */
+button, a, .object-surface, tr, [role="button"] { transition: background-color .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease, box-shadow .15s ease; }
+
+/* Focus ring — keyboard-visible, restrained */
+:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 1px; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
